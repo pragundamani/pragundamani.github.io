@@ -41,7 +41,7 @@
     .eyebrow { color: var(--accent-2); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1 { margin: 8px 0 10px; font-size: clamp(2rem, 6vw, 4.25rem); line-height: .98; letter-spacing: -.045em; }
     .subtitle { color: var(--muted); margin: 0; max-width: 64ch; line-height: 1.65; }
-    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
     .stat { background: var(--panel-2); border: 1px solid var(--line); border-radius: 15px; padding: 14px; }
     .stat strong { display: block; font-size: 1.35rem; }
     .stat span { color: var(--muted); font-size: .82rem; }
@@ -55,6 +55,7 @@
     .button:hover { border-color: var(--accent); transform: translateY(-1px); }
     .button.primary { color: #071225; background: var(--accent); border-color: var(--accent); }
     .button.danger { color: #fecdd3; }
+    .button.error-flagged { color: #fff1f2; background: rgb(190 18 60 / .34); border-color: rgb(251 113 133 / .75); }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .filter { border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; color: var(--muted); background: transparent; }
     .filter.active { color: #071225; background: var(--accent-2); border-color: var(--accent-2); font-weight: 800; }
@@ -68,12 +69,15 @@
     .card { border-radius: 18px; padding: clamp(16px, 3vw, 24px); }
     .card.mastered { border-color: rgb(74 222 128 / .65); }
     .card.review { border-color: rgb(251 191 36 / .65); }
+    .card.error-flagged { box-shadow: 0 0 0 2px rgb(251 113 133 / .7); }
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .tag { border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 8px; font-size: .75rem; }
     .status { font-weight: 850; font-size: .78rem; }
     .status.mastered { color: var(--good); }
     .status.review { color: var(--warn); }
+    .card-statuses { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .status.error { color: #fda4af; }
     .prompt { margin: 17px 0; font-size: 1.03rem; line-height: 1.65; }
     .question-figure { display: block; width: auto; max-width: min(100%, 430px); max-height: 300px; object-fit: contain; margin: 14px auto; border-radius: 10px; background: white; }
     .early-exam .question-figure { max-width: min(100%, 860px); max-height: 600px; }
@@ -84,11 +88,16 @@
     .early-exam[data-id="16"] .question-figure { width: min(100%, 860.0px); height: auto; max-width: none; max-height: none; }
     .early-exam[data-id="18"] .question-figure { width: min(100%, 685.12px); height: auto; max-width: none; max-height: none; }
     .homework-code { color: var(--muted); font-size: .82rem; margin-bottom: 10px; }
+    .formula-hint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 12px 0 4px; padding: 9px 11px; border-left: 3px solid var(--accent); border-radius: 8px; background: rgb(96 165 250 / .08); line-height: 1.55; }
+    .formula-hint strong { color: var(--accent-2); }
+    .formula-hint .formula-text { flex: 1 1 260px; min-width: 0; }
+    .formula-hint small { color: var(--muted); white-space: nowrap; }
     .homework-section { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; margin: 10px 0; background: #0a1121; }
+    .homework-section.with-figures { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .8fr); gap: 16px; align-items: start; }
     .homework-section h3 { margin: 0 0 7px; color: var(--accent-2); font-size: 1rem; }
     .homework-section p { margin: 0; white-space: pre-line; }
-    .homework-figures { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 12px; margin: 15px 0; }
-    .homework-figures .question-figure { margin: 0; max-height: 340px; }
+    .homework-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: start; justify-items: center; gap: 12px; margin: 0; }
+    .homework-figures .question-figure { width: 100%; height: auto; margin: 0; max-height: 340px; }
     .subquestions { display: grid; gap: 9px; margin: 15px 0; }
     .subquestion { width: 100%; border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; background: #0c1426; color: var(--text); text-align: left; }
     .response-reveal:hover, .response-reveal:focus-visible { border-color: var(--accent); outline: none; }
@@ -129,6 +138,7 @@
       .toolbar { grid-template-columns: 1fr 1fr; }
       .toolbar input { grid-column: 1 / -1; }
       .stats { grid-template-columns: 1fr; }
+      .homework-section.with-figures { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -143,6 +153,7 @@
         <div class="stat"><strong id="masteredCount">0</strong><span>Got it</span></div>
         <div class="stat"><strong id="reviewCount">0</strong><span>Needs review</span></div>
         <div class="stat"><strong id="remainingCount">0</strong><span>Not graded</span></div>
+        <div class="stat"><strong id="errorCount">0</strong><span>Reported errors</span></div>
       </div>
       <div class="progress-track" aria-label="Study progress"><div class="progress-fill" id="progressFill"></div></div>
     </header>
@@ -159,7 +170,7 @@
 
     <section class="panel setup" aria-label="Practice instructions">
       <strong>Practice instructions</strong>
-      <p>Select an option to check your answer. Use <strong>Got it</strong> or <strong>Needs review</strong> to save your progress.</p>
+      <p>Select an option to check your answer. Use <strong>Got it</strong> or <strong>Needs review</strong> to save progress. Friends can enter their name, sync, and use <strong>Report error</strong> to share a correction report.</p>
       <div class="sync-controls">
         <input id="syncUser" type="text" autocomplete="username" placeholder="Your name" aria-label="Progress sync name">
         <button class="button primary" id="syncButton" type="button">Load / sync progress</button>
@@ -12655,16 +12666,21 @@
     const resultCount = document.querySelector("#resultCount");
     const focusDialog = document.querySelector("#focusDialog");
     let activeTopic = "all";
+    let showFlaggedOnly = false;
     let order = questions.map(question => question.id);
     const syncUserInput = document.querySelector("#syncUser");
     const syncButton = document.querySelector("#syncButton");
     const syncStatus = document.querySelector("#syncStatus");
     const syncSettingsKey = `${APP_CONFIG.storageKey}:sync-settings-v1`;
+    const errorFlagsKey = `${APP_CONFIG.storageKey}:error-flags-v1`;
+    const sharedErrorReportsKey = `${APP_CONFIG.storageKey}:shared-error-reports-v1`;
     let syncSettings = loadSyncSettings();
     let syncTimer;
     let syncInFlight = false;
     let syncQueued = false;
     let progress = loadProgress();
+    let errorFlags = loadErrorFlags();
+    let sharedErrorReports = loadSharedErrorReports();
     let visibleQuestions = [];
     let focusIndex = 0;
     const revealed = new Set();
@@ -12700,6 +12716,11 @@
       syncSettings.changes[String(id)] = { status, changedAt: new Date().toISOString(), deviceId: syncSettings.deviceId };
       saveSyncSettings();
     }
+    function errorFlagChangeKey(id) { return `error-flag:${id}`; }
+    function markErrorChange(id, flagged) {
+      syncSettings.changes[errorFlagChangeKey(id)] = { flagged, changedAt: new Date().toISOString(), deviceId: syncSettings.deviceId };
+      saveSyncSettings();
+    }
     function scheduleSync() {
       if (!syncSettings.userId) return;
       clearTimeout(syncTimer);
@@ -12714,12 +12735,32 @@
       }
       return merged;
     }
-    function applyMergedProgress(changes) {
-      progress = {};
-      for (const [id, item] of Object.entries(changes || {})) {
-        if (item && (item.status === "mastered" || item.status === "review")) progress[id] = item.status;
+    function mergeSharedErrorReports(remoteReports, changes, userId) {
+      const mergedReports = cleanSharedErrorReports(remoteReports);
+      for (const [key, item] of Object.entries(changes || {})) {
+        const match = /^error-flag:(\d+)$/.exec(key);
+        if (!match || typeof item?.flagged !== "boolean" || !questionById(match[1])) continue;
+        const id = match[1];
+        mergedReports[id] = mergeChangeMaps({ [userId]: item }, mergedReports[id]);
       }
+      return mergedReports;
+    }
+    function applyMergedState(changes, reports = sharedErrorReports) {
+      progress = {};
+      errorFlags = {};
+      for (const [key, item] of Object.entries(changes || {})) {
+        const flagMatch = /^error-flag:(\d+)$/.exec(key);
+        if (flagMatch) {
+          if (item?.flagged && questionById(flagMatch[1])) errorFlags[flagMatch[1]] = true;
+        } else if (item && (item.status === "mastered" || item.status === "review") && questionById(key)) {
+          progress[key] = item.status;
+        }
+      }
+      sharedErrorReports = cleanSharedErrorReports(reports);
       saveProgress();
+      saveErrorFlags();
+      saveSharedErrorReports();
+      renderFilters();
       renderQuestions();
     }
     async function syncProgress() {
@@ -12727,13 +12768,19 @@
       const userId = normalizeUserId(syncUserInput.value);
       if (userId.length < 3) { syncStatus.textContent = "Enter at least 3 letters or numbers."; return; }
       if (!APP_CONFIG.jsonBinAccessKey) { syncStatus.textContent = "Progress sync is not configured."; return; }
-      if (!Object.keys(syncSettings.changes).length) {
-        const migratedAt = new Date().toISOString();
-        for (const [id, status] of Object.entries(progress)) syncSettings.changes[id] = { status, changedAt: migratedAt, deviceId: syncSettings.deviceId };
+      const migratedAt = new Date().toISOString();
+      for (const [id, status] of Object.entries(progress)) {
+        if (!syncSettings.changes[id]) syncSettings.changes[id] = { status, changedAt: migratedAt, deviceId: syncSettings.deviceId };
+      }
+      for (const id of Object.keys(errorFlags)) {
+        const key = errorFlagChangeKey(id);
+        if (!syncSettings.changes[key]) syncSettings.changes[key] = { flagged: true, changedAt: migratedAt, deviceId: syncSettings.deviceId };
       }
       syncSettings.userId = userId;
       syncUserInput.value = userId;
       saveSyncSettings();
+      renderFilters();
+      renderQuestions();
       syncInFlight = true;
       syncStatus.textContent = "Syncing…";
       try {
@@ -12746,16 +12793,18 @@
         if (root.version !== 1 || !root.users || Array.isArray(root.users)) throw new Error("Unsupported progress data");
         const remoteUser = root.users[userId] || {};
         const merged = mergeChangeMaps(syncSettings.changes, remoteUser.progress);
+        const mergedReports = mergeSharedErrorReports(root.errorReports, merged, userId);
         const now = new Date().toISOString();
-        const next = { ...root, users: { ...root.users, [userId]: { name: userId, progress: merged, updatedAt: now } }, updatedAt: now };
+        const nextUser = { ...remoteUser, name: userId, progress: merged, updatedAt: now };
+        const next = { ...root, users: { ...root.users, [userId]: nextUser }, errorReports: mergedReports, updatedAt: now };
         const write = await fetch(base, { method: "PUT", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(next) });
         if (!write.ok) throw new Error(`Update failed (${write.status})`);
         syncSettings.changes = merged;
         saveSyncSettings();
-        applyMergedProgress(merged);
+        applyMergedState(merged, mergedReports);
         syncStatus.textContent = `Synced as ${userId} at ${new Date().toLocaleTimeString()}.`;
       } catch (error) {
-        syncStatus.textContent = `${error.message}. Local progress is safe.`;
+        syncStatus.textContent = `${error.message}. Local progress and error reports are safe.`;
       } finally {
         syncInFlight = false;
         if (syncQueued) { syncQueued = false; scheduleSync(); }
@@ -12785,6 +12834,58 @@
         return false;
       }
     }
+    function cleanErrorFlags(value) {
+      const validIds = new Set(questions.map(question => String(question.id)));
+      const result = {};
+      if (!value || typeof value !== "object" || Array.isArray(value)) return result;
+      for (const [id, flagged] of Object.entries(value)) {
+        if (validIds.has(id) && flagged === true) result[id] = true;
+      }
+      return result;
+    }
+    function loadErrorFlags() {
+      try {
+        return cleanErrorFlags(JSON.parse(localStorage.getItem(errorFlagsKey) || "{}"));
+      } catch { return {}; }
+    }
+    function saveErrorFlags() {
+      try {
+        localStorage.setItem(errorFlagsKey, JSON.stringify(cleanErrorFlags(errorFlags)));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    function cleanSharedErrorReports(value) {
+      const validIds = new Set(questions.map(question => String(question.id)));
+      const result = {};
+      if (!value || typeof value !== "object" || Array.isArray(value)) return result;
+      for (const [id, reporters] of Object.entries(value)) {
+        if (!validIds.has(id) || !reporters || typeof reporters !== "object" || Array.isArray(reporters)) continue;
+        for (const [reporter, item] of Object.entries(reporters)) {
+          if (!/^[a-z0-9._-]{3,64}$/.test(reporter) || !item || typeof item.flagged !== "boolean") continue;
+          (result[id] ||= {})[reporter] = {
+            flagged: item.flagged,
+            changedAt: typeof item.changedAt === "string" ? item.changedAt : "",
+            deviceId: typeof item.deviceId === "string" ? item.deviceId : ""
+          };
+        }
+      }
+      return result;
+    }
+    function loadSharedErrorReports() {
+      try {
+        return cleanSharedErrorReports(JSON.parse(localStorage.getItem(sharedErrorReportsKey) || "{}"));
+      } catch { return {}; }
+    }
+    function saveSharedErrorReports() {
+      try {
+        localStorage.setItem(sharedErrorReportsKey, JSON.stringify(cleanSharedErrorReports(sharedErrorReports)));
+        return true;
+      } catch {
+        return false;
+      }
+    }
     function escapeText(value) {
       return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
     }
@@ -12794,11 +12895,37 @@
       return node.textContent.toLowerCase();
     }
     function questionById(id) { return questions.find(question => question.id === Number(id)); }
+    function activeErrorReporters(id) {
+      const questionId = String(id);
+      const reporters = new Set();
+      for (const [reporter, item] of Object.entries(sharedErrorReports[questionId] || {})) {
+        if (item?.flagged) reporters.add(reporter);
+      }
+      const currentUser = syncSettings.userId;
+      const localEvent = syncSettings.changes[errorFlagChangeKey(questionId)];
+      if (currentUser && localEvent && typeof localEvent.flagged === "boolean") {
+        if (localEvent.flagged) reporters.add(currentUser);
+        else reporters.delete(currentUser);
+      } else if (currentUser && errorFlags[questionId]) {
+        reporters.add(currentUser);
+      }
+      return [...reporters].sort();
+    }
+    function hasErrorReport(id) {
+      return errorFlags[String(id)] === true || activeErrorReporters(id).length > 0;
+    }
+    function errorReportLabel(id) {
+      const reporters = activeErrorReporters(id);
+      if (!reporters.length) return "Error reported locally";
+      if (reporters.length <= 3) return `Reported by ${reporters.join(", ")}`;
+      return `Reported by ${reporters.slice(0, 3).join(", ")} +${reporters.length - 3}`;
+    }
     function getVisibleQuestions() {
       const term = search.value.trim().toLowerCase();
       const byId = new Map(questions.map(question => [question.id, question]));
       return order.map(id => byId.get(id))
         .filter(question => activeTopic === "all" || question.topic === activeTopic)
+        .filter(question => !showFlaggedOnly || hasErrorReport(question.id))
         .filter(question => {
           const searchable = question.type === "homework"
             ? `${question.source || ""} ${question.code || ""} ${question.sections.map(section => section.text).join(" ")} ${question.responses.map(response => `${response.label} ${response.answers.join(" ")}`).join(" ")}`
@@ -12818,7 +12945,9 @@
         if (bHomework) return 1;
         return 0;
       });
-      filters.innerHTML = ["all", ...topics].map(topic => {
+      const flaggedCount = questions.filter(question => hasErrorReport(question.id)).length;
+      const flagFilter = `<button type="button" class="filter ${showFlaggedOnly ? "active" : ""}" data-flag-filter aria-pressed="${showFlaggedOnly}">Reported errors (${flaggedCount})</button>`;
+      filters.innerHTML = flagFilter + ["all", ...topics].map(topic => {
         const label = topic === "all" ? "All topics" : topic;
         return `<button type="button" class="filter ${topic === activeTopic ? "active" : ""}" data-topic="${escapeText(topic)}">${escapeText(label)}</button>`;
       }).join("");
@@ -12857,10 +12986,220 @@
       </button>`;
     }
 
+    const QUESTION_FORMULAS = Object.freeze({
+      "1": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "2": "\\(x=x_0+v_0t+\\frac{1}{2}at^2\\); \\(Av=\\mathrm{const}\\)",
+      "3": "\\(Av=\\mathrm{const}\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\); \\(P=P_0+\\rho gh\\)",
+      "4": "\\(\\mathbf F_{12}=\\frac{kq_1q_2}{r_{12}^2}\\hat{\\mathbf r}_{12}\\)",
+      "5": "\\(E=\\frac{\\sigma}{2\\epsilon_0}\\); \\(\\mathbf F=q\\mathbf E\\)",
+      "6": "\\(\\mathbf F=q\\mathbf E\\); \\(x=x_0+v_0t+\\frac{1}{2}at^2\\)",
+      "7": "\\(\\displaystyle\\oint \\mathbf E\\cdot d\\mathbf A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "8": "\\(\\mathbf E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "9": "\\(V=\\frac{kQ}{r}\\); \\(U=qV\\)",
+      "10": "\\(U=\\frac{kq_1q_2}{r}\\)",
+      "11": "\\(P=\\frac{F}{A}\\)",
+      "12": "\\(Av=\\mathrm{const}\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\)",
+      "13": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "14": "\\(\\mathbf F_{12}=\\frac{kq_1q_2}{r_{12}^2}\\hat{\\mathbf r}_{12}\\)",
+      "15": "\\(\\mathbf E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "16": "\\(\\mathbf F=q\\mathbf E\\); \\(x=x_0+v_0t+\\frac{1}{2}at^2\\)",
+      "17": "\\(E=\\frac{\\sigma}{2\\epsilon_0}\\)",
+      "18": "\\(\\displaystyle\\oint \\mathbf E\\cdot d\\mathbf A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "19": "\\(U=\\frac{kq_1q_2}{r}\\)",
+      "20": "\\(V=\\frac{kQ}{r}\\); \\(A_{\\mathrm{sphere}}=4\\pi R^2\\)",
+      "21": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "22": "\\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\); \\(Av=\\mathrm{const}\\)",
+      "23": "\\(P=P_0+\\rho gh\\); \\(P=\\frac{F}{A}\\)",
+      "24": "\\(E=\\frac{\\sigma}{2\\epsilon_0}\\); \\(\\Delta V=-Ed\\)",
+      "25": "\\(E=\\frac{\\sigma}{2\\epsilon_0}\\); \\(\\mathbf F=q\\mathbf E\\)",
+      "26": "\\(\\mathbf E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "27": "\\(\\displaystyle\\oint \\mathbf E\\cdot d\\mathbf A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "28": "\\(\\displaystyle\\oint \\mathbf E\\cdot d\\mathbf A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\); \\(A_{\\mathrm{sphere}}=4\\pi R^2\\)",
+      "29": "\\(U=-\\mathbf p\\cdot\\mathbf E\\)",
+      "30": "\\(V=\\frac{kQ}{r}\\); \\(U=qV\\)",
+      "31": "\\(P=\\frac{F}{A}\\)",
+      "32": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "33": "\\(Av=\\mathrm{const}\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\); \\(P=P_0+\\rho gh\\)",
+      "34": "\\(\\mathbf F_{12}=\\frac{kq_1q_2}{r_{12}^2}\\hat{\\mathbf r}_{12}\\)",
+      "35": "\\(\\mathbf F=q\\mathbf E\\)",
+      "36": "\\(\\mathbf F=q\\mathbf E\\); \\(x=x_0+v_0t+\\frac{1}{2}at^2\\)",
+      "37": "\\(\\mathbf E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "38": "\\(\\displaystyle\\oint \\mathbf E\\cdot d\\mathbf A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "39": "\\(U=qV\\)",
+      "40": "\\(V=\\frac{kQ}{r}\\)",
+      "41": "Concept only — no equation-sheet formula needed.",
+      "42": "Concept only — no equation-sheet formula needed.",
+      "43": "\\(P=\\frac{F}{A}\\)",
+      "44": "\\(P=\\frac{F}{A}\\)",
+      "45": "\\(P=P_0+\\rho gh\\)",
+      "46": "\\(P=P_0+\\rho gh\\); \\(P=\\frac{F}{A}\\)",
+      "47": "\\(P=P_0+\\rho gh\\)",
+      "48": "\\(P=P_0+\\rho gh\\)",
+      "49": "\\(P=P_0+\\rho gh\\)",
+      "50": "\\(P=P_0+\\rho gh\\)",
+      "51": "\\(P=F/A\\)",
+      "52": "\\(P=P_0+\\rho gh\\); \\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "53": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "54": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "55": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "56": "Concept only — no equation-sheet formula needed.",
+      "57": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "58": "Concept only — no equation-sheet formula needed.",
+      "59": "\\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "60": "\\(P=P_0+\\rho gh\\); \\(P=F/A\\); \\(F_B=\\rho_{\\mathrm{fluid}}gV\\)",
+      "61": "Concept only — no equation-sheet formula needed.",
+      "62": "\\(Av=\\mathrm{const}\\)",
+      "63": "\\(Av=\\mathrm{const}\\)",
+      "64": "\\(Av=\\mathrm{const}\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\)",
+      "65": "\\(Av=\\mathrm{const}\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\)",
+      "66": "\\(Av=\\mathrm{const}\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\)",
+      "67": "\\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\); \\(x=x_0+v_0t+\\frac{1}{2}at^2\\)",
+      "68": "\\(Av=\\mathrm{const}\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\)",
+      "69": "\\(Av=\\mathrm{const}\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\)",
+      "70": "\\(P=P_0+\\rho gh\\); \\(P+\\frac{1}{2}\\rho v^2+\\rho gy=\\mathrm{const}\\)",
+      "71": "\\(\\vec F_{12}=\\frac{kq_1q_2}{r_{12}^2}\\hat{\\mathbf r}_{12}\\)",
+      "72": "\\(\\vec F_{12}=\\frac{kq_1q_2}{r_{12}^2}\\hat{\\mathbf r}_{12}\\)",
+      "73": "Concept only — no equation-sheet formula needed.",
+      "74": "Concept only — no equation-sheet formula needed.",
+      "75": "Concept only — no equation-sheet formula needed.",
+      "76": "Concept only — no equation-sheet formula needed.",
+      "77": "\\(\\vec E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "78": "\\(\\vec E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\); \\(\\vec F=q\\vec E\\)",
+      "79": "\\(\\vec E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "80": "\\(\\vec F=q\\vec E\\)",
+      "81": "\\(\\vec F=q\\vec E\\)",
+      "82": "\\(\\vec F=q\\vec E\\)",
+      "83": "\\(\\vec F=q\\vec E\\); \\(x=x_0+v_0t+\\frac{1}{2}at^2\\)",
+      "84": "\\(\\vec F=q\\vec E\\)",
+      "85": "\\(\\vec E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "86": "\\(\\vec E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "87": "\\(\\vec E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "88": "Concept only — no equation-sheet formula needed.",
+      "89": "\\(\\vec E=\\frac{kQ}{r^2}\\hat{\\mathbf r}\\)",
+      "90": "Concept only — no equation-sheet formula needed.",
+      "91": "Concept only — no equation-sheet formula needed.",
+      "92": "\\(\\displaystyle\\oint \\vec E\\cdot d\\vec A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "93": "Concept only — no equation-sheet formula needed.",
+      "94": "Concept only — no equation-sheet formula needed.",
+      "95": "\\(\\displaystyle\\oint \\vec E\\cdot d\\vec A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "96": "\\(\\displaystyle\\oint \\vec E\\cdot d\\vec A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "97": "\\(\\displaystyle\\oint \\vec E\\cdot d\\vec A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "98": "\\(\\displaystyle\\oint \\vec E\\cdot d\\vec A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "99": "\\(\\displaystyle\\oint \\vec E\\cdot d\\vec A=\\frac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "100": "\\(E=\\frac{\\sigma}{2\\epsilon_0}\\)",
+      "101": "\\(E=\\dfrac{\\sigma}{2\\epsilon_0}\\)",
+      "102": "\\(\\displaystyle \\oint \\mathbf E\\cdot d\\mathbf A=\\dfrac{Q_{\\mathrm{in}}}{\\epsilon_0}\\); \\(E=\\dfrac{2k\\lambda}{r}\\)",
+      "103": "\\(\\displaystyle \\oint \\mathbf E\\cdot d\\mathbf A=\\dfrac{Q_{\\mathrm{in}}}{\\epsilon_0}\\); \\(E=\\dfrac{2k\\lambda}{r}\\)",
+      "104": "\\(V_{\\mathrm{sphere}}=\\dfrac{4}{3}\\pi R^3\\); \\(\\displaystyle \\oint \\mathbf E\\cdot d\\mathbf A=\\dfrac{Q_{\\mathrm{in}}}{\\epsilon_0}\\)",
+      "105": "\\(V_{\\mathrm{sphere}}=\\dfrac{4}{3}\\pi R^3\\); \\(E=\\dfrac{kQ}{r^2}\\hat{\\mathbf r}\\); \\(F=qE\\); \\(F_c=\\dfrac{mv^2}{r}\\)",
+      "106": "\\(E=\\dfrac{\\sigma}{2\\epsilon_0}\\)",
+      "107": "\\(\\displaystyle \\oint \\mathbf E\\cdot d\\mathbf A=\\dfrac{Q_{\\mathrm{in}}}{\\epsilon_0}\\); \\(E=\\dfrac{2k\\lambda}{r}\\)",
+      "108": "\\(V_{\\mathrm{sphere}}=\\dfrac{4}{3}\\pi R^3\\); \\(\\displaystyle \\oint \\mathbf E\\cdot d\\mathbf A=\\dfrac{Q_{\\mathrm{in}}}{\\epsilon_0}\\); \\(A_{\\mathrm{sphere}}=4\\pi R^2\\)",
+      "109": "\\(U=qV\\)",
+      "110": "\\(\\displaystyle \\Delta V=-\\int_A^B \\mathbf E\\cdot d\\vec\\ell\\); \\(\\Delta V=-Ed\\)",
+      "111": "\\(\\Delta V=-Ed\\); \\(F=qE\\); \\(U=qV\\)",
+      "112": "\\(U=\\dfrac{kq_1q_2}{r}\\)",
+      "113": "Concept only — no equation-sheet formula needed.",
+      "114": "\\(V=\\dfrac{kQ}{r}\\)",
+      "115": "\\(\\vec\\tau=\\mathbf p\\times\\mathbf E\\); \\(U=-\\mathbf p\\cdot\\mathbf E\\)",
+      "116": "\\(C_0=\\epsilon_0\\dfrac{A}{d}\\); \\(\\dfrac{1}{C_{\\mathrm{eq}}}=\\dfrac{1}{C_1}+\\dfrac{1}{C_2}+\\dfrac{1}{C_3}+\\cdots\\); \\(Q=CV\\); \\(C_{\\mathrm{eq}}=C_1+C_2+C_3+\\cdots\\); \\(U=\\dfrac12QV=\\dfrac{Q^2}{2C}=\\dfrac12CV^2\\); \\(C=\\kappa C_0\\)",
+      "117": "\\(\\displaystyle \\oint \\mathbf E\\cdot d\\mathbf A=\\dfrac{Q_{\\mathrm{in}}}{\\epsilon_0}\\); \\(\\displaystyle \\Delta V=-\\int_A^B \\mathbf E\\cdot d\\vec\\ell\\); \\(Q=CV\\); \\(A_{\\mathrm{sphere}}=4\\pi R^2\\)",
+      "118": "\\(\\displaystyle \\oint \\mathbf E\\cdot d\\mathbf A=\\dfrac{Q_{\\mathrm{in}}}{\\epsilon_0}\\); \\(\\displaystyle \\Delta V=-\\int_A^B \\mathbf E\\cdot d\\vec\\ell\\); \\(Q=CV\\)",
+      "119": "\\(C_{\\mathrm{eq}}=C_1+C_2+C_3+\\cdots\\); \\(Q=CV\\)",
+      "120": "\\(\\dfrac{1}{C_{\\mathrm{eq}}}=\\dfrac{1}{C_1}+\\dfrac{1}{C_2}+\\dfrac{1}{C_3}+\\cdots\\); \\(Q=CV\\)",
+      "121": "\\(Q=CV\\); \\(C_{\\mathrm{eq}}=C_1+C_2+C_3+\\cdots\\)",
+      "122": "\\(\\dfrac{1}{C_{\\mathrm{eq}}}=\\dfrac{1}{C_1}+\\dfrac{1}{C_2}+\\dfrac{1}{C_3}+\\cdots\\); \\(C_{\\mathrm{eq}}=C_1+C_2+C_3+\\cdots\\)",
+      "123": "\\(U=\\dfrac12QV=\\dfrac{Q^2}{2C}=\\dfrac12CV^2\\); \\(Q=CV\\); \\(C_0=\\epsilon_0\\dfrac{A}{d}\\); \\(C_{\\mathrm{eq}}=C_1+C_2+C_3+\\cdots\\)",
+      "124": "\\(C=\\kappa C_0\\); \\(Q=CV\\); \\(U=\\dfrac12QV=\\dfrac{Q^2}{2C}=\\dfrac12CV^2\\)",
+      "125": "\\(C_0=\\epsilon_0\\dfrac{A}{d}\\); \\(Q=CV\\); \\(C=\\kappa C_0\\); \\(U=\\dfrac12QV=\\dfrac{Q^2}{2C}=\\dfrac12CV^2\\)",
+      "126": "\\(R=\\rho\\dfrac{\\ell}{A}\\); \\(V=IR\\)",
+      "127": "Concept only — no equation-sheet formula needed.",
+      "128": "\\(I=nqv_dA\\)",
+      "129": "\\(I=nqv_dA\\); \\(R=\\rho\\dfrac{\\ell}{A}\\); \\(V=IR\\); \\(\\Delta V=-Ed\\)",
+      "130": "\\(V=IR\\); \\(R=\\rho\\dfrac{\\ell}{A}\\)",
+      "131": "\\(R=\\rho\\dfrac{\\ell}{A}\\)",
+      "132": "\\(R=\\rho\\dfrac{\\ell}{A}\\)",
+      "133": "Concept only — no equation-sheet formula needed.",
+      "134": "\\(R=\\rho\\dfrac{\\ell}{A}\\); \\(V=IR\\); \\(\\rho=\\rho_{20}[1+\\alpha(T-20^\\circ)]\\)",
+      "135": "\\(V=IR\\); \\(P=I^2R\\)",
+      "136": "\\(V=IR\\); \\(P=I^2R\\)",
+      "137": "\\(V=IR\\); \\(P=I^2R\\)",
+      "138": "\\(U=qV\\)",
+      "139": "\\(V=IR\\)",
+      "140": "\\(R_{\\mathrm{eq}}=R_1+R_2+R_3+\\cdots\\); \\(\\dfrac{1}{R_{\\mathrm{eq}}}=\\dfrac{1}{R_1}+\\dfrac{1}{R_2}+\\dfrac{1}{R_3}+\\cdots\\); \\(V=IR\\); \\(P=I^2R\\)",
+      "141": "\\(R_{\\mathrm{eq}}=R_1+R_2+R_3+\\cdots\\); \\(\\dfrac{1}{R_{\\mathrm{eq}}}=\\dfrac{1}{R_1}+\\dfrac{1}{R_2}+\\dfrac{1}{R_3}+\\cdots\\)",
+      "142": "\\(R_{\\mathrm{eq}}=R_1+R_2+R_3+\\cdots\\); \\(\\dfrac{1}{R_{\\mathrm{eq}}}=\\dfrac{1}{R_1}+\\dfrac{1}{R_2}+\\dfrac{1}{R_3}+\\cdots\\); \\(V=IR\\); \\(P=I^2R\\)",
+      "143": "\\(R_{\\mathrm{eq}}=R_1+R_2+R_3+\\cdots\\); \\(\\dfrac{1}{R_{\\mathrm{eq}}}=\\dfrac{1}{R_1}+\\dfrac{1}{R_2}+\\dfrac{1}{R_3}+\\cdots\\); \\(V=IR\\)",
+      "144": "\\(R_{\\mathrm{eq}}=R_1+R_2+R_3+\\cdots\\); \\(\\dfrac{1}{R_{\\mathrm{eq}}}=\\dfrac{1}{R_1}+\\dfrac{1}{R_2}+\\dfrac{1}{R_3}+\\cdots\\); \\(V=IR\\)",
+      "145": "\\(R_{\\mathrm{eq}}=R_1+R_2+R_3+\\cdots\\); \\(\\dfrac{1}{R_{\\mathrm{eq}}}=\\dfrac{1}{R_1}+\\dfrac{1}{R_2}+\\dfrac{1}{R_3}+\\cdots\\); \\(V=IR\\); \\(P=I^2R\\)",
+      "146": "\\(V=IR\\); \\(P=I^2R\\)",
+      "147": "\\(V=IR\\); \\(U=qV\\); \\(P=I^2R\\)",
+      "148": "\\(V=IR\\)",
+      "149": "\\(Q=CV\\); \\(V=IR\\); \\(Q(t)=C\\mathcal E(1-e^{-t/RC})\\); \\(Q(t)=Q_0e^{-t/RC}\\); \\(I(t)=I_0e^{-t/RC}\\)",
+      "150": "\\(Q(t)=C\\mathcal E(1-e^{-t/RC})\\); \\(Q=CV\\); \\(V=IR\\); \\(I(t)=I_0e^{-t/RC}\\)",
+      "151": "\\(\\vec F=q\\vec v\\times\\vec B\\)",
+      "152": "\\(\\vec F=q\\vec v\\times\\vec B\\)",
+      "153": "\\(T=\\frac{2\\pi m}{qB}\\); \\(r=\\frac{mv}{qB}\\)",
+      "154": "\\(\\vec F=q\\vec v\\times\\vec B\\)",
+      "155": "\\(T=\\frac{2\\pi m}{qB}\\); \\(r=\\frac{mv}{qB}\\)",
+      "156": "\\(r=\\frac{mv}{qB}\\)",
+      "157": "\\(\\vec F=q\\vec E\\); \\(\\vec F=q\\vec v\\times\\vec B\\); \\(r=\\frac{mv}{qB}\\)",
+      "158": "\\(\\vec F=I\\vec\\ell\\times\\vec B\\)",
+      "159": "\\(\\vec F=I\\vec\\ell\\times\\vec B\\); \\(\\vec\\tau=\\vec r\\times\\vec F\\)",
+      "160": "\\(\\vec F=I\\vec\\ell\\times\\vec B\\)",
+      "161": "\\(\\vec\\mu=NI\\vec A\\); \\(\\vec\\tau=\\vec\\mu\\times\\vec B\\)",
+      "162": "\\(\\vec\\mu=NI\\vec A\\); \\(\\vec\\tau=\\vec\\mu\\times\\vec B\\); \\(U=-\\vec\\mu\\cdot\\vec B\\)",
+      "163": "\\(\\vec\\mu=NI\\vec A\\); \\(\\vec\\tau=\\vec\\mu\\times\\vec B\\)",
+      "164": "\\(B=\\frac{\\mu_0 I}{2R}\\)",
+      "165": "\\(B=\\frac{\\mu_0 I}{2\\pi R}\\)",
+      "166": "\\(B=\\frac{\\mu_0 I}{2\\pi R}\\)",
+      "167": "\\(B=\\frac{\\mu_0 I}{2\\pi R}\\)",
+      "168": "\\(B=\\frac{\\mu_0 I}{2\\pi R}\\); \\(\\vec F=I\\vec\\ell\\times\\vec B\\)",
+      "169": "\\(B=\\frac{\\mu_0 I}{2\\pi R}\\); \\(\\vec F=I\\vec\\ell\\times\\vec B\\)",
+      "170": "\\(B=\\mu_0 nI\\)",
+      "171": "\\(B=\\mu_0 nI\\); \\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\)",
+      "172": "\\(\\oint\\vec B\\cdot d\\vec\\ell=\\mu_0 I_{\\mathrm{in}}\\); \\(B=\\mu_0 nI\\)",
+      "173": "\\(\\oint\\vec B\\cdot d\\vec\\ell=\\mu_0 I_{\\mathrm{in}}\\)",
+      "174": "\\(\\vec F=q\\vec E\\); \\(\\vec F=q\\vec v\\times\\vec B\\); \\(\\Delta V=-Ed\\); \\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\); \\(\\mathcal E=-N\\frac{d\\phi_B}{dt}\\); \\(\\mathcal E=B\\ell v\\); \\(V=IR\\); \\(\\vec F=I\\vec\\ell\\times\\vec B\\); \\(P=I^2R\\)",
+      "175": "\\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\); \\(\\mathcal E=-N\\frac{d\\phi_B}{dt}\\)",
+      "176": "\\(\\mathcal E=B\\ell v\\); \\(V=IR\\)",
+      "177": "\\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\); \\(\\mathcal E=-N\\frac{d\\phi_B}{dt}\\); \\(\\mathcal E=B\\ell v\\); \\(V=IR\\); \\(\\vec F=I\\vec\\ell\\times\\vec B\\)",
+      "178": "Concept only — no equation-sheet formula needed.",
+      "179": "\\(B=\\mu_0 nI\\); \\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\); \\(\\mathcal E=-N\\frac{d\\phi_B}{dt}\\)",
+      "180": "\\(B=\\mu_0 nI\\); \\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\); \\(\\mathcal E=-N\\frac{d\\phi_B}{dt}\\); \\(V=IR\\); \\(B=\\frac{\\mu_0 I}{2R}\\)",
+      "181": "\\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\); \\(\\mathcal E=-N\\frac{d\\phi_B}{dt}\\)",
+      "182": "Concept only — no equation-sheet formula needed.",
+      "183": "\\(\\mathcal E_L=-L\\frac{dI}{dt}\\); \\(L=\\frac{\\mu_0N^2A}{\\ell}\\)",
+      "184": "\\(I(t)=\\frac{\\mathcal E}{R}\\left(1-e^{-Rt/L}\\right)\\)",
+      "185": "\\(I(t)=\\frac{\\mathcal E}{R}\\left(1-e^{-Rt/L}\\right)\\); \\(V=IR\\); \\(\\mathcal E_L=-L\\frac{dI}{dt}\\)",
+      "186": "\\(V=IR\\); \\(P=I^2R\\); \\(U=\\frac12LI^2\\)",
+      "187": "\\(V=IR\\); \\(U=\\frac12LI^2\\); \\(I(t)=\\frac{\\mathcal E}{R}\\left(1-e^{-Rt/L}\\right)\\)",
+      "188": "\\(R_{\\mathrm{eq}}=R_1+R_2+R_3+\\cdots\\); \\(\\frac{1}{R_{\\mathrm{eq}}}=\\frac{1}{R_1}+\\frac{1}{R_2}+\\frac{1}{R_3}+\\cdots\\); \\(V=IR\\); \\(U=\\frac12LI^2\\); \\(I(t)=I_0e^{-Rt/L}\\)"
+    });
+
+    const HOMEWORK_FIGURE_SECTIONS = Object.freeze({
+      61: [1, 2],
+      74: [0, 7],
+      104: [3, 3, 3, 3],
+      116: [0, -1, 1, 3, 3, 5, 6, 12],
+      126: [3, 6, 10, 11, 11, 13],
+      149: [0, 1, 2, 3, 7, 5, 6, 10],
+      172: [0, 1, 5, 6, 8, 10],
+      174: [0, 2, 14]
+    });
+
     function homeworkHtml(question) {
-      const figureGallery = question.figures.length ? `<div class="homework-figures">${question.figures.map((figure, index) =>
-        `<img class="question-figure" src="${escapeText(figure.src)}" alt="${escapeText(figure.alt || `${question.topic} question figure ${index + 1}`)}" loading="lazy">`
-      ).join("")}</div>` : "";
+      const figureSections = HOMEWORK_FIGURE_SECTIONS[question.id] || [];
+      const figuresBySection = question.sections.map(() => []);
+      const contextFigures = [];
+      question.figures.forEach((figure, index) => {
+        const mappedSection = Number.isInteger(figureSections[index]) ? figureSections[index] : 0;
+        if (mappedSection === -1) contextFigures.push({ figure, index });
+        else {
+          const sectionIndex = Math.min(Math.max(mappedSection, 0), question.sections.length - 1);
+          figuresBySection[sectionIndex].push({ figure, index });
+        }
+      });
       const used = new Set();
       const unassigned = question.responses.map((response, index) => ({ response, index })).filter(item => !item.response.part);
       const blocks = [];
@@ -12868,18 +13207,21 @@
         const matches = question.responses.map((response, index) => ({ response, index }))
           .filter(item => item.response.part && item.response.part === section.label);
         matches.forEach(item => used.add(item.index));
-        blocks.push(`<section class="homework-section">
-          ${section.label ? `<h3>${escapeText(section.label)}</h3>` : ""}
-          <p>${escapeText(section.text)}</p>
-          ${matches.length ? `<div class="subquestions">${matches.map(item => homeworkResponseHtml(question, item.response, item.index)).join("")}</div>` : ""}
+        const embedded = sectionIndex === 0 ? unassigned : [];
+        embedded.forEach(item => used.add(item.index));
+        const sectionFigures = figuresBySection[sectionIndex];
+        const figuresHtml = sectionFigures.length ? `<div class="homework-figures">${sectionFigures.map(({ figure, index }) =>
+          `<img class="question-figure" src="${escapeText(figure.src)}" alt="${escapeText(figure.alt || `${question.topic} question figure ${index + 1}`)}" loading="lazy">`
+        ).join("")}</div>` : "";
+        blocks.push(`<section class="homework-section ${sectionFigures.length ? "with-figures" : ""}">
+          <div class="homework-section-main">
+            ${section.label ? `<h3>${escapeText(section.label)}</h3>` : ""}
+            <p>${escapeText(section.text)}</p>
+            ${matches.length ? `<div class="subquestions">${matches.map(item => homeworkResponseHtml(question, item.response, item.index)).join("")}</div>` : ""}
+            ${embedded.length ? `<div class="subquestions embedded-responses">${embedded.map(item => homeworkResponseHtml(question, item.response, item.index)).join("")}</div>` : ""}
+          </div>
+          ${figuresHtml}
         </section>`);
-        if (sectionIndex === 0) {
-          blocks.push(figureGallery);
-          if (unassigned.length) {
-            unassigned.forEach(item => used.add(item.index));
-            blocks.push(`<div class="subquestions embedded-responses">${unassigned.map(item => homeworkResponseHtml(question, item.response, item.index)).join("")}</div>`);
-          }
-        }
       });
       const remaining = question.responses.map((response, index) => ({ response, index })).filter(item => !used.has(item.index));
       if (remaining.length) blocks.push(`<div class="subquestions">${remaining.map(item => homeworkResponseHtml(question, item.response, item.index)).join("")}</div>`);
@@ -12890,14 +13232,22 @@
       };
       const completion = completionMessages[question.completion] ? `<p class="feedback incomplete">${completionMessages[question.completion]}</p>` : "";
       const moreContext = question.fullContext ? `<details class="more-context"><summary>More context</summary>${question.fullContext.map(section => `<section><strong>${escapeText(section.label || "Original captured context")}</strong><p>${escapeText(section.text)}</p></section>`).join("")}</details>` : "";
-      return `<div class="homework-code">${escapeText(question.code)}</div>${blocks.join("")}${completion}${moreContext}`;
+      const contextFiguresHtml = contextFigures.length ? `<section class="homework-section with-figures">
+        <div class="homework-section-main"><h3>Reference figure</h3><p>Additional context from the original assignment.</p></div>
+        <div class="homework-figures">${contextFigures.map(({ figure, index }) => `<img class="question-figure" src="${escapeText(figure.src)}" alt="${escapeText(figure.alt || `${question.topic} question figure ${index + 1}`)}" loading="lazy">`).join("")}</div>
+      </section>` : "";
+      return `<div class="homework-code">${escapeText(question.code)}</div>${contextFiguresHtml}${blocks.join("")}${completion}${moreContext}`;
     }
 
     function questionHtml(question, focused = false) {
       const status = progress[question.id] || "";
+      const ownReport = errorFlags[question.id] === true;
+      const canReport = Boolean(syncSettings.userId);
+      const hasError = hasErrorReport(question.id);
+      const reportLabel = hasError ? errorReportLabel(question.id) : "";
       const isRevealed = revealed.has(question.id);
       const type = QUESTION_TYPES[question.type];
-      return `<article class="${focused ? "" : "card "}${status}${question.id <= 20 ? " early-exam" : ""}" data-id="${question.id}">
+      return `<article class="${focused ? "" : "card "}${status}${hasError ? " error-flagged" : ""}${question.id <= 20 ? " early-exam" : ""}" data-id="${question.id}">
         <div class="card-head">
           <div class="meta">
             <span class="tag">Question ${question.id}</span>
@@ -12905,14 +13255,19 @@
             <span class="tag">${escapeText(type.label)}</span>
             ${question.source ? `<span class="tag">${escapeText(question.source)}</span>` : ""}
           </div>
-          <span class="status ${status}">${statusLabel(status)}</span>
+          <div class="card-statuses">
+            <span class="status ${status}">${statusLabel(status)}</span>
+            ${hasError ? `<span class="status error">${escapeText(reportLabel)}</span>` : ""}
+          </div>
         </div>
+        <div class="formula-hint"><strong>Needed formula:</strong><span class="formula-text">${escapeText(QUESTION_FORMULAS[question.id])}</span><small>EQ-2023.pdf · p. 1</small></div>
         ${question.type === "homework" ? `<div class="prompt homework-problem ${isRevealed ? "homework-revealed" : ""}">${homeworkHtml(question)}</div>` : `<div class="prompt">${question.prompt}${question.image ? `<img class="question-figure" src="${escapeText(question.image)}" alt="Diagram for ${escapeText(question.source || `question ${question.id}`)}">` : ""}</div>`}
         ${choicesHtml(question)}
         ${feedbackHtml(question)}
         ${question.type === "homework" ? "" : `<div class="answer ${isRevealed ? "visible" : ""}">${question.answer}</div>`}
         <div class="actions">
           ${type.objective ? "" : `<button class="button" type="button" data-reveal>${isRevealed ? "Hide all answers" : "Show all answers"}</button>`}
+          <button class="button ${ownReport ? "error-flagged" : ""}" type="button" data-error aria-pressed="${ownReport}" ${canReport ? "" : "disabled"}>${canReport ? (ownReport ? "Clear my report" : "Report error") : "Enter name to report"}</button>
           <button class="button" type="button" data-grade="review">Needs review</button>
           <button class="button primary" type="button" data-grade="mastered">Got it</button>
         </div>
@@ -12922,11 +13277,13 @@
     function updateStats() {
       const mastered = questions.filter(question => progress[question.id] === "mastered").length;
       const review = questions.filter(question => progress[question.id] === "review").length;
+      const flagged = questions.filter(question => hasErrorReport(question.id)).length;
       const graded = mastered + review;
       document.querySelector("#totalCount").textContent = questions.length;
       document.querySelector("#masteredCount").textContent = mastered;
       document.querySelector("#reviewCount").textContent = review;
       document.querySelector("#remainingCount").textContent = questions.length - graded;
+      document.querySelector("#errorCount").textContent = flagged;
       document.querySelector("#progressFill").style.width = `${questions.length ? (mastered / questions.length) * 100 : 0}%`;
     }
 
@@ -12966,6 +13323,33 @@
       scheduleSync();
       if (focusDialog.open) renderFocus();
     }
+    function toggleErrorFlag(id) {
+      if (!syncSettings.userId) {
+        syncStatus.textContent = "Enter your name and load / sync before reporting an error.";
+        return;
+      }
+      const flagged = errorFlags[id] !== true;
+      if (flagged) errorFlags[id] = true;
+      else delete errorFlags[id];
+      markErrorChange(id, flagged);
+      const saved = saveErrorFlags();
+      renderFilters();
+      renderQuestions();
+      syncStatus.textContent = saved
+        ? syncSettings.userId
+          ? `Question ${id} ${flagged ? `will be reported as ${syncSettings.userId}` : `report by ${syncSettings.userId} will be cleared`} when sync completes.`
+          : `Question ${id} ${flagged ? "report saved locally; enter your name and sync to share it" : "local report cleared"}.`
+        : `Question ${id} report is kept for this session, but this browser blocked local saving.`;
+      scheduleSync();
+      if (focusDialog.open) {
+        visibleQuestions = getVisibleQuestions();
+        if (!visibleQuestions.length) focusDialog.close();
+        else {
+          focusIndex = Math.min(focusIndex, visibleQuestions.length - 1);
+          renderFocus();
+        }
+      }
+    }
     function choose(question, index) {
       if (revealed.has(question.id)) return;
       selections[question.id] = index;
@@ -12993,17 +13377,24 @@
       const choice = event.target.closest("[data-select]");
       const responseReveal = event.target.closest("[data-response-reveal]");
       const reveal = event.target.closest("[data-reveal]");
+      const errorToggle = event.target.closest("[data-error]");
       const grade = event.target.closest("[data-grade]");
       if (choice) choose(question, Number(choice.dataset.select));
       else if (responseReveal) toggleResponse(question, Number(responseReveal.dataset.responseReveal));
       else if (reveal) toggleReveal(question);
+      else if (errorToggle) toggleErrorFlag(question.id);
       else if (grade) setStatus(question.id, grade.dataset.grade);
     }
 
     filters.addEventListener("click", event => {
-      const button = event.target.closest("[data-topic]");
-      if (!button) return;
-      activeTopic = button.dataset.topic;
+      const flagButton = event.target.closest("[data-flag-filter]");
+      if (flagButton) {
+        showFlaggedOnly = !showFlaggedOnly;
+      } else {
+        const topicButton = event.target.closest("[data-topic]");
+        if (!topicButton) return;
+        activeTopic = topicButton.dataset.topic;
+      }
       renderFilters();
       renderQuestions();
     });
@@ -13018,7 +13409,8 @@
     });
     document.querySelector("#resetButton").addEventListener("click", () => {
       if (Object.keys(progress).length && confirm("Clear all saved progress for this exam?")) {
-        for (const id of new Set([...Object.keys(progress), ...Object.keys(syncSettings.changes)])) markProgressChange(id, null);
+        const gradeIds = Object.keys(syncSettings.changes).filter(key => /^\d+$/.test(key));
+        for (const id of new Set([...Object.keys(progress), ...gradeIds])) markProgressChange(id, null);
         progress = {};
         saveProgress();
         renderQuestions();
