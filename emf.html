@@ -10677,6 +10677,14 @@
 
     function renderFilters() {
       const topics = [...new Set(questions.map(question => question.topic))];
+      topics.sort((a, b) => {
+        const aHomework = /^HW(\d+)$/.exec(a);
+        const bHomework = /^HW(\d+)$/.exec(b);
+        if (aHomework && bHomework) return Number(aHomework[1]) - Number(bHomework[1]);
+        if (aHomework) return -1;
+        if (bHomework) return 1;
+        return 0;
+      });
       filters.innerHTML = ["all", ...topics].map(topic => {
         const label = topic === "all" ? "All topics" : topic;
         return `<button type="button" class="filter ${topic === activeTopic ? "active" : ""}" data-topic="${escapeText(topic)}">${escapeText(label)}</button>`;
