@@ -56,7 +56,8 @@
     .button.primary { color: #071225; background: var(--accent); border-color: var(--accent); }
     .button.danger { color: #fecdd3; }
     .button.error-flagged { color: #fff1f2; background: rgb(190 18 60 / .34); border-color: rgb(251 113 133 / .75); }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+    .filter-label { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-left: 4px; }
     .filter { border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; color: var(--muted); background: transparent; }
     .filter.active { color: #071225; background: var(--accent-2); border-color: var(--accent-2); font-weight: 800; }
     .setup { color: var(--muted); line-height: 1.6; }
@@ -214,6 +215,35 @@
       code: { label: "Worked Problem", objective: false },
       homework: { label: "WebAssign Problem", objective: false }
     };
+
+    const SUBJECT_BY_CHAPTER = Object.freeze({
+      14: "Fluid Mechanics",
+      22: "Electric Fields",
+      23: "Gauss’s Law",
+      24: "Electric Potential & Capacitance",
+      25: "Electric Potential & Capacitance",
+      26: "Circuits",
+      27: "Circuits",
+      28: "Magnetism",
+      29: "Magnetism",
+      30: "Induction & Inductance",
+      31: "Induction & Inductance"
+    });
+    const SUBJECT_BY_TOPIC = Object.freeze({
+      Fluids: "Fluid Mechanics",
+      Electrostatics: "Electric Fields",
+      "Gauss’s Law": "Gauss’s Law",
+      "Electric Potential": "Electric Potential & Capacitance"
+    });
+    const SUBJECT_ORDER = Object.freeze([
+      "Fluid Mechanics",
+      "Electric Fields",
+      "Gauss’s Law",
+      "Electric Potential & Capacitance",
+      "Circuits",
+      "Magnetism",
+      "Induction & Inductance"
+    ]);
 
     const questions = [
   {
@@ -12895,6 +12925,15 @@
       return node.textContent.toLowerCase();
     }
     function questionById(id) { return questions.find(question => question.id === Number(id)); }
+    function subjectForQuestion(question) {
+      const chapter = /\b(14|22|23|24|25|26|27|28|29|30|31)\./i.exec(question.code || "")?.[1];
+      return SUBJECT_BY_CHAPTER[chapter] || SUBJECT_BY_TOPIC[question.topic] || question.topic;
+    }
+    function topicFilterMatches(question) {
+      if (activeTopic === "all") return true;
+      if (activeTopic.startsWith("subject:")) return subjectForQuestion(question) === activeTopic.slice(8);
+      return question.topic === activeTopic;
+    }
     function activeErrorReporters(id) {
       const questionId = String(id);
       const reporters = new Set();
@@ -12924,33 +12963,27 @@
       const term = search.value.trim().toLowerCase();
       const byId = new Map(questions.map(question => [question.id, question]));
       return order.map(id => byId.get(id))
-        .filter(question => activeTopic === "all" || question.topic === activeTopic)
+        .filter(topicFilterMatches)
         .filter(question => !showFlaggedOnly || hasErrorReport(question.id))
         .filter(question => {
           const searchable = question.type === "homework"
-            ? `${question.source || ""} ${question.code || ""} ${question.sections.map(section => section.text).join(" ")} ${question.responses.map(response => `${response.label} ${response.answers.join(" ")}`).join(" ")}`
-            : `${question.prompt} ${question.answer} ${question.source || ""}`;
+            ? `${subjectForQuestion(question)} ${question.source || ""} ${question.code || ""} ${question.sections.map(section => section.text).join(" ")} ${question.responses.map(response => `${response.label} ${response.answers.join(" ")}`).join(" ")}`
+            : `${subjectForQuestion(question)} ${question.prompt} ${question.answer} ${question.source || ""}`;
           return !term || plainText(searchable).includes(term);
         });
     }
     function statusLabel(status) { return status === "mastered" ? "Got it" : status === "review" ? "Needs review" : ""; }
 
     function renderFilters() {
-      const topics = [...new Set(questions.map(question => question.topic))];
-      topics.sort((a, b) => {
-        const aHomework = /^HW(\d+)$/.exec(a);
-        const bHomework = /^HW(\d+)$/.exec(b);
-        if (aHomework && bHomework) return Number(aHomework[1]) - Number(bHomework[1]);
-        if (aHomework) return -1;
-        if (bHomework) return 1;
-        return 0;
-      });
+      const homeworkTopics = [...new Set(questions.map(question => question.topic).filter(topic => /^HW\d+$/.test(topic)))]
+        .sort((a, b) => Number(a.slice(2)) - Number(b.slice(2)));
+      const subjects = SUBJECT_ORDER.filter(subject => questions.some(question => subjectForQuestion(question) === subject));
       const flaggedCount = questions.filter(question => hasErrorReport(question.id)).length;
+      const filterButton = (key, label) => `<button type="button" class="filter ${key === activeTopic ? "active" : ""}" data-topic="${escapeText(key)}">${escapeText(label)}</button>`;
       const flagFilter = `<button type="button" class="filter ${showFlaggedOnly ? "active" : ""}" data-flag-filter aria-pressed="${showFlaggedOnly}">Reported errors (${flaggedCount})</button>`;
-      filters.innerHTML = flagFilter + ["all", ...topics].map(topic => {
-        const label = topic === "all" ? "All topics" : topic;
-        return `<button type="button" class="filter ${topic === activeTopic ? "active" : ""}" data-topic="${escapeText(topic)}">${escapeText(label)}</button>`;
-      }).join("");
+      const homeworkFilters = homeworkTopics.map(topic => filterButton(topic, topic)).join("");
+      const subjectFilters = subjects.map(subject => filterButton(`subject:${subject}`, subject)).join("");
+      filters.innerHTML = `${flagFilter}${filterButton("all", "All questions")}<span class="filter-label">Homework</span>${homeworkFilters}<span class="filter-label">Topics</span>${subjectFilters}`;
     }
 
     function choicesHtml(question) {
@@ -13245,13 +13278,15 @@
       const canReport = Boolean(syncSettings.userId);
       const hasError = hasErrorReport(question.id);
       const reportLabel = hasError ? errorReportLabel(question.id) : "";
+      const subject = subjectForQuestion(question);
       const isRevealed = revealed.has(question.id);
       const type = QUESTION_TYPES[question.type];
       return `<article class="${focused ? "" : "card "}${status}${hasError ? " error-flagged" : ""}${question.id <= 20 ? " early-exam" : ""}" data-id="${question.id}">
         <div class="card-head">
           <div class="meta">
             <span class="tag">Question ${question.id}</span>
-            <span class="tag">${escapeText(question.topic)}</span>
+            ${/^HW\d+$/.test(question.topic) ? `<span class="tag">${escapeText(question.topic)}</span>` : ""}
+            <span class="tag">${escapeText(subject)}</span>
             <span class="tag">${escapeText(type.label)}</span>
             ${question.source ? `<span class="tag">${escapeText(question.source)}</span>` : ""}
           </div>
