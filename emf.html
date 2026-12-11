@@ -14753,25 +14753,57 @@
         }
       }
     }
+    function syncQuestionState(question) {
+      const selector = `[data-id="${question.id}"]`;
+      const isRevealed = revealed.has(question.id);
+      const focusBody = document.querySelector("#focusBody");
+      [list, focusBody].forEach(root => {
+        const card = root?.querySelector(selector);
+        if (!card) return;
+        card.querySelector(".answer")?.classList.toggle("visible", isRevealed);
+        card.querySelector(".homework-problem")?.classList.toggle("homework-revealed", isRevealed);
+        const revealButton = card.querySelector("[data-reveal]");
+        if (revealButton) revealButton.textContent = isRevealed ? "Hide all answers" : "Show all answers";
+        card.querySelectorAll("[data-response-reveal]").forEach(button => {
+          const key = `${question.id}:${button.dataset.responseReveal}`;
+          const isVisible = isRevealed || revealedResponses.has(key);
+          button.classList.toggle("response-revealed", isVisible);
+          button.setAttribute("aria-expanded", String(isVisible));
+          const hint = button.querySelector(".response-hint");
+          if (hint) hint.textContent = isVisible ? "Hide this answer" : "Show this answer";
+        });
+        if (QUESTION_TYPES[question.type].objective) {
+          card.querySelectorAll("[data-select]").forEach(button => {
+            const index = Number(button.dataset.select);
+            const selected = selections[question.id] === index;
+            button.classList.remove("selected", "correct", "incorrect", "correct-answer");
+            if (selected) button.classList.add("selected", index === question.correct ? "correct" : "incorrect");
+            if (isRevealed && index === question.correct) button.classList.add("correct-answer");
+          });
+          const feedback = card.querySelector(".choices + .feedback");
+          const feedbackMarkup = feedbackHtml(question);
+          if (feedbackMarkup && feedback) feedback.outerHTML = feedbackMarkup;
+          else if (feedbackMarkup) card.querySelector(".choices")?.insertAdjacentHTML("afterend", feedbackMarkup);
+          else feedback?.remove();
+        }
+      });
+    }
     function choose(question, index) {
       if (revealed.has(question.id)) return;
       selections[question.id] = index;
       revealed.add(question.id);
-      renderQuestions();
-      if (focusDialog.open) renderFocus();
+      syncQuestionState(question);
     }
     function toggleReveal(question) {
       if (revealed.has(question.id)) revealed.delete(question.id);
       else revealed.add(question.id);
-      renderQuestions();
-      if (focusDialog.open) renderFocus();
+      syncQuestionState(question);
     }
     function toggleResponse(question, index) {
       const key = `${question.id}:${index}`;
       if (revealedResponses.has(key)) revealedResponses.delete(key);
       else revealedResponses.add(key);
-      renderQuestions();
-      if (focusDialog.open) renderFocus();
+      syncQuestionState(question);
     }
     function handleQuestionAction(event) {
       const card = event.target.closest("[data-id]");
