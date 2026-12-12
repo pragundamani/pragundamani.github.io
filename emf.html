@@ -9,7 +9,7 @@
     window.MathJax = {
       tex: { inlineMath: [["\\(", "\\)"], ["$", "$"],], displayMath: [["\\[", "\\]"],], processEscapes: true },
       svg: { fontCache: "local" },
-      options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+      options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"], ignoreHtmlClass: "math-deferred" },
       startup: { typeset: false }
     };
   </script>
@@ -14415,7 +14415,7 @@
         <span class="subquestion-head"><strong>${escapeText(response.label || `Subquestion ${index + 1}`)}</strong><span class="response-type">${escapeText(response.responseType)}${unit}</span></span>
         ${options}
         <span class="response-hint">${isVisible ? "Hide this answer" : "Show this answer"}</span>
-        <span class="saved-answer ${response.incomplete ? "incomplete-answer" : ""}"><strong>Answer:</strong> ${answer}</span>
+        <span class="saved-answer ${isVisible ? "" : "math-deferred"} ${response.incomplete ? "incomplete-answer" : ""}"><strong>Answer:</strong> ${answer}</span>
       </button>`;
     }
 
@@ -15142,7 +15142,7 @@
     "(1) doubles; (2) \\(0.843\\,\\mu\\mathrm F\\); (3) \\(11.8\\,\\mu\\mathrm C\\) each; (4) \\(1.73\\,\\mu\\mathrm F\\); (5) increases; (6) \\(0.363\\,\\mathrm J\\); (7) positive charge builds on the upper plate and negative on the lower; (8) \\(0.295\\,\\mathrm{pF}\\); (9) \\(0.253\\,\\mathrm{pF}\\); (10) \\(0.221\\,\\mathrm{pF}\\); (11) capacitance increases with area; (12) \\(150\\,\\mathrm{mm^2}\\); (13) \\(3.80\\,\\mu\\mathrm F\\); (14) \\(3.72\\times10^{-4}\\,\\mathrm J\\); (15) higher."
   ],
   "117": [
-    "Gauss plus \\(\\Delta V=-\\int\\mathbf E\\cdot d\\boldsymbol\\ell\\) gives \\(C=4\\pi\\epsilon_0ab/(b-a)\\); solve \\(a=Cb/(C+4\\pi\\epsilon_0b)\\), then use \\(Q=CV\\) and \\(A=4\\pi a^2\\).",
+    "Gauss plus \\(\\Delta V=-\\int\\mathbf E\\cdot d\\vec\\ell\\) gives \\(C=4\\pi\\epsilon_0ab/(b-a)\\); solve \\(a=Cb/(C+4\\pi\\epsilon_0b)\\), then use \\(Q=CV\\) and \\(A=4\\pi a^2\\).",
     "(a) \\(a=1.26\\times10^{-2}\\,\\mathrm m\\); (b) \\(Q=(1.70\\times10^{-12})(6.00)=1.02\\times10^{-11}\\,\\mathrm C\\); (c) \\(|\\sigma|=Q/(4\\pi a^2)=5.11\\times10^{-9}\\,\\mathrm{C/m^2}\\)."
   ],
   "118": [
@@ -15803,8 +15803,8 @@
         ${choicesHtml(question)}
         ${feedbackHtml(question)}
         ${question.type === "homework"
-          ? `<div class="answer ${isRevealed ? "visible" : ""}">${workingHtml(question.id)}</div>`
-          : `<div class="answer ${isRevealed ? "visible" : ""}">${question.answer}${workingHtml(question.id)}</div>`}
+          ? `<div class="answer ${isRevealed ? "visible" : "math-deferred"}">${workingHtml(question.id)}</div>`
+          : `<div class="answer ${isRevealed ? "visible" : "math-deferred"}">${question.answer}${workingHtml(question.id)}</div>`}
         <div class="actions">
           ${type.objective ? "" : `<button class="button" type="button" data-reveal>${isRevealed ? "Hide all answers" : "Show all answers"}</button>`}
           <button class="button ${ownReport ? "error-flagged" : ""}" type="button" data-error aria-pressed="${ownReport}" ${canReport ? "" : "disabled"}>${canReport ? (ownReport ? "Clear my report" : "Report error") : "Enter name to report"}</button>
@@ -15828,17 +15828,20 @@
     }
 
     let mathTypesetPending = false;
-    let mathTypesetQueued = false;
-    function typesetMath() {
-      if (!window.MathJax?.typesetPromise) return;
-      if (mathTypesetPending) { mathTypesetQueued = true; return; }
+    const mathTypesetQueue = new Set();
+    function typesetMath(elements = [list, document.querySelector("#focusBody")]) {
+      const roots = Array.isArray(elements) ? elements : [elements];
+      roots.filter(Boolean).forEach(root => mathTypesetQueue.add(root));
+      if (!window.MathJax?.typesetPromise || mathTypesetPending || !mathTypesetQueue.size) return;
+      const batch = [...mathTypesetQueue];
+      mathTypesetQueue.clear();
       mathTypesetPending = true;
       requestAnimationFrame(() => {
-        MathJax.typesetPromise([list, document.querySelector("#focusBody")].filter(Boolean))
+        MathJax.typesetPromise(batch)
           .catch(error => console.warn("MathJax typesetting failed:", error))
           .finally(() => {
             mathTypesetPending = false;
-            if (mathTypesetQueued) { mathTypesetQueued = false; typesetMath(); }
+            if (mathTypesetQueue.size) typesetMath([]);
           });
       });
     }
@@ -15933,6 +15936,7 @@
       });
     }
     function syncQuestionState(question, control) {
+      const mathTargets = [];
       withControlAnchored(control, () => {
         const selector = `[data-id="${question.id}"]`;
         const isRevealed = revealed.has(question.id);
@@ -15940,7 +15944,12 @@
         [list, focusBody].forEach(root => {
           const card = root?.querySelector(selector);
           if (!card) return;
-          card.querySelector(".answer")?.classList.toggle("visible", isRevealed);
+          const answer = card.querySelector(".answer");
+          answer?.classList.toggle("visible", isRevealed);
+          if (isRevealed && answer?.classList.contains("math-deferred")) {
+            answer.classList.remove("math-deferred");
+            mathTargets.push(answer);
+          }
           card.querySelector(".homework-problem")?.classList.toggle("homework-revealed", isRevealed);
           const revealButton = card.querySelector("[data-reveal]");
           if (revealButton) revealButton.textContent = isRevealed ? "Hide all answers" : "Show all answers";
@@ -15951,6 +15960,11 @@
             button.setAttribute("aria-expanded", String(isVisible));
             const hint = button.querySelector(".response-hint");
             if (hint) hint.textContent = isVisible ? "Hide this answer" : "Show this answer";
+            const savedAnswer = button.querySelector(".saved-answer");
+            if (isVisible && savedAnswer?.classList.contains("math-deferred")) {
+              savedAnswer.classList.remove("math-deferred");
+              mathTargets.push(savedAnswer);
+            }
           });
           if (QUESTION_TYPES[question.type].objective) {
             card.querySelectorAll("[data-select]").forEach(button => {
@@ -15968,7 +15982,9 @@
           }
         });
       });
+      if (mathTargets.length) typesetMath(mathTargets);
     }
+
     function choose(question, index, control) {
       if (revealed.has(question.id)) return;
       selections[question.id] = index;
