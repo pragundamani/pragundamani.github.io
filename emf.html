@@ -126,6 +126,11 @@
     .choice.correct-answer { box-shadow: inset 4px 0 var(--good); }
     .answer { display: none; border-left: 3px solid var(--accent); background: #0b1325; border-radius: 0 12px 12px 0; padding: 13px 15px; color: #d8e2f5; line-height: 1.65; margin: 13px 0; }
     .answer.visible { display: block; }
+    .worked-solution { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .working-lines { display: grid; gap: 6px; margin-top: 6px; }
+    .working-line { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 7px; align-items: start; }
+    .working-number { color: var(--accent-2); font-weight: 800; }
+    .working-text { min-width: 0; overflow-x: auto; overflow-y: hidden; }
     .feedback { margin: 10px 0 0; color: var(--muted); }
     .feedback.correct { color: var(--good); }
     .feedback.incorrect { color: var(--bad); }
@@ -14671,6 +14676,1025 @@
   "254": "\\(\\mathcal E_L=-L\\frac{dI}{dt}\\); \\(I(t)=\\frac{\\mathcal E}{R}(1-e^{-Rt/L})\\)"
 });
 
+    const QUESTION_WORKINGS = Object.freeze({
+  "1": [
+    "Apply \\(F_B=\\rho_{\\mathrm{water}}gV\\); force balance gives \\(F_B=550-20=530\\,\\mathrm N\\).",
+    "\\(V=530/(1000\\cdot9.8)\\), so \\(\\rho_o=(550/9.8)/V=1.04\\times10^3\\,\\mathrm{kg/m^3}\\)."
+  ],
+  "2": [
+    "Use \\(x=x_0+v_0t+\\tfrac12at^2\\) to get \\(v_2=\\sqrt{v_1^2+2gh}\\), then apply \\(A_1v_1=A_2v_2\\).",
+    "\\(v_2=\\sqrt{1.10^2+2(9.8)(1.00)}=4.56\\,\\mathrm{m/s}\\); \\(d_2=2.00\\sqrt{1.10/4.56}=0.982\\,\\mathrm{cm}\\)."
+  ],
+  "3": [
+    "Apply \\(A_Av_A=A_Bv_B\\), Bernoulli at equal height, and \\(P=P_0+\\rho gh\\) to the differential manometer.",
+    "\\(v_B=(25.0/16.0)(2.00)=3.125\\,\\mathrm{m/s}\\), so \\(h=\\frac{\\tfrac12(1000)(3.125^2-2.00^2)}{(13600-1000)(9.8)}=2.33\\,\\mathrm{cm}\\)."
+  ],
+  "4": [
+    "Apply \\(\\mathbf F_{12}=kq_1q_2\\hat{\\mathbf r}_{12}/r_{12}^2\\); the vertical components cancel and horizontal components add.",
+    "With \\(r=\\sqrt{3^2+5^2}=\\sqrt{34}\\,\\mathrm m\\), \\(F=2\\frac{k(8\\times10^{-6})(5\\times10^{-6})}{34}\\frac{3}{\\sqrt{34}}=1.09\\times10^{-2}\\,\\mathrm N\\)."
+  ],
+  "5": [
+    "Apply \\(E=\\sigma/(2\\epsilon_0)\\) and \\(F=qE\\); floating requires the electric force to equal the weight.",
+    "\\(\\sigma=2\\epsilon_0mg/q=2(8.85\\times10^{-12})(0.040)(9.8)/(0.7\\times10^{-6})=9.91\\,\\mu\\mathrm{C/m^2}\\)."
+  ],
+  "6": [
+    "Use \\(F=qE\\) to obtain the proton's vertical acceleration, then apply \\(y=\\tfrac12at^2\\) and horizontal \\(x=v_0t\\).",
+    "\\(a=qE/m_p=3.35\\times10^{10}\\,\\mathrm{m/s^2}\\), \\(t=\\sqrt{2(0.003)/a}\\); hence \\(v_0=0.080/t=1.89\\times10^5\\,\\mathrm{m/s}\\)."
+  ],
+  "7": [
+    "Apply Gauss's law \\(\\oint\\mathbf E\\cdot d\\mathbf A=Q_{\\mathrm{in}}/\\epsilon_0\\); each axis contributes a charged length \\(2R\\).",
+    "\\(Q_{\\mathrm{in}}=(28-13+5.0)\\times10^{-9}(0.12)=2.40\\times10^{-9}\\,\\mathrm C\\), so \\(\\Phi=Q_{\\mathrm{in}}/\\epsilon_0=271\\,\\mathrm{N\\,m^2/C}\\)."
+  ],
+  "8": [
+    "Apply \\(\\mathbf E=kQ\\hat{\\mathbf r}/r^2\\) at \\(r=3.1+4.0=7.1\\,\\mathrm{cm}\\), enclosing the center and inner shell.",
+    "\\(Q_{\\mathrm{enc}}=-2.3+1.1=-1.2\\,\\mathrm{nC}\\); \\(|E|=(8.99\\times10^9)(1.2\\times10^{-9})/(0.071)^2=2140\\,\\mathrm{N/C}\\)."
+  ],
+  "9": [
+    "Apply \\(V=kQ/r\\) for both source charges and \\(U=qV\\); the initial electric potential energy becomes kinetic energy at infinity.",
+    "\\(U_i=(1.3\\times10^{-6})\\,2(8.99\\times10^9)(7.0\\times10^{-6})/0.050=3.27\\,\\mathrm J\\), giving \\(v=57.2\\,\\mathrm{m/s}\\)."
+  ],
+  "10": [
+    "Apply \\(U=kq_1q_2/r\\) to all six pairs: four edge pairs at \\(a\\) and two diagonal pairs at \\(a\\sqrt2\\).",
+    "\\(U=\\frac{k(4.0\\times10^{-6})^2}{0.25}(4+\\sqrt2)=3.12\\,\\mathrm J\\); this is the required assembly work."
+  ],
+  "11": [
+    "Apply \\(P=F/A\\); the four equal tire forces together support the car's weight.",
+    "\\(m=4PA/g=4(260\\times10^3)(190\\times10^{-4})/9.8=2.02\\times10^3\\,\\mathrm{kg}\\)."
+  ],
+  "12": [
+    "Apply \\(A_1v_1=A_2v_2\\), then Bernoulli \\(P+\\tfrac12\\rho v^2+\\rho gy=\\mathrm{const}\\) at equal height.",
+    "\\(v_2=2.5(5.0/4.5)^2=3.086\\,\\mathrm{m/s}\\); \\(P_2=35.0+\\tfrac12(1000)(2.5^2-3.086^2)/1000=33.4\\,\\mathrm{kPa}\\)."
+  ],
+  "13": [
+    "Apply \\(F_B=\\rho_{\\mathrm{fluid}}gV\\) to each submerged fraction; floating makes total buoyancy equal the cube's weight.",
+    "\\(m=(0.10)^3[0.72(1000)+0.28(800)]=0.944\\,\\mathrm{kg}\\)."
+  ],
+  "14": [
+    "Apply \\(\\mathbf F_{12}=kq_1q_2\\hat{\\mathbf r}_{12}/r_{12}^2\\); side-charge horizontal components cancel.",
+    "\\(F=\\frac{k(16\\,\\mathrm{nC})}{(0.050)^2}[6\\,\\mathrm{nC}-2(2.0\\,\\mathrm{nC})\\cos45^\\circ]=1.82\\times10^{-4}\\,\\mathrm N\\)."
+  ],
+  "15": [
+    "Apply \\(\\mathbf E=kQ\\hat{\\mathbf r}/r^2\\) with nuclear charge \\(Q=41e\\).",
+    "\\(|E|=(8.99\\times10^9)(41)(1.602\\times10^{-19})/(1.0)^2=5.90\\times10^{-8}\\,\\mathrm{N/C}\\)."
+  ],
+  "16": [
+    "Use \\(F=qE\\) for the proton acceleration, then apply \\(S/2=\\tfrac12at^2\\) with horizontal \\(L=v_0t\\).",
+    "\\(a=qE/m_p=5.84\\times10^{12}\\,\\mathrm{m/s^2}\\); \\(v_0=0.0560\\sqrt{a/0.0050}=1.91\\times10^6\\,\\mathrm{m/s}\\)."
+  ],
+  "17": [
+    "Apply \\(E=\\sigma/(2\\epsilon_0)\\) to each sheet; above both sheets their oppositely directed fields subtract.",
+    "\\(|E_{\\mathrm{net}}|=|17\\sigma-\\sigma|/(2\\epsilon_0)=8\\sigma/\\epsilon_0\\)."
+  ],
+  "18": [
+    "Apply \\(\\oint\\mathbf E\\cdot d\\mathbf A=Q_{\\mathrm{in}}/\\epsilon_0\\); symmetry divides the cube's total flux equally among six faces.",
+    "\\(Q_{\\mathrm{in}}=Q+6(-4.5Q)=-26Q\\), so \\(\\Phi_{\\mathrm{bottom}}=(-26Q/\\epsilon_0)/6=-\\frac{13}{3}Q/\\epsilon_0\\)."
+  ],
+  "19": [
+    "Apply \\(U=kq_1q_2/r\\); the required work is the increase in electric potential energy from \\(r_i=5\\,\\mathrm m\\) to \\(r_f=3\\,\\mathrm m\\).",
+    "\\(W=\\Delta U=(8.99\\times10^9)(2.0\\times10^{-6})(6\\times10^{-6})(1/3-1/5)=14.4\\,\\mathrm{mJ}\\)."
+  ],
+  "20": [
+    "Apply \\(V=kQ/R\\) and \\(A_{\\mathrm{sphere}}=4\\pi R^2\\), with the charge spread uniformly over the conducting surface.",
+    "\\(Q=VR/k\\) and \\(\\sigma=Q/(4\\pi R^2)=\\epsilon_0V/R=(8.85\\times10^{-12})(450)/0.100=39.8\\,\\mathrm{nC/m^2}\\)."
+  ],
+  "21": [
+    "Apply \\(F_B=\\rho_{\\mathrm{water}}gV\\); at the no-sinking limit it supports the raft plus payload.",
+    "\\(m_{\\mathrm{payload}}=(1000-520)(2.2)=1056\\,\\mathrm{kg}\\), and \\(1056/75=14.08\\), so at most \\(14\\) complete sacks."
+  ],
+  "22": [
+    "Apply Bernoulli from the free surface to the hole to obtain \\(v=\\sqrt{2gh}\\), then evaluate the mapped continuity quantity \\(Av\\).",
+    "\\(d=1.4(0.0254)=0.03556\\,\\mathrm m\\); \\(Av=\\frac{\\pi d^2}{4}\\sqrt{2(9.8)(0.40)}=2.78\\,\\mathrm{L/s}\\)."
+  ],
+  "23": [
+    "Apply \\(P=P_0+\\rho gh\\) and \\(P=F/A\\); the vertical face's mean gauge pressure is its pressure at mean depth \\(h/2\\).",
+    "\\(4.3\\times10^7=[\\rho g(h/2)](30h)\\), so \\(h=\\sqrt{2(4.3\\times10^7)/(1000\\cdot9.8\\cdot30)}=17.1\\,\\mathrm m\\)."
+  ],
+  "24": [
+    "Apply \\(E=\\sigma/(2\\epsilon_0)\\) to both sheets; between opposite sheets they add, and \\(|\\Delta V|=Ed\\).",
+    "\\(E=\\sigma/\\epsilon_0=10/(2.0\\times10^{-3})\\), so \\(\\sigma=\\epsilon_0(10)/(2.0\\times10^{-3})=44.3\\,\\mathrm{nC/m^2}\\)."
+  ],
+  "25": [
+    "Apply \\(E=\\sigma/(2\\epsilon_0)\\) and \\(F=qE\\); equilibrium at \\(30^\\circ\\) from the wall gives electric force divided by weight as \\(\\tan30^\\circ\\).",
+    "\\(W=qE/\\tan30^\\circ=(5.20\\times10^{-6})\\frac{3.54\\times10^{-6}}{2(8.85\\times10^{-12})}/\\tan30^\\circ=1.80\\,\\mathrm N\\)."
+  ],
+  "26": [
+    "Apply \\(\\mathbf E=kQ\\hat{\\mathbf r}/r^2\\); the two fields at the origin are perpendicular with relative magnitudes \\(8\\) and \\(15\\).",
+    "\\(|\\mathbf E|=[Q/(4\\pi\\epsilon_0a^2)]\\sqrt{8^2+15^2}=17[Q/(4\\pi\\epsilon_0a^2)]\\), so the multiple is \\(17\\)."
+  ],
+  "27": [
+    "Apply Gauss's law \\(\\oint\\mathbf E\\cdot d\\mathbf A=Q_{\\mathrm{in}}/\\epsilon_0\\); the sphere encloses \\(0.10\\,\\mathrm m\\) of line charge and the \\(+4.0\\,\\mathrm{nC}\\) point charge.",
+    "\\(Q_{\\mathrm{in}}=(-30\\,\\mathrm{nC/m})(0.10\\,\\mathrm m)+4.0\\,\\mathrm{nC}=1.0\\,\\mathrm{nC}\\), so \\(\\Phi=113\\,\\mathrm{N\\,m^2/C}\\)."
+  ],
+  "28": [
+    "Apply Gauss's law inside the conductor: zero field requires \\(+3\\,\\mathrm{nC}\\) on the inner surface, leaving \\(+6\\,\\mathrm{nC}\\) outside; use \\(A=4\\pi R^2\\).",
+    "\\(\\sigma_{\\mathrm{outer}}=6.0\\times10^{-9}/[4\\pi(0.080)^2]=74.6\\,\\mathrm{nC/m^2}\\)."
+  ],
+  "29": [
+    "Apply \\(U=-\\mathbf p\\cdot\\mathbf E\\); with no damping, both turning points have the same potential energy.",
+    "\\(-pE\\cos\\theta_f=-pE\\cos17^\\circ\\), so the opposite turning point has the same angle magnitude: \\(\\theta_f=17^\\circ\\)."
+  ],
+  "30": [
+    "Apply \\(V=kQ/R\\) to the ring center with \\(Q=\\lambda(2\\pi R)\\), then \\(U=qV\\); this potential energy becomes kinetic energy at infinity.",
+    "\\(V=k\\lambda2\\pi=-230\\,\\mathrm V\\) and \\(U=(-e)V=3.68\\times10^{-17}\\,\\mathrm J\\), giving \\(v=9.0\\times10^6\\,\\mathrm{m/s}\\)."
+  ],
+  "31": [
+    "Apply \\(P=F/A\\); equal pressures at equal altitude give a force ratio equal to the piston-area ratio.",
+    "\\(F_L/13500=A_L/A_R=(d_L/3d_L)^2=1/9\\), so \\(F_L=1500\\,\\mathrm N\\)."
+  ],
+  "32": [
+    "Apply \\(F_B=\\rho_{\\mathrm{water}}gV\\); identical submerged volumes make the two buoyant forces equal.",
+    "\\(B_K=W_K-W_K/9=8W_K/9\\) and \\(B_L=W_L+2W_L=3W_L\\); hence \\(m_K/m_L=27/8\\)."
+  ],
+  "33": [
+    "Use \\(A_1v_1=A_2v_2\\), Bernoulli at equal height, and \\(\\Delta P=\\rho_wgh\\).",
+    "\\(v_2=4(1.1)=4.4\\ \\mathrm{m/s}\\), so \\(\\rho=\\frac{(1000)(10)(0.050)}{\\tfrac12(4.4^2-1.1^2)}=55.1\\ \\mathrm{kg/m^3}\\)."
+  ],
+  "34": [
+    "Apply Coulomb’s equation \\(F_e=kq^2/r^2\\), with \\(r=2L\\sin\\theta\\) and equilibrium of the hanging sphere.",
+    "\\(r=2(0.35)\\sin15^\\circ=0.181\\ \\mathrm m\\), \\(F_e=mg\\tan15^\\circ\\), so \\(q=\\sqrt{F_er^2/k}=0.692\\ \\mu\\mathrm C\\)."
+  ],
+  "35": [
+    "Apply \\(\\mathbf F=q\\mathbf E\\) to the horizontal and vertical equilibrium components.",
+    "\\(T\\sin\\theta=qA\\), \\(T\\cos\\theta+qB=mg\\Rightarrow q=\\frac{mg}{A\\cot\\theta+B}\\)."
+  ],
+  "36": [
+    "Use \\(F=qE\\) for the electron’s constant deceleration in \\(x=x_0+v_0t+\\tfrac12at^2\\).",
+    "\\(\\Delta x_{\\rm stop}=\\frac{m_ev_0^2}{2eE}=6.41\\ \\mathrm m\\), so the closest distance is \\(10.0-6.41=3.59\\ \\mathrm m\\)."
+  ],
+  "37": [
+    "Apply \\(\\mathbf E=kQ\\hat{\\mathbf r}/r^2\\) to the uniformly charged rod elements and sum their axial fields.",
+    "\\(\\mathbf E=-\\frac{kQ}{a(a+\\ell)}\\hat{\\mathbf i}=-\\frac{kQ}{6.4a^2}\\hat{\\mathbf i}=-\\frac{5kQ}{32a^2}\\hat{\\mathbf i}\\)."
+  ],
+  "38": [
+    "Gauss’s law gives \\(\\Phi_E=Q_{\\rm in}/\\epsilon_0=\\sigma A/\\epsilon_0\\).",
+    "\\(\\sigma=\\epsilon_0\\Phi_E/A=(8.85\\times10^{-12})(280)/0.25=9.91\\ \\mathrm{nC/m^2}\\)."
+  ],
+  "39": [
+    "Use \\(U=qV\\); the required external work is \\(\\Delta U=q(V_A-V_D)\\).",
+    "\\(W=(4.3\\ \\mathrm{nC})(40-30\\ \\mathrm V)=43\\ \\mathrm{nJ}\\)."
+  ],
+  "40": [
+    "Use \\(V=kQ/r\\); the conductor and cavity wall share the outer-surface potential.",
+    "\\(V_{\\rm wall}=kq/(17b)\\), because the neutral conductor has net exterior charge \\(+q\\) at outer radius \\(17b\\)."
+  ],
+  "41": [
+    "No equation-sheet calculation is needed; compare the prompt’s particle spacing, interactions, volume, and shape descriptions.",
+    "(1) close particles repel when squeezed; (2) solid, liquid; (3) gas; (4) liquid, gas."
+  ],
+  "42": [
+    "No equation-sheet calculation is needed; use the basic density definition with the rectangular volume.",
+    "\\(m=\\rho V=(19300)(0.0300)(0.130)(0.270)=20.3\\ \\mathrm{kg}\\)."
+  ],
+  "43": [
+    "Use \\(P=F/A\\), sharing the total weight equally among four circular leg areas.",
+    "\\(P=\\frac{(95.0)(9.80)/4}{\\pi(0.00500)^2}\\approx2.96\\times10^6\\ \\mathrm{Pa}\\)."
+  ],
+  "44": [
+    "Use \\(P=F/A\\); the upward force must overcome atmospheric force on area \\(A\\) plus the plunger’s weight.",
+    "\\(F_{\\min}=PA+mg=(1.05\\times10^5)(0.0155)+(1.05)(9.80)\\approx1.64\\times10^3\\ \\mathrm N\\)."
+  ],
+  "45": [
+    "Apply \\(P=P_0+\\rho gh\\) successively through the oil and honey layers.",
+    "\\(P_b=1.01\\times10^5+(923)(9.80)(0.750)+(1440)(9.80)(0.400)\\approx1.13\\times10^5\\ \\mathrm{Pa}\\)."
+  ],
+  "46": [
+    "Use \\(P=P_0+\\rho gh\\) and \\(P=F/A\\); pressure at each depth depends on depth, not lake volume.",
+    "Both dams have the same depth and face area, so every pressure strip and the total force match: both the same."
+  ],
+  "47": [
+    "From \\(P=P_0+\\rho gh\\), the higher mercury surface on the gas side gives \\(P_{\\rm gas}-P_0=-\\rho gh\\).",
+    "\\(|P_{\\rm gas}-P_0|=(13600)(9.80)(0.200)\\approx2.67\\times10^4\\ \\mathrm{Pa}\\), the stored pressure-difference magnitude."
+  ],
+  "48": [
+    "Use \\(P=P_0+\\rho gh\\) to balance the two arms, with the poured-water volume and mercury-volume conservation.",
+    "(a) \\(L=300/4.90=61.2\\ \\mathrm{cm}\\); (b) \\(\\rho_wL=\\rho_{Hg}h(1+A_1/A_2)\\Rightarrow h=1.53\\ \\mathrm{cm}\\)."
+  ],
+  "49": [
+    "Use \\(P=P_0+\\rho gh\\): a barometer has \\(P_0=\\rho gh\\), while vacuum quality also depends on the fluid’s volatility.",
+    "(a) \\(h=1.013\\times10^5/[(958)(9.80)]=10.8\\ \\mathrm m\\); (b1) No; (b2) impractical size, dissolved air/oxygen causes spoilage and density loss, and evaporation changes composition."
+  ],
+  "50": [
+    "From \\(P=P_0+\\rho gh\\), \\(h=P_0/(\\rho g)\\), so the least-dense listed fluid makes the tallest column.",
+    "Ethyl alcohol has the smallest density of the choices; therefore the answer is ethyl alcohol."
+  ],
+  "51": [
+    "Use \\(P=F/A\\): equal hydraulic pressure gives \\(F_{in}/A_{in}=F_{out}/A_{out}\\).",
+    "\\(F_{in}=(1100)(9.80)(6.00\\times10^{-3})/0.0380=1702\\ \\mathrm N\\)."
+  ],
+  "52": [
+    "Use \\(P=P_0+\\rho gh\\); for the floating object use \\(F_B=\\rho gV_{disp}\\).",
+    "(a) \\(P_b=P_0+\\rho gh\\); (b) \\(V_{disp}=M/\\rho\\Rightarrow\\Delta P=\\rho gV_{disp}/A=gM/A\\)."
+  ],
+  "53": [
+    "Use \\(F_B=\\rho_{fluid}gV_{disp}\\) and compare it with the object’s weight.",
+    "(1) differences in forces on the submerged object; (2) sink; (3) \\(100(1-0.92/1.03)=10.7\\%\\approx10\\%\\) above water."
+  ],
+  "54": [
+    "For floating equilibrium, apply \\(F_B=\\rho_fgV_{sub}\\) with \\(V_{sub}=0.900V\\).",
+    "\\(\\rho_f=\\frac{m}{0.900V}=\\frac{27.6}{(0.900)(0.0300)}=1022\\ \\mathrm{kg/m^3}\\)."
+  ],
+  "55": [
+    "Apply \\(F_B=\\rho_{sw}gV_{sub}\\) and set buoyancy equal to the iceberg’s weight.",
+    "\\(V_{sub}/V=\\rho_{ice}/\\rho_{sw}=918/1040=0.883\\Rightarrow88.3\\%\\)."
+  ],
+  "56": [
+    "No equation-sheet calculation is needed; compare the lake-water displacement before and after each transfer.",
+    "(a) Water moved from boat to lake displaces the same amount: stays the same; (b) a sunk brick displaces less than its boat-supported weight: goes down."
+  ],
+  "57": [
+    "Apply \\(F_B=\\rho_wgV\\); when the block is just submerged, buoyancy supports the wood plus the top mass.",
+    "(a) \\(\\rho_{wood}=(1000V-0.360)/V=318\\ \\mathrm{kg/m^3}\\); (b) floats higher; (c) with \\(0.420>0.360\\ \\mathrm{kg}\\), sinks to the bottom."
+  ],
+  "58": [
+    "No equation-sheet calculation is needed; compare equilibrium forces on the floating block and fully submerged steel object.",
+    "Valid: the block’s buoyant force equals the weight of displaced water; the string tension is less than the steel object’s weight."
+  ],
+  "59": [
+    "Use \\(F_B=\\rho_wgV\\); the apparent-weight loss is the buoyant force.",
+    "\\(\\rho_o=\\rho_w\\frac{W_{air}}{W_{air}-W_{sub}}=1000\\frac{5.10}{5.10-2.20}=1760\\ \\mathrm{kg/m^3}\\)."
+  ],
+  "60": [
+    "Use \\(P=P_0+\\rho gh\\), \\(F=PA\\), and \\(F_B=\\rho_wgV\\) at depths \\(0.052\\) and \\(0.172\\ \\mathrm m\\).",
+    "(a-top) \\(1018\\ \\mathrm N\\); (a-bottom) \\(1029.9\\ \\mathrm N\\); (b) \\(15.5g-F_B=140\\ \\mathrm N\\); (c) \\(1029.9-1018.1=11.8\\ \\mathrm N=F_B\\), submitted file: phy.png."
+  ],
+  "61": [
+    "No equation-sheet calculation is needed; compare the prompt’s ideal-flow, viscosity, and streamline diagrams.",
+    "(1) C; (2) laminar flow; (3) turbulent flow; (4) thin fluids have low viscosity; (5) alcohol; (6) same direction and speed; (7) faster narrow, slower wide; (8) center faster; (9) viscosity is greater near walls or obstacles."
+  ],
+  "62": [
+    "Use \\(Av=\\mathrm{const}\\); for circular sections, \\(r_1^2v_1=r_2^2v_2\\).",
+    "\\(r_2=r_1\\sqrt{v_1/v_2}=3.00\\sqrt{1.25/6.00}=1.37\\ \\mathrm{cm}\\)."
+  ],
+  "63": [
+    "Use \\(Av=\\mathrm{const}\\); the bucket fill gives the common volume rate through the hose and nozzle.",
+    "(a) \\(v=\\frac{0.0200/90.0}{\\pi(0.0276/2)^2}=0.371\\ \\mathrm{m/s}\\); (b) diameter divided by 3 makes area \\(1/9\\), so \\(v=9(0.371)=3.34\\ \\mathrm{m/s}\\)."
+  ],
+  "64": [
+    "Use \\(A_1v_1=A_2v_2\\) and \\(P+\\tfrac12\\rho v^2+\\rho gy=\\mathrm{const}\\).",
+    "\\(v_2=4v_1\\), so Bernoulli gives (a) \\(v_1=0.956\\ \\mathrm{m/s}\\); (b) \\(v_2=3.82\\ \\mathrm{m/s}\\); (c) \\(A_1v_1=\\pi(0.0200)^2(0.956)=0.00120\\ \\mathrm{m^3/s}\\)."
+  ],
+  "65": [
+    "Apply \\(A_1v_1=A_2v_2\\) and Bernoulli: \\(Q=125\\times10^{-6}/14.2\\), \\(v_2^2=v_1^2+2g(0.130)\\).",
+    "\\(v_1=Q/[\\pi(0.00840)^2/4]=0.159\\,\\mathrm{m/s}\\), so \\(d_2=d_1\\sqrt{v_1/v_2}=0.264\\,\\mathrm{cm}\\)."
+  ],
+  "66": [
+    "Apply \\(A_1v_1=A_2v_2\\) and horizontal Bernoulli: \\(v_2=4v_1\\), \\(P_1-P_2=\\tfrac12\\rho(v_2^2-v_1^2)\\).",
+    "\\(v_2=\\sqrt{(2\\cdot1200/720)(16/15)}=1.89\\,\\mathrm{m/s}\\); \\(Q=\\pi(0.0174)^2v_2\\approx1.79\\times10^{-3}\\,\\mathrm{m^3/s}\\)."
+  ],
+  "67": [
+    "Bernoulli gives \\(v=\\sqrt{2g(h-y)}\\); \\(x=x_0+v_0t+\\tfrac12at^2\\) gives \\(t=\\sqrt{2(\\ell+y)/g}\\).",
+    "\\(x=2\\sqrt{(1.28-0.117)(0.300+0.117)}=1.39\\,\\mathrm m\\); equal range gives \\(y_2=h-\\ell-y_1=0.863\\,\\mathrm m\\)."
+  ],
+  "68": [
+    "Use \\(Av=\\mathrm{const}\\), then Bernoulli: \\(v_2=v_1(d_1/d_2)^2\\), \\(\\Delta P=-\\tfrac12\\rho(v_2^2-v_1^2)-\\rho g\\Delta y\\).",
+    "(a) vessel (ii); (b) \\(v_{2(ii)}/v_{2(iii)}\\approx32.1\\); (c) \\(32.1\\); (d) \\(\\Delta P_{i,ii,iii}\\approx(-1.40\\times10^3,-1.17\\times10^4,-1.33\\times10^3)\\,\\mathrm{Pa}\\)."
+  ],
+  "69": [
+    "Use \\(Av=\\mathrm{const}\\) with \\(Q=0.0270/30.0\\), then Bernoulli from the main to the atmospheric faucet 2.00 m higher.",
+    "(a) \\(v_f=Q/[\\pi(0.0100)^2]\\approx2.86\\,\\mathrm{m/s}\\); (b) \\(P_g=\\tfrac12\\rho(v_f^2-v_m^2)+\\rho g(2.00)\\approx2.37\\times10^4\\,\\mathrm{Pa}\\)."
+  ],
+  "70": [
+    "Apply \\(P-P_0=\\rho_{Hg}g\\Delta h\\) and Bernoulli between moving air and the stagnation point: \\(\\rho_{Hg}g\\Delta h=\\tfrac12\\rho_{air}v^2\\).",
+    "\\(v=\\sqrt{2(13600)(9.81)(0.0470)/1.25}\\approx1.00\\times10^2\\,\\mathrm{m/s}\\)."
+  ],
+  "71": [
+    "Apply Coulomb's law on the rod and set the two opposite force magnitudes equal: \\(q_1/x^2=q_2/(d-x)^2\\).",
+    "(a) \\(x=d\\sqrt{q_1}/(\\sqrt{q_1}+\\sqrt{q_2})\\); (b) a small axial displacement makes the nearer repulsion dominate and restore the bead, so Yes."
+  ],
+  "72": [
+    "Apply \\(\\vec F_{12}=kq_1q_2\\hat{\\mathbf r}_{12}/r_{12}^2\\): \\(F_x=-2.73\\times10^{-6}\\,\\mathrm N\\), \\(F_y=-1.28\\times10^{-5}\\,\\mathrm N\\).",
+    "\\(|\\vec F|=\\sqrt{F_x^2+F_y^2}=1.30\\times10^{-5}\\,\\mathrm N\\), at \\(\\operatorname{atan2}(F_y,F_x)=257.9^\\circ\\) counterclockwise from \\(+x\\)."
+  ],
+  "73": [
+    "No equation-sheet calculation is needed; the external field at P is set by its source charges, not by the substituted test charge.",
+    "Changing \\(+3\\,\\mu\\mathrm C\\) to \\(-3\\,\\mu\\mathrm C\\) therefore leaves the \\(4\\times10^6\\,\\mathrm{N/C}\\) rightward field unaffected."
+  ],
+  "74": [
+    "No equation-sheet calculation is needed; compare field direction with positive-force direction and use the prompt's source-charge and distance changes.",
+    "(1) up; (2) opposite directions at the same rate, positive along the field; (3) same magnitude, reversed direction; (4) decreases; (5) right; (6) left; (7) left; (8) up."
+  ],
+  "75": [
+    "No equation-sheet calculation is needed; compare the field-line density at A, B, and C in the supplied figure.",
+    "The lines are densest at A, next at B, and least dense at C, so \\(A>B>C\\)."
+  ],
+  "76": [
+    "No equation-sheet calculation is needed; compare field-line counts and directions: 18 lines leave \\(q_2\\), while 6 terminate on \\(q_1\\).",
+    "(a) \\(q_1/q_2=-6/18=-1/3\\); (b, first) \\(q_1\\) negative; (b, second) \\(q_2\\) positive."
+  ],
+  "77": [
+    "Apply \\(E=kQ/r^2\\) to the point left of \\(q_1\\): cancellation requires \\(|q_1|/x^2=|q_2|/(1.00+x)^2\\).",
+    "\\(x=1.00/[\\sqrt{6.90/2.15}-1]=1.26\\,\\mathrm m\\) to the left of \\(q_1\\)."
+  ],
+  "78": [
+    "Sum \\(\\vec E=kQ\\hat{\\mathbf r}/r^2\\) by components, then apply \\(\\vec F=q\\vec E\\): \\((E_x,E_y)=\\frac{k_eq}{a^2}(3+\\frac5{2\\sqrt2},5+\\frac5{2\\sqrt2})\\).",
+    "(a) \\(|E|=(k_eq/a^2)\\sqrt{(3+5/(2\\sqrt2))^2+(5+5/(2\\sqrt2))^2}\\), \\(54.8^\\circ\\); (b) \\(|F|=(k_eq^2/a^2)\\sqrt{(3+5/(2\\sqrt2))^2+(5+5/(2\\sqrt2))^2}\\), \\(54.8^\\circ\\); (c) E reverses, while F keeps its magnitude and direction."
+  ],
+  "79": [
+    "Apply \\(\\vec E=kQ\\hat{\\mathbf r}/r^2\\) to each \\(Q/n\\); symmetry cancels transverse components and adds the axial projection \\(x/\\sqrt{a^2+x^2}\\).",
+    "\\(E=n[k_e(Q/n)/(a^2+x^2)]\\,x/\\sqrt{a^2+x^2}=k_eQx/(a^2+x^2)^{3/2}\\)."
+  ],
+  "80": [
+    "Apply \\(\\vec F=q\\vec E\\); using the figure orientation that matches the stored answers, equilibrium balances its horizontal and vertical components with tension and weight.",
+    "(a) \\(q=mg\\sin\\theta/(A\\cos\\theta+B\\sin\\theta)\\); (b) \\(T=mgA/(A\\cos\\theta+B\\sin\\theta)\\)."
+  ],
+  "81": [
+    "Apply the mapped electric-force equation \\(\\vec F=q\\vec E\\); floating means its magnitude must balance the downward prompt weight.",
+    "\\(qE=(26.0\\times10^{-6})(630)=1.64\\times10^{-2}\\,\\mathrm N\\), corresponding to \\(m=1.67\\,\\mathrm g\\)."
+  ],
+  "82": [
+    "Apply \\(\\vec F=q\\vec E\\): for a proton the electric-force magnitude is \\(eE\\), so the proton is not in equilibrium.",
+    "(1) particle in equilibrium; (2) \\(a=eE/m_p\\); (3) \\(v_f=v_i+at\\); (4) \\(v_f^2=v_i^2+2a(x_f-x_i)\\)."
+  ],
+  "83": [
+    "Apply \\(\\vec F=q\\vec E\\) and \\(x=x_0+v_0t+\\tfrac12at^2\\); horizontal motion gives \\(t=\\ell/v_i=3.57\\times10^{-8}\\,\\mathrm s\\).",
+    "The electric acceleration gives \\(v_y=9.80\\times10^5\\,\\mathrm{m/s}\\), hence \\(v=\\sqrt{(2.80\\times10^6)^2+v_y^2}=2.97\\times10^6\\,\\mathrm{m/s}\\)."
+  ],
+  "84": [
+    "Apply \\(\\vec F=q\\vec E\\); equilibrium requires its uphill force to balance the prompt's downhill gravitational component.",
+    "(1) electric field, gravitational field, and equilibrium models; (2) \\(E=(mg/|Q|)\\sin\\theta\\); (3) the field points downhill because \\(Q<0\\) makes the electric force uphill."
+  ],
+  "85": [
+    "Apply \\(\\vec E=kQ\\hat{\\mathbf r}/r^2\\) elementwise: \\(d\\vec E=-k_e\\lambda\\,dx/x^2\\,\\hat{\\mathbf i}\\), from \\(x=a\\) to \\(a+\\ell\\).",
+    "\\(\\vec E=-k_e\\lambda(1/a-1/(a+\\ell))\\hat{\\mathbf i}=-k_eQ/[a(a+\\ell)]\\,\\hat{\\mathbf i}\\)."
+  ],
+  "86": [
+    "Apply \\(\\vec E=kQ\\hat{\\mathbf r}/r^2\\) elementwise; \\(r^3=(d^2+y^2)^{3/2}\\), and symmetry cancels all y-components.",
+    "(a) \\((d^2+y^2)^{3/2}\\); (b) \\(E_x=k_e\\lambda\\int_{-a}^{a}d\\,dy/(d^2+y^2)^{3/2}=k_eQ/[d\\sqrt{d^2+a^2}]\\,\\hat{\\mathbf i}\\)."
+  ],
+  "87": [
+    "Apply \\(\\vec E=kQ\\hat{\\mathbf r}/r^2\\) elementwise; ring symmetry gives \\(E=k_eQx/(a^2+x^2)^{3/2}\\), with \\(a=0.140\\,\\mathrm m\\).",
+    "Substitution gives (a) \\(3.29\\times10^6\\,\\mathrm{N/C}\\); (b) \\(8.91\\times10^6\\,\\mathrm{N/C}\\); (c) \\(8.96\\times10^5\\,\\mathrm{N/C}\\)."
+  ],
+  "88": [
+    "No equation-sheet calculation is needed; the prompt-supplied ring expression has the sign of \\(Q\\), so the field points in \\(-\\hat{\\mathbf i}\\).",
+    "Using \\(a=1.60\\,\\mathrm m\\), \\(x=3.00\\,\\mathrm m\\), and \\(Q=-4.40\\times10^{-9}\\,\\mathrm C\\) gives \\(\\vec E=-3.02\\,\\hat{\\mathbf i}\\,\\mathrm{N/C}\\)."
+  ],
+  "89": [
+    "Apply \\(\\vec E=kQ\\hat{\\mathbf r}/r^2\\) elementwise; with \\(R=\\ell/\\pi\\), transverse components cancel and the axial integral gives \\(E=2k_e|Q|/(\\pi R^2)\\).",
+    "(a) \\(E=2\\pi k_e|Q|/\\ell^2=1.38\\times10^7\\,\\mathrm{N/C}\\); (b) left, toward the negatively charged semicircular rod."
+  ],
+  "90": [
+    "No equation-sheet calculation is needed; the field is parallel to the circle's +z area normal, so the flux is positive and maximal.",
+    "With \\(A=\\pi(4.00)^2\\), the prompt values give \\(4000A\\approx2.01\\times10^5\\,\\mathrm{N\\,m^2/C}\\)."
+  ],
+  "91": [
+    "No equation-sheet calculation is needed; the field makes an obtuse \\(150^\\circ\\) angle with the outward normal, so the flux is negative.",
+    "Using area \\(5.00\\times3.00=15.0\\,\\mathrm{m^2}\\), the prompt values give \\(3000(15.0)\\cos150^\\circ=-3.90\\times10^4\\,\\mathrm{N\\,m^2/C}\\)."
+  ],
+  "92": [
+    "Close the paraboloid with its circular opening and apply \\(\\oint\\vec E\\cdot d\\vec A=Q_{in}/\\epsilon_0=0\\).",
+    "The opening's outward normal opposes \\(\\vec E_0\\), so \\(\\Phi_{open}=-E_0\\pi r^2\\) and \\(\\Phi_{curved}=\\pi E_0r^2\\)."
+  ],
+  "93": [
+    "No equation-sheet calculation is needed; the face normal is \\(-x\\), opposite the field's \\(+x\\) component, so the flux is negative.",
+    "Using \\(A=(0.210)^2\\) and the \\(x\\)-projection gives \\(-18.0\\cos30.0^\\circ A=-0.687\\,\\mathrm{N\\,m^2/C}\\)."
+  ],
+  "94": [
+    "No equation-sheet calculation is needed; the prompt states outward/tangent/inward flux is positive/zero/negative and directly supplies its flux rule.",
+    "(1) positive; (2) zero; (3) negative; (4) false: proportional to the square of line count; (5) false: more leaving gives negative; (6) \\((\\Phi_1,\\Phi_2,\\Phi_3)=(0.1005,0,-0.1682)\\,\\mathrm{N\\,m^2/C}\\); (7) zero."
+  ],
+  "95": [
+    "Apply \\(\\oint\\vec E\\cdot d\\vec A=Q_{in}/\\epsilon_0\\); the outside charge is excluded and \\(Q_{in}=1.05-2.85=-1.80\\,\\mathrm{nC}\\).",
+    "\\(\\Phi=(-1.80\\times10^{-9})/(8.854\\times10^{-12})=-203\\,\\mathrm{N\\,m^2/C}\\)."
+  ],
+  "96": [
+    "Apply \\(\\oint\\vec E\\cdot d\\vec A=Q_{in}/\\epsilon_0\\) to each closed surface and sum only its enclosed charges.",
+    "\\(\\Phi_{S_1}=(-2Q+Q)/\\epsilon_0=-Q/\\epsilon_0\\); \\(\\Phi_{S_2}=(Q-Q)/\\epsilon_0=0\\); \\(\\Phi_{S_3}=(-2Q+Q-Q)/\\epsilon_0=-2Q/\\epsilon_0\\); \\(\\Phi_{S_4}=0\\)."
+  ],
+  "97": [
+    "Apply Gauss’s law, \\(\\Phi_E=Q_{\\rm in}/\\epsilon_0\\); only \\(q_1=2.99\\,\\mathrm{nC}\\) is enclosed, and nonsymmetric charge placement prevents extracting a surface \\(E\\).",
+    "(a) \\(\\Phi_E=(2.99\\times10^{-9})/(8.85\\times10^{-12})=338\\,\\mathrm{N\\,m^2/C}\\); (b) No—the law gives net flux, but insufficient symmetry prevents finding the surface field."
+  ],
+  "98": [
+    "Use \\(\\Phi_E=Q_{\\rm in}/\\epsilon_0\\): the uniform-field sphere has canceling entering/leaving flux, while the cylinder has outward flux through two caps of area \\(\\pi R^2\\).",
+    "(a) \\(\\Phi_E=0\\); (b) \\(\\Phi_E=2E\\pi R^2\\); (c) since \\(\\Phi_E>0\\), the net enclosed charge is positive."
+  ],
+  "99": [
+    "Gauss’s law gives \\(\\Phi_{\\rm tot}=Q_{\\rm in}/\\epsilon_0\\); symmetry shares it equally among six faces, with \\(Q_{\\rm in}=4.90-6(0.500)=1.90\\,\\mu\\mathrm C\\).",
+    "\\(\\Phi_{\\rm face}=1.90\\times10^{-6}/[6(8.85\\times10^{-12})]=3.58\\times10^4\\,\\mathrm{N\\,m^2/C}=35.8\\,\\mathrm{kN\\,m^2/C}\\)."
+  ],
+  "100": [
+    "Each sheet contributes \\(E=\\sigma/(2\\epsilon_0)\\), directed away from \\(+\\sigma\\) and toward \\(-\\sigma\\); superpose the two sheet fields in each region.",
+    "(a) \\(0\\), no direction; (b) \\(\\sigma/\\epsilon_0\\), right; (c) \\(0\\), no direction; (d) \\(\\sigma/\\epsilon_0\\), left; (e) \\(0\\), no direction; (f) \\(\\sigma/\\epsilon_0\\), right."
+  ],
+  "101": [
+    "Superpose \\(E=\\sigma/(2\\epsilon_0)\\): between the positive plates, the lower field is upward and the upper field is downward.",
+    "\\(E=(\\sigma_A-\\sigma_B)/(2\\epsilon_0)=(1.00\\times10^{-12})/[2(8.85\\times10^{-12})]=+0.0565\\,\\mathrm{N/C}\\) (upward)."
+  ],
+  "102": [
+    "For a Gaussian cylinder use \\(E=2k\\lambda_{\\rm in}/r\\): \\(\\lambda_{\\rm in}=0\\) inside both shells, \\(\\lambda_1\\) between them, and \\(\\lambda_1+\\lambda_2\\) outside.",
+    "(a) \\(0\\,\\mathrm{N/C}\\), no direction; (b) \\(2k(1.50\\times10^{-9})/3.00=8.99\\,\\mathrm{N/C}\\), outward; (c) \\(|2k(-1.00\\times10^{-9})/5.00|=3.60\\,\\mathrm{N/C}\\), inward."
+  ],
+  "103": [
+    "Apply \\(\\oint\\mathbf E\\!\\cdot d\\mathbf A=Q_{\\rm in}/\\epsilon_0\\) to a coaxial cylinder; include the line charge plus shell charge within radius \\(r\\).",
+    "(a) \\(E=\\lambda/(2\\pi\\epsilon_0r)\\), outward; (b) \\(E=[\\lambda+\\rho\\pi(r^2-a^2)]/(2\\pi\\epsilon_0r)\\), outward; (c) \\(E=[\\lambda+\\rho\\pi(b^2-a^2)]/(2\\pi\\epsilon_0r)\\), outward; (d) \\(\\rho=-\\lambda/[\\pi(b^2-a^2)]\\)."
+  ],
+  "104": [
+    "Uniform charge follows the mapped sphere volume \\(V=(4/3)\\pi R^3\\), so \\(Q_{\\rm in}=Q(r/a)^3\\) for \\(r<a\\); then \\(\\Phi_E=Q_{\\rm in}/\\epsilon_0\\).",
+    "(a) \\(\\Phi_E=Qr^3/(\\epsilon_0a^3)\\); (b) \\(\\Phi_E=Q/\\epsilon_0\\); (c) it rises as \\(r^3\\) to \\(Q/\\epsilon_0\\) and stays constant: Figure C.4."
+  ],
+  "105": [
+    "Use \\(V=(4/3)\\pi R^3\\), \\(E=kQ/r^2\\), \\(F=eE\\), and \\(F_c=m_pv^2/r\\); the shell charge magnitude is \\((4/3)\\pi|\\rho|(r_2^3-r_1^3)=7.89\\times10^{-8}\\,\\mathrm C\\).",
+    "(1) particle in an electric field, under a net force, and in uniform circular motion; (2) \\(Q=(4/3)\\pi\\rho(r_2^3-r_1^3)\\); (3) \\(E=k_e[|q|+(4/3)\\pi|\\rho|(r_2^3-r_1^3)]/r^2\\); (4) \\(v=\\sqrt{k_ee[|q|+(4/3)\\pi|\\rho|(r_2^3-r_1^3)]/(m_pr_2)}\\); (5) \\(v=6.42\\times10^5\\,\\mathrm{m/s}\\)."
+  ],
+  "106": [
+    "Superpose the mapped sheet field \\(E=\\sigma/(2\\epsilon_0)\\): the two induced faces give zero interior field, hence \\(|\\sigma|=\\epsilon_0E_0=708\\,\\mathrm{nC/m^2}\\).",
+    "(a) \\(+708\\,\\mathrm{nC/m^2}\\); (b) \\(-708\\,\\mathrm{nC/m^2}\\); (c) over \\((0.520\\,\\mathrm m)^2\\), \\(|Q|=192\\,\\mathrm{nC}\\)."
+  ],
+  "107": [
+    "Gauss’s law requires zero field inside the metal, so the inner surface carries \\(-\\lambda\\); the cylinder’s net \\(2\\lambda\\) then leaves \\(3\\lambda\\) on its outer surface.",
+    "(a) \\(\\lambda_{\\rm inner}=-\\lambda\\); (b) \\(\\lambda_{\\rm outer}=3\\lambda\\); (c) \\(E=2k(3\\lambda)/r=3\\lambda/(2\\pi\\epsilon_0r)\\), radially outward."
+  ],
+  "108": [
+    "Use \\(V=(4/3)\\pi R^3\\), Gauss’s law, and \\(A=4\\pi R^2\\); uniform volume charge gives \\(Q_{\\rm in}=Q(r/a)^3\\), while the conductor has \\(E=0\\).",
+    "(a) \\(Qr^3/a^3\\); (b) \\(Qr/(4\\pi\\epsilon_0a^3)\\); (c) \\(Q\\); (d) \\(Q/(4\\pi\\epsilon_0r^2)\\); (e) \\(0\\); (f) \\(-Q\\); (g) \\(+Q\\); (h) surface \\(a\\) has the largest \\(|Q|/(4\\pi R^2)\\)."
+  ],
+  "109": [
+    "Apply \\(U=qV\\); direct energy conservation gives \\(|q\\Delta V|=\\tfrac12mv^2\\), so \\(v=\\sqrt{2e(158)/m}\\).",
+    "(a) With \\(m_p\\), \\(v=1.74\\times10^5\\,\\mathrm{m/s}\\); (b) with \\(m_e\\), \\(v=7.46\\times10^6\\,\\mathrm{m/s}\\)."
+  ],
+  "110": [
+    "Use \\(\\Delta V=-\\int_A^B\\mathbf E\\cdot d\\vec\\ell\\); for a uniform field parallel to a displacement \\(d\\), this becomes \\(\\Delta V=-Ed\\), so potential decreases along \\(\\mathbf E\\) and is constant along an equipotential.",
+    "Because \\(\\mathbf E\\) is perpendicular to equipotentials and an electrostatic field is conservative, \\(\\oint\\mathbf E\\cdot d\\vec\\ell=0\\); therefore the net \\(\\Delta V\\) around every closed path is zero."
+  ],
+  "111": [
+    "Use \\(|E|=|\\Delta V|/d\\), \\(|F|=eE\\), and \\(\\Delta U=q\\Delta V\\); the remaining distance to the negative plate is \\(4.55-2.78=1.77\\,\\mathrm{mm}\\).",
+    "(a) \\(E=600/(4.55\\times10^{-3})\\approx1.32\\times10^5\\,\\mathrm{N/C}\\); (b) \\(|F|=(1.60\\times10^{-19})E=2.11\\times10^{-14}\\,\\mathrm N\\); (c) \\(W=\\Delta U=eE(1.77\\times10^{-3})=3.74\\times10^{-17}\\,\\mathrm J\\)."
+  ],
+  "112": [
+    "Sum \\(U=kq_iq_j/r_{ij}\\); the \\(q_1q_3\\) and \\(q_2q_3\\) terms cancel, and direct energy conservation gives \\(\\tfrac12m_4v^2=U_{4i}\\).",
+    "(a) \\(U_{123}=k(40\\,\\mathrm{nC})(-40\\,\\mathrm{nC})/(0.160\\,\\mathrm m)=-8.99\\times10^{-5}\\,\\mathrm J\\); (b) \\(U_{4i}=k(80\\,\\mathrm{nC})(20\\,\\mathrm{nC})/(0.0600\\,\\mathrm m)\\), so \\(v=4.68\\times10^4\\,\\mathrm{m/s}\\)."
+  ],
+  "113": [
+    "No equation-sheet calculation is needed: electrostatic equilibrium makes the conductor an equipotential, but the prompt gives only varying surface-field magnitudes, not a reference potential or path information.",
+    "(a) No; (b) NONE; (c) the surface field values do not determine the common potential—one needs a reference plus a field-path integral, or equivalent charge and geometry data."
+  ],
+  "114": [
+    "Connected shells share a potential, so the mapped \\(V=kQ/r\\) gives \\(Q_1/r_1=Q_2/r_2\\); with \\(Q_1+Q_2=3.6\\,\\mathrm C\\) and \\(r_2=2r_1\\), \\(Q_2=2Q_1\\).",
+    "(a) \\(Q_1=1.2\\,\\mathrm C\\); (b) \\(Q_2=2.4\\,\\mathrm C\\); (c) \\(V_1=k(1.2)/4.3=2.51\\times10^9\\,\\mathrm V\\); (d) \\(V_2=k(2.4)/8.6=2.51\\times10^9\\,\\mathrm V\\)."
+  ],
+  "115": [
+    "Apply \\(\\vec\\tau=\\mathbf p\\times\\mathbf E\\) and \\(U=-\\mathbf p\\cdot\\mathbf E\\); geometry gives \\(\\mathbf p=(-13.5\\hat{\\mathbf i}+13.5\\hat{\\mathbf j})\\,\\mathrm{pC\\,m}\\).",
+    "(a) \\(p_x=-13.5\\,\\mathrm{pC\\,m}\\), \\(p_y=13.5\\,\\mathrm{pC\\,m}\\); (b) \\(\\tau_z=p_xE_y-p_yE_x=-3.92\\times10^{-8}\\,\\mathrm{N\\,m}\\); (c) \\(U=171\\,\\mathrm{nJ}\\); (d) \\(U_{\\max}-U_{\\min}=2pE=352\\,\\mathrm{nJ}\\)."
+  ],
+  "116": [
+    "Use the mapped relations \\(C_0=\\epsilon_0A/d\\), series reciprocals, parallel sums, \\(Q=CV\\), \\(U=\\tfrac12CV^2\\), and \\(C=\\kappa C_0\\); insert each part’s stated geometry or network.",
+    "(1) doubles; (2) \\(0.843\\,\\mu\\mathrm F\\); (3) \\(11.8\\,\\mu\\mathrm C\\) each; (4) \\(1.73\\,\\mu\\mathrm F\\); (5) increases; (6) \\(0.363\\,\\mathrm J\\); (7) positive charge builds on the upper plate and negative on the lower; (8) \\(0.295\\,\\mathrm{pF}\\); (9) \\(0.253\\,\\mathrm{pF}\\); (10) \\(0.221\\,\\mathrm{pF}\\); (11) capacitance increases with area; (12) \\(150\\,\\mathrm{mm^2}\\); (13) \\(3.80\\,\\mu\\mathrm F\\); (14) \\(3.72\\times10^{-4}\\,\\mathrm J\\); (15) higher."
+  ],
+  "117": [
+    "Gauss plus \\(\\Delta V=-\\int\\mathbf E\\cdot d\\boldsymbol\\ell\\) gives \\(C=4\\pi\\epsilon_0ab/(b-a)\\); solve \\(a=Cb/(C+4\\pi\\epsilon_0b)\\), then use \\(Q=CV\\) and \\(A=4\\pi a^2\\).",
+    "(a) \\(a=1.26\\times10^{-2}\\,\\mathrm m\\); (b) \\(Q=(1.70\\times10^{-12})(6.00)=1.02\\times10^{-11}\\,\\mathrm C\\); (c) \\(|\\sigma|=Q/(4\\pi a^2)=5.11\\times10^{-9}\\,\\mathrm{C/m^2}\\)."
+  ],
+  "118": [
+    "A cylindrical Gaussian surface and \\(\\Delta V=-\\int\\mathbf E\\cdot d\\vec\\ell\\) give \\(C=2\\pi\\epsilon_0\\ell/\\ln(b/a)\\), so \\(a=1.51\\times10^{-2}\\ \\mathrm m\\).",
+    "\\(Q=CV=7.00\\times10^{-12}\\ \\mathrm C\\); then \\(\\sigma=Q/(2\\pi a\\ell)=2.63\\times10^{-9}\\ \\mathrm{C/m^2}\\)."
+  ],
+  "119": [
+    "For parallel capacitors use \\(C_{\\rm eq}=C_1+C_2\\) and \\(Q=CV\\); both capacitors share the battery potential \\(9.00\\,\\mathrm V\\).",
+    "(a) \\(C_{\\rm eq}=6.00+13.0=19.0\\,\\mu\\mathrm F\\); (b) \\(V_1=9.00\\,\\mathrm V\\), \\(V_2=9.00\\,\\mathrm V\\); (c) \\(Q_1=54.0\\,\\mu\\mathrm C\\), \\(Q_2=117\\,\\mu\\mathrm C\\)."
+  ],
+  "120": [
+    "For series capacitors use \\(1/C_{\\rm eq}=1/C_1+1/C_2\\) and equal charge \\(Q=C_{\\rm eq}V\\); each drop is \\(V_i=Q/C_i\\).",
+    "(a) \\(C_{\\rm eq}=3.75\\,\\mu\\mathrm F\\); (b) \\(V_1=5.63\\,\\mathrm V\\), \\(V_2=3.38\\,\\mathrm V\\); (c) \\(Q_1=33.8\\,\\mu\\mathrm C\\), \\(Q_2=33.8\\,\\mu\\mathrm C\\)."
+  ],
+  "121": [
+    "Use \\(Q=CV\\): initially \\(Q_{\\rm tot}=C_1\\Delta V=95.0\\,\\mu\\mathrm C\\); after reconnection, \\(C_{\\rm eq}=C_1+C_2=13.0\\,\\mu\\mathrm F\\) and the total charge is shared at one voltage.",
+    "(a) \\(Q_{1i}=95.0\\,\\mu\\mathrm C\\); (b) \\(V_f=95.0/13.0=7.31\\,\\mathrm V\\), so \\(Q_{1f}=36.5\\,\\mu\\mathrm C\\) and \\(Q_{2f}=58.5\\,\\mu\\mathrm C\\)."
+  ],
+  "122": [
+    "Use \\(1/C_{\\rm eq}=1/C_1+1/C_2+\\cdots\\) for the \\(4.0\\,\\mu\\mathrm F\\) and \\(5.0\\,\\mu\\mathrm F\\) series branch, then \\(C_{\\rm eq}=C_1+C_2+\\cdots\\) with the \\(2.0\\,\\mu\\mathrm F\\) and \\(6.0\\,\\mu\\mathrm F\\) branches.",
+    "\\(C_{\\rm eq}=2.0+6.0+[1/4.0+1/5.0]^{-1}=10.2\\,\\mu\\mathrm F\\)."
+  ],
+  "123": [
+    "Doubling one separation changes its capacitance to \\(C/2\\); with fixed \\(Q_{\\rm tot}=2C\\Delta V\\) and \\(C_{\\rm eq}=3C/2\\), \\(V_f=4\\Delta V/3\\), while \\(U_i=C(\\Delta V)^2\\) and \\(U_f=4C(\\Delta V)^2/3\\).",
+    "Thus \\(\\Delta U=U_f-U_i=C(\\Delta V)^2/3\\); the person pulling the plates apart supplies this positive mechanical work, so energy is conserved."
+  ],
+  "124": [
+    "Isolation fixes \\(Q\\); removing the dielectric changes \\(C_i=\\kappa C_f\\), so \\(V_f=Q/C_f=\\kappa V_i\\) and use \\(U=Q^2/(2C)\\).",
+    "(a) \\(W=U_f-U_i=(\\kappa-1)(\\tfrac12C_iV_i^2)=54.3\\,\\mu\\mathrm J\\); (b) \\(V_f=5.6(100)=560\\,\\mathrm V\\)."
+  ],
+  "125": [
+    "Compute \\(C_0=\\epsilon_0A/d=1.42\\,\\mathrm{pF}\\), \\(C_f=\\kappa C_0=1.14\\times10^{-10}\\,\\mathrm F\\), then use \\(Q=CV\\) and \\(U=\\tfrac12CV^2=Q^2/(2C)\\).",
+    "(a) isolated: \\(Q_i=326\\,\\mathrm{pC}\\), \\(Q_f=326\\,\\mathrm{pC}\\); (b) \\(C_f=1.14\\times10^{-10}\\,\\mathrm F\\), \\(V_f=2.88\\,\\mathrm V\\); (c) \\(\\Delta U=-37.1\\,\\mathrm{nJ}\\); (d) connected: \\(Q_i=326\\,\\mathrm{pC}\\), \\(Q_f=2.61\\times10^4\\,\\mathrm{pC}\\), \\(C_f=1.14\\times10^{-10}\\,\\mathrm F\\), \\(V_f=230\\,\\mathrm V\\), \\(\\Delta U=2.96\\times10^3\\,\\mathrm{nJ}\\)."
+  ],
+  "126": [
+    "Apply \\(R=\\rho\\ell/A\\) and \\(V=IR\\); where unavoidable, use the current definition \\(I=q/t\\) and the stated qualitative models.",
+    "(1) \\(I=q/t\\); (2) \\(12.0\\,\\mathrm C\\); (3) electrons; (4) current left; (5) accelerates with changing velocity; (6) resistance; (7) higher to lower potential; (8) longer wire of the same material and thickness; (9) \\(0.0120\\,\\Omega\\); (10) \\(4R\\); (11) \\(9\\,\\mathrm V\\); (12) lower resistance has higher current; (13) \\(0.45\\,\\mathrm A\\); (14) \\(0.5\\,\\mathrm A\\)."
+  ],
+  "127": [
+    "No equation-sheet calculation is needed; the current definition gives \\(N=It/(4e)\\) for particles of charge \\(+4e\\).",
+    "\\(N=(124\\times10^{-6})(24.0)/[4(1.60\\times10^{-19})]=4.64\\times10^{15}\\) particles."
+  ],
+  "128": [
+    "Convert the supplied molar mass and density to number density, then solve the mapped drift relation \\(I=nqv_dA\\) as \\(v_d=I/(nqA)\\).",
+    "(a) \\(0.0558\\,\\mathrm{kg/mol}\\); (b) \\((7.86\\times10^3)/0.0558=1.41\\times10^5\\,\\mathrm{mol/m^3}\\); (c) \\(8.48\\times10^{28}\\,\\mathrm{atoms/m^3}\\); (d) \\(1.70\\times10^{29}\\,\\mathrm{electrons/m^3}\\); (e) \\(v_d=32.0/[(1.70\\times10^{29})(1.60\\times10^{-19})(9.50\\times10^{-6})]=1.24\\times10^{-4}\\,\\mathrm{m/s}\\)."
+  ],
+  "129": [
+    "Apply \\(I=nqv_dA\\), \\(R=\\rho\\ell/A\\), \\(V=IR\\), and \\(\\Delta V=-Ed\\); eliminating \\(I,R,A,\\ell\\) gives \\(E=\\rho nqv_d\\).",
+    "\\(n=(8.92\\times10^3/0.0635)(6.02\\times10^{23})=8.46\\times10^{28}\\ \\mathrm{m^{-3}}\\), so \\(E=(1.7\\times10^{-8})(8.46\\times10^{28})(1.60\\times10^{-19})(8.57\\times10^{-4})=0.197\\ \\mathrm{V/m}\\)."
+  ],
+  "130": [
+    "Use \\(V=IR\\) and \\(R=\\rho\\ell/A\\): \\(\\rho=VA/(I\\ell)\\), where \\(A=\\pi(1.00\\times10^{-3}\\ \\mathrm m)^2\\).",
+    "\\(\\rho=9.11\\pi(1.00\\times10^{-3})^2/[5.72(50.0)]=1.00\\times10^{-7}\\ \\Omega\\!\\cdot\\!\\mathrm m\\), so the metal is iron."
+  ],
+  "131": [
+    "From \\(R=\\rho\\ell/A\\), equal \\(R\\) and equal \\(A\\) give \\(\\rho_{\\rm Pt}L_{\\rm Pt}=\\rho_{\\rm Au}L_{\\rm Au}\\).",
+    "\\(L_{\\rm Pt}/L_{\\rm Au}=\\rho_{\\rm Au}/\\rho_{\\rm Pt}=(2.44\\times10^{-8})/(11.0\\times10^{-8})=0.222\\)."
+  ],
+  "132": [
+    "Apply \\(R=\\rho\\ell/A\\), with the unavoidable density definition \\(m=\\rho_mA\\ell\\) and circular area \\(A=\\pi d^2/4\\).",
+    "(a) \\(\\ell=\\sqrt{mR/(\\rho\\rho_m)}\\); (b) \\(d=2[m\\rho/(\\pi^2\\rho_mR)]^{1/4}\\)."
+  ],
+  "133": [
+    "No equation-sheet calculation is needed; use the current-density definition \\(J=I/A\\), circular geometry, and steady-current conservation.",
+    "(a) \\(J_1=4.70/[\\pi(0.00440)^2]=7.73\\times10^4\\ \\mathrm{A/m^2}\\); (b) same current; (c) smaller density; (d) \\(r_2=\\sqrt2r_1=6.22\\ \\mathrm{mm}\\); (e) \\(I_2=4.70\\ \\mathrm A\\); (f) \\(J_2=J_1/2=3.86\\times10^4\\ \\mathrm{A/m^2}\\)."
+  ],
+  "134": [
+    "Use \\(R=\\rho\\ell/A\\), \\(V=IR\\), and \\(\\rho_T=\\rho_{20}[1+\\alpha(T-20^\\circ)]\\), with \\(A=\\pi(0.28\\times10^{-3})^2\\).",
+    "(a) \\(R_{20}=2.388\\ \\Omega\\Rightarrow I_{20}=7.50/2.388=3.14\\ \\mathrm A\\); (b) \\(R_{35}=2.388[1+0.0039(15)]=2.528\\ \\Omega\\Rightarrow I_{35}=2.97\\ \\mathrm A\\)."
+  ],
+  "135": [
+    "Combine \\(V=IR\\) and \\(P=I^2R\\) to get \\(P=VI\\), then \\(I=P/V\\) and \\(R=V/I\\).",
+    "(a) \\(I=630/120=5.3\\ \\mathrm A\\); (b) \\(R=120/(630/120)=23\\ \\Omega\\)."
+  ],
+  "136": [
+    "From \\(V=IR\\) and \\(P=I^2R\\), eliminate \\(R\\) to obtain \\(P=VI\\).",
+    "\\(P=(0.140\\ \\mathrm V)(0.280\\times10^{-3}\\ \\mathrm A)=3.92\\times10^{-5}\\ \\mathrm W=39.2\\ \\mu\\mathrm W\\)."
+  ],
+  "137": [
+    "Apply \\(V=IR\\) and \\(P=I^2R\\), so \\(P=VI\\); efficiency gives electrical input \\(P_{in}=(3.30\\times746)/0.860=2.86\\ \\mathrm{kW}\\).",
+    "(a) \\(I=[(3.30\\times746)/0.860]/120=23.9\\ \\mathrm A\\); (b) \\(E=[(3.30\\times746)/0.860](3.80\\ \\mathrm h)=39.2\\ \\mathrm{MJ}\\); (c) \\((10.9\\ \\mathrm{kWh})(\\$0.110/\\mathrm{kWh})=\\$1.20\\)."
+  ],
+  "138": [
+    "Apply \\(U=qV\\); the rating gives \\(q=49.0\\ \\mathrm{A\\,h}\\), so the energy is directly \\((49.0\\ \\mathrm{A\\,h})(9.0\\ \\mathrm V)\\).",
+    "(a) \\(U=441\\ \\mathrm{Wh}=0.44\\ \\mathrm{kWh}\\); (b) \\((0.441\\ \\mathrm{kWh})(\\$0.0860/\\mathrm{kWh})=\\$0.038\\)."
+  ],
+  "139": [
+    "Apply \\(V=IR\\) to the internal resistor and load: \\(I=(\\mathcal E-V_t)/r\\) and \\(R=V_t/I\\).",
+    "(a) \\(I=(20.0-19.0)/0.130=7.69\\ \\mathrm A\\); (b) \\(R=19.0/7.69=2.47\\ \\Omega\\)."
+  ],
+  "140": [
+    "Use \\(R_s=\\sum R_i\\), \\(1/R_p=\\sum1/R_i\\), \\(V=IR\\), and \\(P=I^2R\\), so total power is \\(\\varepsilon^2/R_{\\rm eq}\\).",
+    "(a) \\(R_s=3R\\Rightarrow P_s=\\varepsilon^2/(3R)\\); (b) \\(R_p=R/3\\Rightarrow P_p=3\\varepsilon^2/R\\); (c) parallel; (d) \\(0\\); (e) \\(2\\varepsilon^2/R\\)."
+  ],
+  "141": [
+    "The three middle resistors are parallel, so \\(R_p^{-1}=1/R+1/R+1/R\\Rightarrow R_p=R/3\\); add the two series resistors.",
+    "\\(R_{\\rm eq}=R+R/3+R=7R/3\\), so the requested multiple is \\(7/3\\)."
+  ],
+  "142": [
+    "Apply the series/parallel resistance formulas, \\(V=IR\\), and \\(P=I^2R\\): \\(R_{open}=R+50\\ \\Omega\\) and \\(R_{closed}=R+18\\ \\Omega\\).",
+    "(a) \\(50-18=32.0\\ \\Omega\\); (b) \\(R+18=0.520(R+50)\\Rightarrow R=16.7\\ \\Omega\\); (c) \\(V=\\sqrt{110(34.7)}=61.8\\ \\mathrm V\\)."
+  ],
+  "143": [
+    "Apply the series/parallel formulas and \\(V=IR\\), with current conservation: letting \\(x=V_b-V_a\\), \\((25.0-x)/10.0-x/10.0-x/5.00-x/46.0=0\\).",
+    "\\(x=5.93\\ \\mathrm V\\); (a) \\(I_{41}=x/46.0=0.129\\ \\mathrm A\\); (b) \\(\\Delta V_{ab}=5.93\\ \\mathrm V\\)."
+  ],
+  "144": [
+    "From series/parallel reduction and \\(V=IR\\): \\(\\varepsilon/I_0=R_1+R_2+R_3\\), \\(\\varepsilon/I_a=R_1+R_2/2+R_3\\), and \\(\\varepsilon/I_b=R_1+R_2\\).",
+    "(a) \\(R_1=\\varepsilon(2I_0I_b+I_0I_a-2I_aI_b)/(I_0I_aI_b)\\); (b) \\(R_2=2\\varepsilon(I_a-I_0)/(I_0I_a)\\); (c) \\(R_3=\\varepsilon(I_b-I_0)/(I_0I_b)\\)."
+  ],
+  "145": [
+    "Apply series/parallel reduction, \\(V=IR\\), and \\(P=I^2R\\); the middle network reduces as \\(4\\parallel9=2.77\\ \\Omega\\), then \\(2.40+2.77=5.17\\ \\Omega\\), then \\(4\\parallel5.17=2.26\\ \\Omega\\).",
+    "(a) \\(R_{eq}=10.3\\ \\Omega\\); (b) \\(I_{1..5}=(2.44,1.37,1.06,0.736,0.327)\\ \\mathrm A\\); (c) \\(V_{ac,ce,cd,ed,fd,db}=(9.75,2.55,5.50,2.95,2.95,9.75)\\ \\mathrm V\\); (d) \\(P_{ac,ce,cd,ed,fd,db}=(23.8,2.71,7.56,2.17,0.964,23.8)\\ \\mathrm W\\)."
+  ],
+  "146": [
+    "Apply \\(V=IR\\) branchwise with current conservation: \\(I_1=(24.7-V)/28.0\\), \\(I_2=(15.3-V)/12.0\\), and \\(I_3=V/11.0=I_1+I_2\\); then use \\(P=I^2R\\).",
+    "(a) \\((I_1,I_2,I_3)=(0.515,0.419,0.934)\\ \\mathrm A\\); (b) \\((P_1,P_2,P_3)=(7.43,2.10,9.60)\\ \\mathrm W\\); (c) \\(P_{bat}=19.1\\ \\mathrm W\\); (d) battery power equals total resistor power."
+  ],
+  "147": [
+    "Apply \\(V=IR\\) with current conservation: \\(I_L=0.688\\ \\mathrm A\\) down, \\(I_M=0.342\\ \\mathrm A\\) down, \\(I_R=1.03\\ \\mathrm A\\) up; use \\(U=qV\\), \\(q=It\\), and \\(P=I^2R\\) for \\(t=198\\ \\mathrm s\\).",
+    "Batteries: \\((-271,2244)\\ \\mathrm J\\); resistors \\(8.8,5,1,3,1.8\\,\\Omega\\): \\((825,116,23.2,631,378)\\ \\mathrm J\\); 271 J charges the 4 V battery and total heat is \\(1.97\\times10^3\\ \\mathrm J\\)."
+  ],
+  "148": [
+    "Apply \\(V=IR\\) to the four branches at node \\(c\\): \\((V_c-\\varepsilon)/R+V_c/(4R)+(V_c-2\\varepsilon)/(2R)+V_c/(3R)=0\\), giving \\(V_c=24\\varepsilon/25\\).",
+    "With \\(\\varepsilon=240\\ \\mathrm V\\) and \\(R=2.40\\ \\mathrm{k\\Omega}\\), the diagonal currents are \\(24.0\\) and \\(32.0\\ \\mathrm{mA}\\); the horizontal current is (direction) from \\(a\\) to \\(e\\), (magnitude) \\(20.0\\ \\mathrm{mA}\\)."
+  ],
+  "149": [
+    "Apply \\(Q=CV\\), \\(V=IR\\), \\(Q_{ch}=C\\mathcal E(1-e^{-t/RC})\\), \\(Q_{dis}=Q_0e^{-t/RC}\\), and \\(I=I_0e^{-t/RC}\\).",
+    "1 no; 2 no current; 3 discharges; 4 \\(I_{max}=\\mathcal E/R\\); 5 \\(dq/dt=-(q-C\\mathcal E)/(RC)\\); 6 \\(\\ln[(q-C\\mathcal E)/(-C\\mathcal E)]=-t/(RC)\\); 7 current versus time; 8 opposite; 9 \\(dq/dt=-q/(RC)\\); 10 \\(\\int_{C\\mathcal E}^{q}dq'/q'=-(1/RC)\\int_0^t dt'\\); 11 \\(q=C\\mathcal E e^{-t/(RC)}\\); 12 \\(i=(\\mathcal E/R)e^{-t/(RC)}\\); 13 emf; 14 \\(0.500\\ \\mathrm s\\); 15 \\(7.78\\ \\mu\\mathrm C\\); 16 \\(0.693\\tau\\); 17 \\(\\mathcal E/R\\); 18 \\(37\\%\\) of the initial current."
+  ],
+  "150": [
+    "From \\(Q=C\\mathcal E(1-e^{-t/RC})\\), \\(Q=CV\\), \\(V=IR\\), and \\(I=I_0e^{-t/RC}\\), use \\(\\tau=RC\\), \\(Q_{max}=C\\mathcal E\\), and \\(I_0=\\mathcal E/R\\).",
+    "(a) \\(\\tau=(5.00\\times10^6)(7.00\\times10^{-6})=35.0\\ \\mathrm s\\); (b) \\(Q_{max}=(7.00\\ \\mu\\mathrm F)(32.0\\ \\mathrm V)=224\\ \\mu\\mathrm C\\); (c) \\(I(10)=[32.0/(5.00\\times10^6)]e^{-10/35}=4.81\\ \\mu\\mathrm A\\)."
+  ],
+  "151": [
+    "Apply \\(\\vec F=q\\vec v\\times\\vec B\\): use the right-hand rule for positive charge, reverse it for negative charge, and note that parallel vectors give zero cross product.",
+    "(a) up; (b) out of the page; (c) no deflection; (d) into the page."
+  ],
+  "152": [
+    "Apply \\(\\vec F=q\\vec v\\times\\vec B\\); \\(\\vec v\\times\\vec B=(2\\hat\\imath+5\\hat\\jmath+12\\hat k)\\) and its magnitude is \\(\\sqrt{173}\\).",
+    "\\(|\\vec F|=(1.60218\\times10^{-19})\\sqrt{173}=2.11\\times10^{-18}\\ \\mathrm N\\)."
+  ],
+  "153": [
+    "Apply \\(T=2\\pi m/(qB)\\) and \\(r=mv/(qB)\\): a semicircle takes \\(T/2\\), and \\(r=2.20\\ \\mathrm{cm}\\) gives the speed.",
+    "(a) \\(t=\\pi m/(qB)=9.16\\times10^{-9}\\ \\mathrm s\\); (b) \\(v=qBr/m=7.55\\times10^6\\ \\mathrm{m/s}\\), and \\(K=mv^2/2=162\\ \\mathrm{eV}\\)."
+  ],
+  "154": [
+    "Apply \\(\\vec F=q\\vec v\\times\\vec B\\), so \\(|\\vec F|=qvB\\sin90.0^\\circ\\).",
+    "\\(|\\vec F|=(8.01\\times10^{-19})(3.00\\times10^6)(4.00)=9.61\\times10^{-12}\\ \\mathrm N\\)."
+  ],
+  "155": [
+    "Apply \\(T=2\\pi m/(qB)\\) and \\(r=mv_\\perp/(qB)\\), with \\(v_\\parallel=v\\cos70.0^\\circ\\) and \\(v_\\perp=v\\sin70.0^\\circ\\).",
+    "(a) \\(p=v_\\parallel T=0.0797\\ \\mathrm m\\); (b) \\(r=0.0349\\ \\mathrm m\\)."
+  ],
+  "156": [
+    "Apply \\(r=mv/(qB)\\) to each ion; each semicircle has diameter \\(2r\\).",
+    "\\(\\Delta x=2[(1.83-1.73)\\times10^{-25}](1.00\\times10^6)/[(7.37\\times10^{-18})(0.210)]=0.0129\\ \\mathrm m\\)."
+  ],
+  "157": [
+    "Apply \\(\\vec F=q\\vec E\\), \\(\\vec F=q\\vec v\\times\\vec B\\), and \\(r=mv/(qB)\\): force balance gives \\(v=E/B\\).",
+    "\\(r=(1.98\\times10^{-26})(2000/0.0450)/[(1.60218\\times10^{-19})(0.0450)]=0.122\\ \\mathrm m\\)."
+  ],
+  "158": [
+    "Apply \\(\\vec F=I\\vec\\ell\\times\\vec B\\); the wire-field angle is \\(55.0^\\circ\\), and the right-hand rule gives \\(-x\\).",
+    "(a) \\(F=(3.00)(2.50)(0.0500)\\sin55.0^\\circ=0.307\\ \\mathrm N\\); (b) negative \\(x\\)-direction."
+  ],
+  "159": [
+    "The magnetic force is \\(F=IBd\\), so over rail length \\(L\\) it does work \\(W=IBdL\\); rolling without slipping gives \\(\\omega=v/R\\).",
+    "For a uniform solid rod, \\(K=\\tfrac12mv^2+\\tfrac12(\\tfrac12mR^2)(v/R)^2=\\tfrac34mv^2\\); setting \\(W=K\\) gives \\(v=\\sqrt{4IBdL/(3m)}\\)."
+  ],
+  "160": [
+    "Apply \\(\\vec F=I\\vec\\ell\\times\\vec B\\); constant speed gives direct force balance \\(I\\ell B=\\mu_kmg\\).",
+    "\\(B=(0.170)(0.340)(9.80)/[(17.0)(0.500)]=0.0666\\ \\mathrm T\\), vertical so the magnetic force opposes friction."
+  ],
+  "161": [
+    "Apply \\(\\vec\\mu=NI\\vec A\\) to the opposing coils, then \\(\\vec\\tau=\\vec\\mu\\times\\vec B\\); here \\(\\mu\\perp B\\).",
+    "(a) \\(\\mu=|35(0.0115)(0.100)^2-25(0.0115)\\pi(0.050)^2|=1.77\\times10^{-3}\\ \\mathrm{A\\,m^2}\\); (b) \\(\\tau=\\mu(0.350)=6.18\\times10^{-4}\\ \\mathrm{N\\,m}\\)."
+  ],
+  "162": [
+    "Apply \\(\\vec\\mu=NI\\vec A\\), \\(\\vec\\tau=\\vec\\mu\\times\\vec B\\), and \\(U=-\\vec\\mu\\cdot\\vec B\\); thus \\(\\tau_{max}=\\mu B\\) and \\(U\\in[-\\mu B,+\\mu B]\\).",
+    "(a) \\(\\mu B=5.00\\pi(0.0950)^2(0.00270)=383\\ \\mathrm{\\mu N\\,m}\\); (b) \\(U_{min}=-383\\ \\mathrm{\\mu J}\\), \\(U_{max}=383\\ \\mathrm{\\mu J}\\)."
+  ],
+  "163": [
+    "Apply \\(\\vec\\mu=NI\\vec A\\) and \\(\\vec\\tau=\\vec\\mu\\times\\vec B\\); the coil normal is \\(60.0^\\circ\\) from \\(\\vec B\\).",
+    "(a) \\(\\tau=180(1.20)(0.400)(0.300)(0.550)\\sin60.0^\\circ=12.3\\ \\mathrm{N\\,m}\\); (b) clockwise."
+  ],
+  "164": [
+    "Apply \\(B=\\mu_0I/(2R)\\); the clockwise outer-loop field is into the screen and the counterclockwise inner-loop field is out.",
+    "(a) \\(|B_1-B_2|=11.6\\ \\mathrm{\\mu T}\\); (b) into the screen; (c) equal fields require \\(r_2=I_2r_1/I_1=5.49\\ \\mathrm{cm}\\)."
+  ],
+  "165": [
+    "Apply \\(B=\\mu_0I/(2\\pi R)\\) to each wire and add signed fields using the right-hand rule.",
+    "(a) \\(I_2=2I_1\\), out of the page; (b) \\(I_2=6I_1\\), into the page; (c) equal opposite fields give \\(x=4a\\) for part (a) and \\(x=4a/7\\) for part (b)."
+  ],
+  "166": [
+    "Apply \\(B=\\mu_0I/(2\\pi R)\\) to each axis wire; at \\(P\\), the \\(+x\\) wire gives \\(+z\\) and the \\(+y\\) wire gives \\(-z\\).",
+    "\\(B_z=\\mu_0(5.97)/[2\\pi(3.00)]-\\mu_0(2.63)/[2\\pi(4.00)]=0.267\\ \\mathrm{\\mu T}\\), out of the page."
+  ],
+  "167": [
+    "Apply \\(B=\\mu_0I/(2\\pi R)\\) to each conductor with \\(R=\\ell/\\sqrt2\\), then add field components.",
+    "(a) Horizontal components cancel and vertical components give \\(B=10.8\\ \\mathrm{\\mu T}\\); (b) toward the bottom of the page."
+  ],
+  "168": [
+    "Apply \\(B=\\mu_0I/(2\\pi R)\\) at each other wire and \\(\\vec F=I\\vec\\ell\\times\\vec B\\) for each force per length.",
+    "(a) \\(B_1=7.27\\times10^{-6}\\ \\mathrm T\\), \\(+z\\); (b) \\(F_2/L=5.82\\times10^{-5}\\ \\mathrm{N/m}\\), \\(-y\\); (c) \\(B_2=1.45\\times10^{-5}\\ \\mathrm T\\), \\(-z\\); (d) \\(F_1/L=5.82\\times10^{-5}\\ \\mathrm{N/m}\\), \\(+y\\)."
+  ],
+  "169": [
+    "Use \\(B(r)=\\mu_0I_1/(2\\pi r)\\) on the two vertical sides and \\(\\vec F=I_2\\vec\\ell\\times\\vec B\\); the horizontal-side forces cancel.",
+    "\\(F_{\\mathrm{net}}=\\frac{\\mu_0I_1I_2\\ell}{2\\pi}\\left(\\frac1c-\\frac1{c+a}\\right)=\\frac{\\mu_0I_1I_2\\ell a}{2\\pi c(c+a)}\\), toward the left side of the screen."
+  ],
+  "170": [
+    "Apply \\(B=\\mu_0nI\\) with \\(n=N/\\ell\\), so \\(I=B\\ell/(\\mu_0N)\\).",
+    "\\(I=(2.30\\times10^{-3})(0.0560)/[(4\\pi\\times10^{-7})(34.0)]=3.01\\ \\mathrm A\\)."
+  ],
+  "171": [
+    "Apply \\(B=\\mu_0nI\\) and \\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\); only the area inside the ideal solenoid carries field.",
+    "(a) \\(\\phi=B\\pi r^2=7.69\\ \\mathrm{\\mu Wb}\\); (b) \\(\\phi=B\\pi(b^2-a^2)=2.36\\ \\mathrm{\\mu Wb}\\)."
+  ],
+  "172": [
+    "Apply \\(\\oint\\vec B\\cdot d\\vec\\ell=\\mu_0I_{in}\\) to the stated paths and \\(B=\\mu_0nI\\) to the solenoid; use the prompt observations for conceptual parts.",
+    "P1 circular field and Earth-directed compasses with no current; P2 \\(2\\pi r\\); P3 \\(\\mu_0I/(2\\pi r)\\); P4 \\(\\mu_0Ir/(2\\pi R^2)\\); P5 same value at \\(r=R\\); P6 more uniform; P7 side 1 only; P8 \\(n=N/\\ell\\); P9 \\(1\\ \\mathrm A\\); P10 \\(3\\ \\mathrm A\\); P11 \\(I_1\\) only; P12 \\(I_1,I_2\\); P13 \\(2.67\\times10^{-5}\\ \\mathrm T\\)."
+  ],
+  "173": [
+    "Apply \\(\\oint\\vec B\\cdot d\\vec\\ell=\\mu_0I_{in}\\) on a circle, using signed enclosed current.",
+    "(a) \\(B=\\mu_0(1.06)/[2\\pi(0.00100)]=212\\ \\mathrm{\\mu T}\\), upward; (b) \\(B=\\mu_0|1.06-2.94|/[2\\pi(0.00300)]=125\\ \\mathrm{\\mu T}\\), downward."
+  ],
+  "174": [
+    "Apply the mapped electric and magnetic forces, \\(\\Delta V=-Ed\\), flux and Faraday relations, \\(\\mathcal E=B\\ell v\\), \\(V=IR\\), and \\(P=I^2R\\).",
+    "P1 down; P2 \\(\\Delta V=vB\\ell\\); P3 all above; P4 out of page; P5 \\(I=B\\ell v/R\\); P6 left; P7 \\(90^\\circ\\); P8 \\(F_m=B^2\\ell^2v/R\\); P9 \\(R=0.844\\ \\Omega\\); P10 decreases; P11 \\(P=F_mv\\); P12–P13 \\(P=B^2\\ell^2v^2/R\\); P14 \\(I=0.167\\ \\mathrm A\\); P15 down and increasing; P16 up; P17 counter-clockwise."
+  ],
+  "175": [
+    "Apply \\(\\phi_B=\\int\\vec B\\cdot d\\vec A\\) and \\(\\mathcal E=-N\\,d\\phi_B/dt\\), with \\(|\\Delta\\phi_B|=B\\pi r^2\\).",
+    "\\(|\\mathcal E_{avg}|=0.100\\pi(0.110)^2/0.190=0.0200\\ \\mathrm V=20.0\\ \\mathrm{mV}\\)."
+  ],
+  "176": [
+    "Apply \\(\\mathcal E=B\\ell v\\) and \\(V=IR\\) to each branch, with direct current conservation at the nodes.",
+    "\\(\\mathcal E_1=4.32\\ \\mathrm{mV}\\), \\(\\mathcal E_2=2.16\\ \\mathrm{mV}\\); (a) \\(I_3=150\\ \\mathrm{\\mu A}\\) upward; (b) \\(I_3=150\\ \\mathrm{\\mu A}\\) downward after both motions reverse."
+  ],
+  "177": [
+    "Use \\(\\mathcal E=N Bwv\\), \\(I=\\mathcal E/R\\), and \\(\\vec F=I\\vec\\ell\\times\\vec B\\); constant flux gives zero emf when fully inside.",
+    "(a) \\(F=NBw(NBwv/R)=N^2B^2w^2v/R\\), left; (b) \\(F=0\\), so no direction; (c) \\(F=N^2B^2w^2v/R\\), left."
+  ],
+  "178": [
+    "No equation-sheet calculation is needed; Lenz's law gives (a) \\(a\\to b\\) as rightward flux falls and (b) \\(b\\to a\\) as rightward flux rises.",
+    "(c) Falling into-page flux requires clockwise current, so \\(a\\to b\\) through the top resistor."
+  ],
+  "179": [
+    "Use \\(B=\\mu_0nI\\), \\(\\phi_B=BA\\), and \\(\\mathcal E=-N\\,d\\phi_B/dt\\), so \\(|\\mathcal E|=N\\mu_0n\\pi R^2|dI/dt|\\).",
+    "With \\(dI/dt=49.6e^{-1.60t}\\ \\mathrm{A/s}\\), \\(|\\mathcal E(t)|=77.5e^{-1.60t}\\ \\mathrm{mV}\\); its polarity opposes the increasing flux."
+  ],
+  "180": [
+    "At the solenoid end, \\(B=\\tfrac12\\mu_0nI\\); Faraday and Ohm give \\(\\mathcal E=\\tfrac12\\mu_0n\\pi r_2^2(dI/dt)=4.99\\times10^{-4}\\ \\mathrm V\\) and \\(I=1.96\\ \\mathrm A\\).",
+    "\\(B_{\\rm ring}=\\mu_0I/(2r_1)=24.6\\ \\mu\\mathrm T\\), directed left to oppose the increasing rightward solenoid field."
+  ],
+  "181": [
+    "Use \\(\\phi_B=BA\\cos\\omega t\\) and \\(\\mathcal E=-N\\,d\\phi_B/dt\\); \\(A=0.0400\\ \\mathrm{m^2}\\) and \\(\\omega=1590(2\\pi/60)=166.5\\ \\mathrm{rad/s}\\).",
+    "\\(\\mathcal E_{\\max}=NBA\\omega=13.2\\ \\mathrm{mV}\\); it occurs at zero flux, when the coil plane is parallel to \\(\\mathbf B\\)."
+  ],
+  "182": [
+    "No equation-sheet calculation is needed; coil 1's time-varying current changes the magnetic flux through coil 2.",
+    "Faraday's law therefore induces a time-varying emf and, because coil 2 is closed, a time-varying current."
+  ],
+  "183": [
+    "From \\(|\\mathcal E_L|=L|dI/dt|\\), \\(L=(175\\times10^{-6})/0.421=4.16\\times10^{-4}\\ \\mathrm H\\).",
+    "Using \\(L=\\mu_0N^2\\pi r^2/\\ell\\), \\(r=\\sqrt{L\\ell/(\\mu_0N^2\\pi)}=9.91\\times10^{-3}\\ \\mathrm m=0.991\\ \\mathrm{cm}\\)."
+  ],
+  "184": [
+    "From \\(I(t)=(\\mathcal E/R)(1-e^{-Rt/L})\\), \\(\\tau=L/R=0.600\\ \\mathrm s\\) and \\(I_{\\max}=\\mathcal E/R=3.33\\ \\mathrm A\\).",
+    "\\(I(0.400)=3.33[1-e^{-0.400/0.600}]=1.62\\ \\mathrm A\\)."
+  ],
+  "185": [
+    "Use \\(I(t)=(\\mathcal E/R)(1-e^{-Rt/L})\\) and \\(V=IR\\): at \\(0.100\\ \\mathrm s\\), \\(I=1.18\\ \\mathrm A\\) and \\(V_R=4.14\\ \\mathrm V\\).",
+    "\\(|V_L|=L|dI/dt|=\\mathcal E e^{-Rt/L}=3.86\\ \\mathrm V\\), with \\(V_R+|V_L|=8.00\\ \\mathrm V\\)."
+  ],
+  "186": [
+    "At steady state, \\(I=\\mathcal E/R=2.03\\ \\mathrm A\\); \\(P_{\\rm battery}=P_R=I^2R=20.7\\ \\mathrm W\\) and \\(P_L=0\\).",
+    "\\(U_L=\\tfrac12LI^2=22.0\\ \\mathrm J\\)."
+  ],
+  "187": [
+    "Use \\(V=IR\\) and \\(U=\\tfrac12LI^2\\): \\(I_{\\max}=24/7.20=3.33\\ \\mathrm A\\), so \\(U_{\\max}=13.3\\ \\mathrm J\\).",
+    "At \\(t=\\tau\\), \\(I=I_{\\max}(1-e^{-1})\\), hence \\(U(\\tau)=U_{\\max}(1-e^{-1})^2=5.33\\ \\mathrm J\\)."
+  ],
+  "188": [
+    "Before opening, reduce \\(R+(R\\parallel2R)=5.00\\ \\Omega\\): the inductor is a short, \\(I_L=1.07\\ \\mathrm A\\), and \\(U_L=\\tfrac12LI_L^2=5.12\\ \\mathrm J\\).",
+    "After opening, \\(R+2R=9.00\\ \\Omega\\), so \\(\\tau=L/(3R)=1.00\\ \\mathrm s\\) and \\(I_L=1.07e^{-t/(1.00\\,s)}\\ \\mathrm A\\to0\\); the 5.12 J becomes resistor heat."
+  ],
+  "189": [
+    "Apply \\(Av=\\mathrm{const}\\) and \\(P+\\tfrac12\\rho v^2+\\rho gy=\\mathrm{const}\\); the pipe is horizontal.",
+    "\\(v_2=(6.00/2.00)^2(1.50)=13.5\\ \\mathrm{m/s}\\), so \\(P_2=2.00\\times10^5+\\tfrac12(1000)(1.50^2-13.5^2)=1.10\\times10^5\\ \\mathrm{Pa}\\)."
+  ],
+  "190": [
+    "Apply \\(P+\\tfrac12\\rho v^2+\\rho gy=\\mathrm{const}\\), then \\(Av=\\mathrm{const}\\) for the exit flow rate.",
+    "\\(v=\\sqrt{2(P_g/\\rho+gh)}=12.6\\ \\mathrm{m/s}\\); \\(Q=\\pi(0.00500)^2v=9.90\\times10^{-4}\\ \\mathrm{m^3/s}=59.4\\ \\mathrm{L/min}\\)."
+  ],
+  "191": [
+    "Apply \\(\\mathbf E=(kQ/r^2)\\hat{\\mathbf r}\\) to both charges and add components at \\((0,0.600\\ \\mathrm m)\\).",
+    "\\(\\vec E_1=(0,150)\\ \\mathrm{N/C}\\), \\(\\vec E_2=(28.8,-21.6)\\ \\mathrm{N/C}\\); hence \\(|\\vec E|=\\sqrt{28.8^2+128^2}=131\\ \\mathrm{N/C}\\)."
+  ],
+  "192": [
+    "Apply \\(\\mathbf F=q\\mathbf E\\) and \\(x=x_0+v_0t+\\tfrac12at^2\\); horizontally, \\(t_1=L/v_x\\) and \\(t_2=D/v_x\\).",
+    "\\(|a_y|=3.51\\times10^{13}\\ \\mathrm{m/s^2}\\), \\(t_1=3.33\\times10^{-8}\\ \\mathrm s\\), \\(t_2=6.67\\times10^{-8}\\ \\mathrm s\\); \\(y=\\tfrac12a_yt_1^2+(a_yt_1)t_2=0.0976\\ \\mathrm m=9.76\\ \\mathrm{cm}\\)."
+  ],
+  "193": [
+    "Use Coulomb’s law, \\(\\mathbf F_{12}=kq_1q_2\\hat{\\mathbf r}_{12}/r_{12}^2\\), and add the two force vectors on \\(q_3\\).",
+    "\\(\\mathbf F_{31}=0.449\\hat{\\mathbf y}\\,\\mathrm N\\), \\(\\mathbf F_{32}=0.432(0.600\\hat{\\mathbf x}-0.800\\hat{\\mathbf y})\\,\\mathrm N\\); hence \\(|\\mathbf F_3|=\\sqrt{0.259^2+0.104^2}=0.279\\,\\mathrm N\\)."
+  ],
+  "194": [
+    "Apply \\(\\mathbf E=kQ\\hat{\\mathbf r}/r^2\\) to rod elements: \\(dE=k\\,dQ/r^2\\) with \\(dQ=(Q/L)\\,dx\\).",
+    "\\(E=(kQ/L)\\int_0^L dx/(a+L-x)^2=kQ/[a(a+L)]=(8.99\\times10^9)(6.00\\times10^{-9})/(0.100\\cdot0.300)=1.80\\times10^3\\,\\mathrm{N/C}\\)."
+  ],
+  "195": [
+    "Gauss’s law with \\(E=0\\) in the conductor gives \\(Q_{\\rm inner}=-4.00\\,\\mathrm{nC}\\), so \\(Q_{\\rm outer}=-6.00-(-4.00)=-2.00\\,\\mathrm{nC}\\).",
+    "Using \\(A_{\\rm sphere}=4\\pi R^2\\), \\(\\sigma_{\\rm outer}=Q_{\\rm outer}/(4\\pi R^2)=(-2.00\\,\\mathrm{nC})/[4\\pi(0.100\\,\\mathrm m)^2]=-15.9\\,\\mathrm{nC/m^2}\\)."
+  ],
+  "196": [
+    "Use \\(U=qV\\), direct energy conservation, and \\(K=\\tfrac12mv^2\\): \\(\\tfrac12mv_A^2+qV_A=\\tfrac12mv_B^2+qV_B\\).",
+    "\\(v_B=\\sqrt{v_A^2-2q(V_B-V_A)/m}=\\sqrt{(6.20\\times10^5)^2-2(2e)(2.50\\times10^3)/(6.63\\times10^{-27})}=3.78\\times10^5\\,\\mathrm{m/s}\\)."
+  ],
+  "197": [
+    "Use \\(U=qV\\) and \\(\\Delta V=-Ed\\), with direct energy conservation: motion opposite the field gives \\(\\Delta V=+Ed\\) and \\(\\tfrac12m_pv_0^2=eEd\\).",
+    "\\(d=m_pv_0^2/(2eE)=(1.67\\times10^{-27})(4.00\\times10^5)^2/[2(1.60\\times10^{-19})(850)]=0.982\\,\\mathrm m\\)."
+  ],
+  "198": [
+    "Use \\(C_p=C_1+C_2=8.00\\,\\mu\\mathrm F\\) and \\(C_{\\rm eq}^{-1}=C_p^{-1}+C_4^{-1}\\), giving \\(C_{\\rm eq}=2.67\\,\\mu\\mathrm F\\) and \\(Q=C_{\\rm eq}V=48.0\\,\\mu\\mathrm C\\).",
+    "The parallel pair has \\(V_p=Q/C_p=6.00\\,\\mathrm V\\); thus \\(U_6=\\tfrac12 C_6V_p^2=\\tfrac12(6.00\\,\\mu\\mathrm F)(6.00\\,\\mathrm V)^2=108\\,\\mu\\mathrm J\\)."
+  ],
+  "199": [
+    "\\(C_0=\\epsilon_0A/d=(8.85\\times10^{-12})(0.0200)/(1.50\\times10^{-3})=1.18\\times10^{-10}\\,\\mathrm F\\), so \\(U_0=\\tfrac12C_0V^2=5.31\\,\\mu\\mathrm J\\).",
+    "After disconnection \\(Q\\) is fixed and \\(C=\\kappa C_0\\), so \\(U_f=Q^2/(2C)=U_0/3.50=1.52\\,\\mu\\mathrm J\\); \\(\\Delta U=-3.79\\,\\mu\\mathrm J\\), a decrease."
+  ],
+  "200": [
+    "In series, \\(C_{\\rm eq}=500\\,\\mu\\mathrm F/10=50.0\\,\\mu\\mathrm F\\); \\(V_0=10(800)=8000\\,\\mathrm V\\), so \\(I_0=V_0/R=4.00\\,\\mathrm A\\) and \\(RC=0.100\\,\\mathrm s\\).",
+    "\\(1.00=4.00e^{-t/0.100}\\) gives \\(t=(0.100)\\ln4=0.139\\,\\mathrm s\\)."
+  ],
+  "201": [
+    "Use \\(R=\\rho\\ell/A\\) with \\(A=\\pi(0.500\\,\\mathrm{mm})^2\\): \\(R_{\\rm Cu}=0.0433\\,\\Omega\\), \\(R_{\\rm Al}=0.0718\\,\\Omega\\), and \\(R_{\\rm eq}=0.115\\,\\Omega\\).",
+    "\\(I=V/R_{\\rm eq}=3.00/0.115=26.1\\,\\mathrm A\\); hence \\(P_{\\rm Cu}=I^2R_{\\rm Cu}=(26.1)^2(0.0433)=29.4\\,\\mathrm W\\)."
+  ],
+  "202": [
+    "From \\(V=IR\\) and \\(P=I^2R\\), \\(R=V^2/P=(120)^2/1500=9.60\\,\\Omega\\).",
+    "Using \\(R=\\rho\\ell/A\\) with \\(A=\\pi(0.250\\,\\mathrm{mm})^2\\), \\(\\ell=RA/\\rho=(9.60)\\pi(2.50\\times10^{-4})^2/(1.50\\times10^{-6})=1.26\\,\\mathrm m\\)."
+  ],
+  "203": [
+    "Use \\(R_p^{-1}=6.00^{-1}+12.0^{-1}\\): \\(R_p=4.00\\,\\Omega\\), \\(R_{\\rm eq}=4.50\\,\\Omega\\), and \\(I=12.0/4.50=2.67\\,\\mathrm A\\).",
+    "\\(V_p=12.0-I(0.500)=10.7\\,\\mathrm V\\), so \\(I_6=V_p/6.00=1.78\\,\\mathrm A\\) and \\(P_6=I_6^2(6.00)=19.0\\,\\mathrm W\\)."
+  ],
+  "204": [
+    "Use \\(V=IR\\). Let \\(V=V_X-V_Y\\); downward branch currents are \\(I_1=(V-12.0)/4.00\\), \\(I_2=(V-6.00)/2.00\\), and \\(I_3=V/8.00\\).",
+    "Junction balance gives \\((V-12)/4+(V-6)/2+V/8=0\\), so \\(V=48/7\\,\\mathrm V\\) and \\(I_3=V/8=0.857\\,\\mathrm A\\)."
+  ],
+  "205": [
+    "With the switch closed, \\(R_{\\rm load}^{-1}=6.00^{-1}+12.0^{-1}\\), so \\(R_{\\rm load}=4.00\\,\\Omega\\), \\(R_{\\rm eq}=5.00\\,\\Omega\\), and \\(I=12.0/5.00=2.40\\,\\mathrm A\\).",
+    "\\(V_{\\rm load}=I(4.00)=9.60\\,\\mathrm V\\), so the A–B branch current is \\(9.60/12.0=0.800\\,\\mathrm A\\) and \\(P_B=I^2R=(0.800)^2(6.00)=3.84\\,\\mathrm W\\)."
+  ],
+  "206": [
+    "The five capacitors are parallel, so \\(C_{\\rm eq}=5C=20.0\\,\\mu\\mathrm F\\) and their final energy is \\(U=\\tfrac12C_{\\rm eq}V^2=\\tfrac12(20.0\\,\\mu\\mathrm F)(9.00\\,\\mathrm V)^2=0.810\\,\\mathrm{mJ}\\).",
+    "Direct energy conservation gives battery work \\(W_b=QV=C_{\\rm eq}V^2=1.62\\,\\mathrm{mJ}\\); thus \\(U_R=W_b-U=1.62-0.810=0.810\\,\\mathrm{mJ}\\)."
+  ],
+  "207": [
+    "Since \\(Q(t)=Q_0e^{-t/RC}\\) and \\(U=Q^2/(2C)\\), \\(U/U_0=e^{-2t/RC}\\).",
+    "\\(1/2=e^{-2t/RC}\\) gives \\(t=(RC/2)\\ln2=[(2.50\\,\\mathrm{k\\Omega})(8.00\\,\\mu\\mathrm F)/2]\\ln2=6.93\\,\\mathrm{ms}\\)."
+  ],
+  "208": [
+    "\\(R_{\\rm eq}=5.00+15.0=20.0\\,\\mathrm{k\\Omega}\\), so \\(RC=(20.0\\,\\mathrm{k\\Omega})(3.00\\,\\mu\\mathrm F)=60.0\\,\\mathrm{ms}\\).",
+    "\\(Q=C\\mathcal E(1-e^{-t/RC})=(3.00\\,\\mu\\mathrm F)(12.0\\,\\mathrm V)(1-e^{-40.0/60.0})=17.5\\,\\mu\\mathrm C\\)."
+  ],
+  "209": [
+    "The cyclotron period is \\(T=2\\pi m/(qB)=2\\pi(1.67\\times10^{-27})/[(1.60\\times10^{-19})(0.250)]\\).",
+    "The pitch is \\(v_\\parallel T=(4.00\\times10^6\\cos60.0^\\circ)T=0.525\\,\\mathrm m\\)."
+  ],
+  "210": [
+    "Use \\(\\mathbf F=q\\mathbf E\\) and \\(\\mathbf F=q\\mathbf v\\times\\mathbf B\\): undeflected motion gives \\(v=E/B=(6.00\\times10^4)/0.300=2.00\\times10^5\\,\\mathrm{m/s}\\).",
+    "\\(r=mv/(qB)=(3.82\\times10^{-26})(2.00\\times10^5)/[(1.60\\times10^{-19})(0.300)]=0.159\\,\\mathrm m\\); the semicircle span is \\(2r=31.8\\,\\mathrm{cm}\\)."
+  ],
+  "211": [
+    "\\(\\mu=NIA=(20)(1.50)(0.0500\\cdot0.0800)=0.120\\,\\mathrm{A\\,m^2}\\), and \\(U=-\\vec\\mu\\cdot\\mathbf B\\).",
+    "Rotating from parallel to antiparallel changes \\(U\\) from \\(-\\mu B\\) to \\(+\\mu B\\), so \\(W_{\\rm ext}=\\Delta U=2\\mu B=2(0.120)(0.600)=0.144\\,\\mathrm J\\)."
+  ],
+  "212": [
+    "Use \\(\\mu=NIA\\), where \\(N=4.80/[4(0.0600)]=20\\): \\(\\mu=(20)(2.00)(0.0600^2)=0.144\\,\\mathrm{A\\,m^2}\\).",
+    "The moment is \\(60.0^\\circ\\) from \\(\\mathbf B\\); hence \\(\\tau=\\mu B\\sin60.0^\\circ=(0.144)(0.400)\\sin60.0^\\circ=0.0499\\,\\mathrm{N\\,m}\\)."
+  ],
+  "213": [
+    "Using \\(B=\\mu_0I/(2\\pi R)\\), \\(B_1=25.0\\,\\mu\\mathrm T\\) at \\(0.0400\\,\\mathrm m\\) and \\(B_2=26.7\\,\\mu\\mathrm T\\) at \\(0.0600\\,\\mathrm m\\).",
+    "The fields oppose between same-direction currents, so \\(B_{\\rm net}=|B_2-B_1|=1.67\\,\\mu\\mathrm T\\)."
+  ],
+  "214": [
+    "Use \\(B=\\mu_0I_w/(2\\pi r)\\) and \\(F=I_\\ell\\ell B\\); forces on the two parallel sides oppose.",
+    "\\(F_{\\rm net}=\\mu_0I_wI_\\ell\\ell(1/r_n-1/r_f)/(2\\pi)=4.80\\times10^{-4}\\,\\mathrm N\\), toward the wire because the nearer attraction is larger."
+  ],
+  "215": [
+    "Use Ampère’s law, \\(B(2\\pi r)=\\mu_0I_{\\rm in}\\); outside the shell, \\(|I_{\\rm in}|=|2.00-5.00|=3.00\\,\\mathrm A\\).",
+    "\\(B=\\mu_0(3.00)/[2\\pi(3.00\\times10^{-3})]=2.00\\times10^{-4}\\,\\mathrm T\\)."
+  ],
+  "216": [
+    "\\(B_{\\rm loop}=\\mu_0I/(2R)=\\mu_0(2.00)/[2(0.0500)]=2.51\\times10^{-5}\\,\\mathrm T\\).",
+    "\\(B_{\\rm wire}=\\mu_0I/(2\\pi r)=\\mu_0(6.00)/[2\\pi(0.0800)]=1.50\\times10^{-5}\\,\\mathrm T\\); same direction gives \\(B_{\\rm net}=4.01\\times10^{-5}\\,\\mathrm T\\)."
+  ],
+  "217": [
+    "\\(|\\Delta\\phi_B|=A|\\Delta B|=\\pi(0.0400)^2(0.100)\\), so \\(|\\mathcal E|=N|\\Delta\\phi_B|/\\Delta t=0.0251\\,\\mathrm V\\) and \\(I=\\mathcal E/R=0.0126\\,\\mathrm A\\).",
+    "The steady induced current transfers \\(Q=I\\Delta t=(0.0126)(0.500)=6.28\\times10^{-3}\\,\\mathrm C=6.28\\,\\mathrm{mC}\\)."
+  ],
+  "218": [
+    "\\(\\mathcal E=B\\ell v=(0.800)(0.300)(5.00)=1.20\\,\\mathrm V\\), so \\(I=\\mathcal E/R=1.20/2.00=0.600\\,\\mathrm A\\).",
+    "The magnetic drag has magnitude \\(F=I\\ell B=(0.600)(0.300)(0.800)=0.144\\,\\mathrm N\\), so the applied force is \\(0.144\\,\\mathrm N\\) to the right."
+  ],
+  "219": [
+    "\\(B=\\mu_0nI\\) and \\(\\phi_B=BA\\), so \\(|\\mathcal E|_{\\max}=N_c\\mu_0nA\\,|dI/dt|_{\\max}\\).",
+    "\\(|dI/dt|_{\\max}=5.00(100\\pi)\\); thus \\(\\mathcal E_{\\max}=15\\mu_0(1000)\\pi(0.0200)^2(500\\pi)=3.72\\times10^{-2}\\,\\mathrm V=37.2\\,\\mathrm{mV}\\)."
+  ],
+  "220": [
+    "Apply \\(\\mathcal E=B\\ell v\\) to each radial element: \\(d\\mathcal E=B(\\omega r)\\,dr\\), with \\(\\omega=300(2\\pi)/60=10\\pi\\,\\mathrm{rad/s}\\).",
+    "\\(\\mathcal E=\\int_0^L B\\omega r\\,dr=\\tfrac12B\\omega L^2=\\tfrac12(0.200)(10\\pi)(0.500)^2=0.785\\,\\mathrm V\\)."
+  ],
+  "221": [
+    "\\(\\phi_B=BA\\cos\\omega t\\) and \\(\\mathcal E=-N\\,d\\phi_B/dt\\), so \\(|\\mathcal E|=NBA\\omega|\\sin\\omega t|\\), with \\(\\omega=3000(2\\pi)/60=100\\pi\\,\\mathrm{rad/s}\\).",
+    "At \\(t=1.00\\,\\mathrm{ms}\\), \\(|\\mathcal E|=(200)(0.150)(0.100\\cdot0.200)(100\\pi)\\sin(0.100\\pi)=58.2\\,\\mathrm V\\)."
+  ],
+  "222": [
+    "\\(L=\\mu_0N^2A/\\ell=\\mu_0(500)^2\\pi(0.0200)^2/0.250=1.58\\times10^{-3}\\,\\mathrm H\\), and \\(I=V/R=12.0/4.00=3.00\\,\\mathrm A\\).",
+    "\\(U=\\tfrac12LI^2=\\tfrac12(1.58\\times10^{-3})(3.00)^2=7.11\\times10^{-3}\\,\\mathrm J=7.11\\,\\mathrm{mJ}\\)."
+  ],
+  "223": [
+    "Use \\(V=IR\\) and \\(I(t)=I_0e^{-R_{\\rm eq}t/L}\\): \\(I_0=12.0/12.0=1.00\\,\\mathrm A\\) and, at \\(b\\), \\(R_{\\rm eq}=1200+12.0=1212\\,\\Omega\\).",
+    "\\(I(1.00\\,\\mathrm{ms})=e^{-0.606}=0.546\\,\\mathrm A\\), so \\(|\\mathcal E_L|=(1212)e^{-0.606}=661\\,\\mathrm V\\)."
+  ],
+  "224": [
+    "\\(R_{\\rm eq}=12.0+8.00=20.0\\,\\Omega\\), so \\(I(t)=(24.0/20.0)[1-e^{-(20.0)(0.0200)/0.400}]=0.759\\,\\mathrm A\\).",
+    "Using \\(V=IR\\), \\(V_{\\rm coil}=24.0-I(12.0)\\approx24.0-(0.759)(12.0)=14.9\\,\\mathrm V\\)."
+  ],
+  "225": [
+    "\\(A_1v_1=A_2v_2\\) and equal-height Bernoulli give \\(P_1+\\frac12\\rho v_1^2=P_2+\\frac12\\rho v_2^2\\).",
+    "\\(A_2=\\frac23A_1\\Rightarrow v_2=1.5v_1;\\ 0.055(101325)=\\frac12(1000)(1.5^2-1)v_1^2\\Rightarrow v_1=2.99\\,\\mathrm{m/s}\\)."
+  ],
+  "226": [
+    "Use \\(\\mathbf E=kQ\\hat{\\mathbf r}/r^2\\); cancellation is possible only for \\(x>d\\), where the two fields oppose.",
+    "\\(8kQ/x^2=kQ/(x-d)^2\\Rightarrow x=\\frac{\\sqrt8}{\\sqrt8-1}d=+1.55d\\)."
+  ],
+  "227": [
+    "With \\(V=kQ/r\\) and \\(U=qV\\), zero work from infinity would require the total potential at \\(P=(0,y)\\) to be zero.",
+    "\\(V/(kQ)=-8/y+1/\\sqrt{d^2+y^2}<-7/y<0\\), so no point on the positive \\(y\\)-axis satisfies the condition."
+  ],
+  "228": [
+    "For series capacitors, \\(C_{\\rm eq}^{-1}=\\sum_i C_i^{-1}\\) and \\(Q=C_iV_i\\), so every capacitor has the same charge.",
+    "\\(V_{30}=12\\frac{1/30}{1/30+1/40+1/50+1/60}=4.21\\,\\mathrm V\\)."
+  ],
+  "229": [
+    "Use \\(Q=CV\\), \\(C_f=\\kappa C_0\\), and \\(U=Q^2/(2C)\\); after disconnection, \\(Q\\) stays fixed.",
+    "\\(U_i=\\frac12(15\\,\\mu\\mathrm F)(12)^2=1080\\,\\mu\\mathrm J,\\ U_f=U_i/4.3=251\\,\\mu\\mathrm J\\Rightarrow U_i-U_f=829\\,\\mu\\mathrm J\\)."
+  ],
+  "230": [
+    "From \\(R=\\rho\\ell/A\\), equal \\(R\\) and \\(\\ell\\) give \\(A_{\\rm Cu}/A_{\\rm Al}=\\rho_{\\rm Cu}/\\rho_{\\rm Al}\\).",
+    "\\(r_{\\rm Cu}/r_{\\rm Al}=\\sqrt{A_{\\rm Cu}/A_{\\rm Al}}=\\sqrt{1.68/2.70}=0.789\\)."
+  ],
+  "231": [
+    "Apply \\(V=IR\\) to the \\(10\\,\\Omega\\) and \\(8\\,\\Omega\\) resistors for the drawn clockwise reference current.",
+    "\\(I=(4-12)/(10+8)=-0.444\\,\\mathrm A\\); the actual current is opposite the drawn arrow."
+  ],
+  "232": [
+    "Since \\(Q(t)=C\\mathcal E(1-e^{-t/(RC)})\\) and \\(Q=CV_C\\), \\(V_C/\\mathcal E=1-e^{-t/(RC)}\\).",
+    "\\(0.400=1-e^{-3/[R(20\\,\\mu\\mathrm F)]}\\Rightarrow R=\\frac{3}{-(20\\,\\mu\\mathrm F)\\ln0.600}=2.94\\times10^5\\,\\Omega\\)."
+  ],
+  "233": [
+    "From \\(\\mathbf F=I\\vec\\ell\\times\\mathbf B\\), a perpendicular field gives the maximum upward force, \\(F_B/L=IB\\).",
+    "\\(IB=\\lambda g\\Rightarrow B=(0.05)(9.8)/4.9=0.10\\,\\mathrm T\\)."
+  ],
+  "234": [
+    "The chamber relation \\(r=mv/(qB_{0})\\) gives \\(v=qB_0r/m\\); selector balance uses \\(qE=qvB_{\\rm in}\\).",
+    "\\(B_{\\rm in}=E/v=Em/(qB_0r)=\\frac{(2.70\\times10^4)(2.18\\times10^{-26})}{(1.6\\times10^{-19})(0.34)(0.020)}=0.541\\,\\mathrm T\\)."
+  ],
+  "235": [
+    "Using \\(B=\\mu_0I/(2\\pi R)\\) and \\(\\mathbf F=I\\vec\\ell\\times\\mathbf B\\), one adjacent wire gives \\(f_0=F/L=\\mu_0I^2/(2\\pi s)\\).",
+    "\\(f_0=2.00\\,\\mathrm{mN/m}\\) and \\(F_{\\rm net}/L=\\sqrt2f_0+f_0/\\sqrt2=4.24\\,\\mathrm{mN/m}\\); the stored option is \\(4.24\\,\\mathrm{mN}\\)."
+  ],
+  "236": [
+    "With \\(\\mu=NIA\\) and \\(\\tau=\\mu B\\sin\\phi\\), the area normal is \\(\\phi=90^\\circ-20^\\circ=70^\\circ\\) from \\(\\mathbf B\\).",
+    "\\(A=\\tau/[IB\\sin70^\\circ]=1.1/[4.0(0.60)\\sin70^\\circ]=0.488\\,\\mathrm{m^2}\\)."
+  ],
+  "237": [
+    "Use \\(\\mathcal E=B\\ell v\\), \\(V=IR\\), and \\(P=I^2R\\), hence \\(P=\\mathcal E^2/R\\).",
+    "\\(\\mathcal E=(2.20)(1.60)(2.1)=7.39\\,\\mathrm V\\Rightarrow P=(7.39)^2/4.00=13.7\\,\\mathrm W\\)."
+  ],
+  "238": [
+    "For a perpendicular uniform field, \\(\\phi_B=BA\\) and \\(|\\mathcal E|=|d\\phi_B/dt|=A|dB/dt|\\).",
+    "\\(|dB/dt|=5/[\\pi(2.0)^2]=0.398\\,\\mathrm{T/s}\\)."
+  ],
+  "239": [
+    "The mapped inductor-energy equation gives \\(U=\\frac12LI^2\\).",
+    "\\(U=\\frac12(1.20\\,\\mathrm{mH})(2.5)^2=3.75\\times10^{-3}\\,\\mathrm J\\); over \\((1.0\\times10^{-4})(0.15)=1.5\\times10^{-5}\\,\\mathrm{m^3}\\), this is \\(250\\,\\mathrm{J/m^3}\\)."
+  ],
+  "240": [
+    "Apply \\(P=P_0+\\rho gh\\) at the same horizontal level: \\(\\rho_{\\rm oil}gd=\\rho_{\\rm water}g(d-x)\\).",
+    "\\(x=d(1-\\rho_{\\rm oil}/\\rho_{\\rm water})=(50\\,\\mathrm{cm})(1-0.87)=6.5\\,\\mathrm{cm}\\)."
+  ],
+  "241": [
+    "Use \\(\\mathbf E=kQ\\hat{\\mathbf r}/r^2\\); at \\(x=a\\), each charge is \\(\\sqrt2a\\) from \\(P\\), and the horizontal components cancel.",
+    "\\(E=2[kQ/(2a^2)]\\sin45^\\circ=\\frac{2kQ}{2^{3/2}a^2}\\), directed downward."
+  ],
+  "242": [
+    "Gauss's law gives \\(\\oint\\mathbf E\\cdot d\\mathbf A=Q_{\\rm in}/\\epsilon_0\\); symmetry divides the total flux equally among six faces.",
+    "\\(\\Phi_{\\rm face}=\\frac{5.30\\,\\mu\\mathrm C-6(1.00\\,\\mu\\mathrm C)}{6\\epsilon_0}=-13.2\\,\\mathrm{kN\\,m^2/C}\\)."
+  ],
+  "243": [
+    "Use \\(V=kQ/R\\), \\(A=4\\pi R^2\\), and the surface-density definition \\(\\sigma=Q/A\\).",
+    "\\(\\sigma=\\frac{VR/k}{4\\pi R^2}=\\frac{600}{4\\pi(8.99\\times10^9)(0.150)}=3.54\\times10^{-8}\\,\\mathrm{C/m^2}\\)."
+  ],
+  "244": [
+    "For series capacitors, \\(C_{\\rm eq}^{-1}=C_1^{-1}+C_2^{-1}+C_3^{-1}\\) and the common charge obeys \\(Q=C_iV_i\\).",
+    "\\(V_{\\rm bat}=100\\,\\mu\\mathrm C(1/30+1/50+1/70)\\,\\mu\\mathrm F^{-1}=6.76\\,\\mathrm V\\)."
+  ],
+  "245": [
+    "Use the mapped series/parallel resistance rules with \\(V=IR\\) and \\(P=I^2R=V^2/R_{\\rm eq}\\) for the fixed battery voltage.",
+    "\\(R_{\\rm open}=R+(6R\\parallel6R)=4R,\\ R_{\\rm closed}=R+(6R\\parallel6R\\parallel6R)=3R\\Rightarrow P_{\\rm closed}/P_{\\rm open}=4/3=1.33\\)."
+  ],
+  "246": [
+    "Apply \\(V=IR\\) to all three branches; with \\(\\Delta=V_L-V_R\\), current balance gives \\((23.7+\\Delta)/28+(14.3+\\Delta)/12+\\Delta/10=0\\).",
+    "\\(\\Delta=-9.30\\,\\mathrm V\\Rightarrow I_3=-\\Delta/(10.0\\,\\Omega)=0.930\\,\\mathrm A\\)."
+  ],
+  "247": [
+    "Use \\(V=IR\\) and \\(P=I^2R\\) for resistor \\(R=10.0\\,\\Omega\\).",
+    "\\(P=(0.930\\,\\mathrm A)^2(10.0\\,\\Omega)=8.65\\,\\mathrm W\\)."
+  ],
+  "248": [
+    "For each long wire, \\(B=\\mu_0I/(2\\pi R)\\); the right-hand rule gives opposite \\(\\mathbf k\\) directions at \\(P\\).",
+    "\\(\\mathbf B=[2.4-2.4]\\,\\mu\\mathrm T\\,\\mathbf k=0\\,\\mathrm T\\,\\mathbf k\\)."
+  ],
+  "249": [
+    "From \\(r=mv/(qB)\\), \\(r_1=mv/(qB)\\) and \\(r_2=1.21mv/(qB)\\).",
+    "\\(\\Delta x=2r_2-2r_1=2(0.21)mv/(qB)=0.42mv/(qB)\\)."
+  ],
+  "250": [
+    "Use \\(\\mu=NIA\\) and \\(\\tau=\\mu B\\sin\\phi\\); \\(A=ab=5a^2\\), and the area normal is \\(\\phi=30^\\circ\\) from \\(\\mathbf B\\).",
+    "\\(\\tau=114(I)(5a^2)B\\sin30^\\circ=285Ia^2B\\)."
+  ],
+  "251": [
+    "Ampère's law gives \\(\\oint\\mathbf B\\cdot d\\vec\\ell=\\mu_0I_{\\rm in}\\); counterclockwise traversal makes out-of-page current positive.",
+    "The path encloses \\(i_1\\) and \\(i_2\\), not \\(i_3\\): \\(I_{\\rm in}=55I_0-18I_0=37I_0\\), so \\(\\oint\\mathbf B\\cdot d\\vec\\ell=37\\mu_0I_0\\)."
+  ],
+  "252": [
+    "Use \\(B=\\mu_0nI\\), \\(\\phi_B=BA\\), and \\(|\\mathcal E_{\\rm avg}|=|\\Delta\\phi_B|/\\Delta t\\), with \\(n=10000/L\\).",
+    "\\(|\\mathcal E_{\\rm avg}|=\\mu_0(10000/L)I_0(0.23r)^2/\\Delta t=529\\mu_0I_0r^2/(L\\Delta t)\\)."
+  ],
+  "253": [
+    "Use \\(\\mathcal E=B\\ell v\\), \\(V=IR\\), and \\(P=I^2R\\), so \\(P=\\mathcal E^2/R\\).",
+    "\\(\\mathcal E=(3)(2)(14)=84\\,\\mathrm V\\Rightarrow P=84^2/12=588\\,\\mathrm W\\)."
+  ],
+  "254": [
+    "From \\(I(t)=\\frac{\\mathcal E}{R}(1-e^{-Rt/L})\\), \\(I/I_{\\max}=0.21\\) gives \\(e^{-Rt/L}=0.79\\).",
+    "Using \\(\\mathcal E_L=-L\\,dI/dt\\), the inductor's terminal voltage is \\(V_a-V_b=L\\,dI/dt=\\mathcal E e^{-Rt/L}=0.79\\mathcal E\\)."
+  ]
+});
+
     const HOMEWORK_FIGURE_SECTIONS = Object.freeze({
       61: [1, 2],
       74: [0, 7],
@@ -14745,6 +15769,12 @@
       return QUESTION_FORMULAS[id].split(/;\s+/).map(formula => `<span class="formula-line">${escapeText(formula)}</span>`).join("");
     }
 
+    function workingHtml(id) {
+      const lines = QUESTION_WORKINGS[id] || [];
+      if (lines.length !== 2) return "";
+      return `<div class="worked-solution"><strong>Two-line working:</strong><div class="working-lines">${lines.map((line, index) => `<div class="working-line"><span class="working-number">${index + 1}.</span><span class="working-text">${escapeText(line)}</span></div>`).join("")}</div></div>`;
+    }
+
     function questionHtml(question, focused = false) {
       const status = progress[question.id] || "";
       const ownReport = errorFlags[question.id] === true;
@@ -14772,7 +15802,9 @@
         ${question.type === "homework" ? `<div class="prompt homework-problem ${isRevealed ? "homework-revealed" : ""}">${homeworkHtml(question)}</div>` : `<div class="prompt">${question.prompt}${question.image ? `<img class="question-figure" src="${escapeText(question.image)}" alt="${escapeText(question.imageAlt || `Diagram for ${question.source || `question ${question.id}`}`)}"${imageDimensionsHtml(question.imageWidth, question.imageHeight)}>` : ""}</div>`}
         ${choicesHtml(question)}
         ${feedbackHtml(question)}
-        ${question.type === "homework" ? "" : `<div class="answer ${isRevealed ? "visible" : ""}">${question.answer}</div>`}
+        ${question.type === "homework"
+          ? `<div class="answer ${isRevealed ? "visible" : ""}">${workingHtml(question.id)}</div>`
+          : `<div class="answer ${isRevealed ? "visible" : ""}">${question.answer}${workingHtml(question.id)}</div>`}
         <div class="actions">
           ${type.objective ? "" : `<button class="button" type="button" data-reveal>${isRevealed ? "Hide all answers" : "Show all answers"}</button>`}
           <button class="button ${ownReport ? "error-flagged" : ""}" type="button" data-error aria-pressed="${ownReport}" ${canReport ? "" : "disabled"}>${canReport ? (ownReport ? "Clear my report" : "Report error") : "Enter name to report"}</button>
