@@ -39,8 +39,8 @@ title: Study Hub
 
 <div class="study-grid">
   <a class="study-card" href="/emf.html">
-    <strong>EMF midterm practice</strong>
-    <span>125 exam and WebAssign questions with answer reveals and saved progress.</span>
+    <strong>EMF practice</strong>
+    <span>Exam and WebAssign questions with answer reveals and saved progress.</span>
   </a>
   <a class="study-card" href="/discrete.html">
     <strong>Discrete mathematics practice</strong>
