@@ -42,6 +42,10 @@ title: Study Hub
     <strong>EMF midterm practice</strong>
     <span>125 exam and WebAssign questions with answer reveals and saved progress.</span>
   </a>
+  <a class="study-card" href="/discrete.html">
+    <strong>Discrete mathematics practice</strong>
+    <span>Review definitions and practice proofs from chapters 5–9.</span>
+  </a>
   <a class="study-card" href="/dsa_exam_practice.html">
     <strong>CS 1134 DSA exam practice</strong>
     <span>Review data structures and algorithms with focused practice questions.</span>
