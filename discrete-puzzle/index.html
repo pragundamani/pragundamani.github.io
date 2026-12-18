@@ -1,0 +1,560 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Discrete Puzzle · Discrete mathematics</title><style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0c1018;--panel:#121925;--line:#293343;--muted:#a0aec2;--mint:#6ae6c4;--purple:#b0a2ff;--warn:#ffbf86}
+body{margin:0;background:var(--bg);color:#f2f5fb;font:15px/1.46 system-ui,sans-serif}
+main{width:min(1230px,94%);height:100dvh;min-height:630px;margin:auto;display:flex;flex-direction:column;gap:18px;padding:0 0 18px}
+header,footer,.row,.head,.slot,.card,.actions,.logo,.tabs,button{display:flex;align-items:center;gap:10px}
+header{padding-top:18px}.logo{font-size:21px;letter-spacing:-.8px;font-weight:740;margin-right:auto}.logo b{color:var(--mint);font-weight:inherit}.mark{background:var(--mint);color:#0a2425;border-radius:10px;padding:7px;display:flex;transform:rotate(-5deg)}.mark svg{width:23px;height:23px;stroke-width:2.4}
+svg.ico{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}.mark .ico{width:23px;height:23px}
+button{cursor:pointer;border:1px solid var(--line);background:#192231;color:#e2e9f4;border-radius:9px;font:600 14px system-ui;justify-content:center;padding:10px 14px;transition:background .14s,border-color .14s}
+button:hover:not(:disabled){background:#243146;border-color:#627692}button:disabled{opacity:.5;cursor:default}button:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button.primary{background:var(--mint);color:#082620;border-color:transparent;padding:13px 21px}button.primary:hover{background:#9cf8da}.quiet{background:transparent;border-color:transparent;color:var(--muted);padding:7px}.accent{color:var(--mint)}
+.hero{position:relative;border:1px solid #304354;border-radius:18px;overflow:hidden;background:linear-gradient(108deg,#142830,#141e2f 57%,#1d2140);flex:none}
+.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(#8999c463 1px, transparent 1px) 0 0/17px 17px;mask-image:linear-gradient(90deg,transparent 45%,black)}
+.art{position:absolute;right:0;top:0;width:35%;height:100%}.copy{position:relative;padding:20px 26px;width:72%}.eyebrow{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:1.6px;color:var(--mint);text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,2.4vw,34px);letter-spacing:-1px;line-height:1.28;margin:4px 0 6px}#claim{font:21px/1.32 Georgia,serif}#given{font:18px/1.4 Georgia,serif;color:#bcd1df;margin-top:5px}sub,sup{font-size:.73em;line-height:0}#given,.math{white-space:pre-wrap}.math,h1,#claim,#given{overflow-wrap:anywhere}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0;flex:1}.pane{min-width:0;min-height:0;border:1px solid var(--line);background:var(--panel);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.head{padding:11px 17px;border-bottom:1px solid var(--line);min-height:57px}.head>svg{color:var(--purple)}.right .head>svg{color:var(--mint)}h2{font-size:17px;letter-spacing:-.35px}.pill{font:600 12px monospace;padding:4px 8px;color:#c2b7ff;border-radius:7px;background:#2c294a}.right .pill{color:var(--mint);background:#193739}.end{margin-left:auto}
+.proof-label,.proof-end{padding:0 16px;color:var(--mint);font:italic bold 18px/1.2 Georgia,serif}.proof-label{padding-top:10px}.proof-end{text-align:right;padding-bottom:10px;font:22px/1 Georgia,serif}
+.lane{padding:13px;overflow:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#42516a transparent;overflow-anchor:none}
+.card,.slot{margin-bottom:9px;border-radius:10px;width:100%;text-align:left;min-height:61px;padding:12px;gap:11px}
+.card{background:#1d2737;border:1px solid #334056;cursor:grab;box-shadow:0 2px 3px #0002}.card .ico{color:#7e8ea9}.card .ico:first-child{stroke-width:3.3}.card:not(:disabled):hover{border-color:#9489d9;background:#242f46}.card:hover svg{color:var(--purple)}.card:active{cursor:grabbing}
+.math{font:17px/1.39 Georgia,'Times New Roman',serif;flex:1;min-width:0;color:#eff2fa}.slot{border:1px dashed #313e51;min-height:59px;color:#8998ad}.number{font:600 12px monospace;color:#8596ac;letter-spacing:.5px;flex:none}.next{border-color:#4e907f;background:#152b2f;color:#92dfce;font-size:14px}.next .number,.placed .number{color:var(--mint)}.placed{border:1px solid #314054;background:#192434;cursor:grab}.actions{gap:0}.actions button{padding:5px}.actions .ico{width:16px;height:16px}.good{border-color:#367e6f;background:#162f31}.bad{border-color:var(--warn);background:#332a25}.bad .number{color:var(--warn)}.before{box-shadow:0 -3px var(--mint)}.after{box-shadow:0 3px var(--mint)}.over{outline:2px solid var(--purple);outline-offset:-3px}
+#meter{display:flex;gap:3px;width:min(27%,155px);margin-left:auto}#meter i{height:5px;border-radius:2px;flex:1;background:#344154}#meter i.on{background:var(--mint)}
+footer{min-height:47px}.note{color:var(--muted);font-size:14px;flex:1}.note.ok{color:var(--mint)}.note.warn,#error{color:var(--warn)}#hint svg{color:#f5cd82}.tabs{display:none}
+dialog{background:#161f2d;color:inherit;width:min(560px,95%);border:1px solid #43536b;padding:22px;border-radius:18px;box-shadow:0 20px 100px #0007}dialog::backdrop{background:#030710c7;backdrop-filter:blur(5px)}dialog .row{margin-bottom:15px;flex-wrap:wrap}dialog h2{font-size:22px}dialog p{margin:12px 0;color:#bfcbdd}dialog .math{margin:16px 0}textarea{width:100%;resize:vertical;padding:12px;background:#0d1420;border:1px solid #3e5067;border-radius:8px;font:14px/1.55 monospace;color:inherit;margin:10px 0}#choices button{width:100%;margin:8px 0;justify-content:space-between;text-align:left;overflow-wrap:anywhere}label{display:block;margin:14px 0}input{accent-color:var(--mint)}.empty{padding:24px;text-align:center;color:var(--muted)}
+@media(max-height:820px){main{gap:12px;padding-bottom:12px}header{padding-top:12px}.copy{padding:14px 22px}h1{font-size:26px;margin:2px 0}#given{margin-top:3px}.lane{padding:10px}.head{min-height:48px;padding:7px 13px}.card,.slot{padding:10px;min-height:52px}}
+@media(max-width:800px){main{gap:10px;padding-bottom:10px;min-height:570px}.art,.wide,.board:not(.showProof) .right,.showProof .left{display:none}.board{grid-template-columns:1fr;grid-template-rows:100%}.tabs{display:flex}.tabs button{flex:1;padding:8px}.tabs [aria-pressed=true]{color:var(--mint);border-color:#498b82;background:#142c31}.copy{width:100%;padding:12px 15px}h1{font-size:22px;margin:2px 0}#claim{font-size:18px}#given{font-size:16px;margin:2px 0}.logo{font-size:18px}header{padding-top:10px;gap:5px}header button{padding:8px;font-size:13px}footer{flex-wrap:wrap;gap:7px}footer button{padding:10px;flex:1}footer .primary{padding:11px;white-space:nowrap;flex:2}.note{flex:0 0 100%;font-size:13px}.card,.slot{padding:10px 7px;gap:6px}.lane{padding:9px}.actions{flex-direction:column}.head{min-height:45px;padding:5px 12px}.math{font-size:16px}}
+
+#claim{white-space:pre-wrap}#promptText{max-height:34dvh;overflow:auto;scrollbar-width:thin}
+#choices{max-height:40dvh;overflow:auto;scrollbar-width:thin;padding:3px}
+#choices .entry{display:grid;gap:3px;min-width:0}#choices small{color:#afbed3;font-weight:500}#choices .pill{white-space:nowrap}
+#setFilter{width:100%;border:1px solid #45566d;border-radius:9px;font:600 15px system-ui;padding:10px;background:#101824;color:#f0f3fa}
+#lib label{margin:10px 0}#lib p{font-size:14px;margin:10px 0}
+/* Start screen and topic navigation */
+main.menu{height:auto;min-height:100vh;min-height:100dvh;max-width:1080px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#game{display:contents}.logo,.logo:hover:not(:disabled){padding:0;background:none;border-color:transparent;color:inherit}.logo{min-height:42px}#back{min-width:42px;min-height:42px}#back svg{transform:rotate(180deg)}
+#homePage,#loading{margin:auto;width:min(952px,100%);padding:32px 0 9vh}#homePage .hero{border-radius:24px;isolation:isolate}#homePage .art{width:42%;right:-1%;display:block;pointer-events:none}
+.welcome{padding:clamp(28px,5vw,64px);position:relative;max-width:670px}.welcome h1{font-size:clamp(38px,5vw,64px);line-height:1.05;letter-spacing:-.05em;margin:20px 0 14px;text-wrap:balance}.welcome h1 span{color:var(--mint)}.welcome p{color:#bdd0df;font-size:17px;max-width:395px}.launch{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}.launch button{padding:15px 19px;font-size:16px;min-height:52px}.launch button:not(.primary){background:#202e48;border-color:#485675}.launch button:not(.primary):hover{background:#2c3956;border-color:var(--purple)}
+.subrow{justify-content:space-between;flex-wrap:wrap;color:#b5c3d6;padding:12px 5px;font-size:14px;gap:4px 16px}.subrow label{margin:0;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}.subrow input{width:18px;height:18px;margin:0}.subrow button{color:var(--purple);min-height:44px}
+#browsePage{width:100%;margin:clamp(12px,4vh,46px) auto}.browse-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px}.browse-head h1{margin:3px 0 0;letter-spacing:-.035em}.browse-head button{min-height:44px}
+#results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#results button{min-height:94px;border-radius:14px;background:var(--panel);text-align:left;padding:18px 15px;justify-content:flex-start;gap:14px;font-size:16px}#results button:hover{border-color:var(--mint);background:#192735}#results button>svg{margin-left:auto;color:var(--muted)}.glyph{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:13px;background:#1a373c;color:var(--mint);font:italic 21px Georgia,serif}#results button:nth-child(3n+2) .glyph{color:#c3b8ff;background:#302b4b}#results button:nth-child(3n) .glyph{color:#a4c6ff;background:#1c304c}
+#results.proofList{grid-template-columns:repeat(2,minmax(0,1fr))}#results.proofList button{justify-content:space-between;min-height:76px}#results .entry{display:grid;gap:4px;overflow-wrap:anywhere;min-width:0}#results small{font:500 13px system-ui;color:#acbcd2}#results .pill{white-space:nowrap}
+#loading{text-align:center}#loading p{margin:16px 0;color:#bdcce0}#retry{margin:0 auto}#title:focus,#browseTitle:focus,#homeTitle:focus{outline:none}
+@media(max-width:960px){#results{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome{padding:36px 26px}#homePage .art{width:38%}.welcome h1{font-size:clamp(36px,5vw,50px)}.welcome p{max-width:54%}.launch button{font-size:15px;padding:13px}}
+@media(max-width:710px){#homePage{padding:8px 0 4vh;max-width:490px}#homePage .hero{border-radius:18px}#homePage .art{position:relative;right:auto;width:100%;height:clamp(95px,21vh,170px);margin:8px auto 0}.welcome{padding:12px clamp(16px,5vw,30px) 24px}.welcome p{max-width:none;font-size:15px}.welcome h1{margin:12px 0;line-height:1.08}.launch{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}.launch button{min-height:48px}.subrow{padding:6px 1px}.subrow button{padding-inline:4px}#results,#results.proofList{grid-template-columns:minmax(0,1fr);gap:8px}#results button,#results.proofList button{padding:12px;min-height:70px;font-size:15px}.glyph{width:42px;height:42px;font-size:18px}.browse-head{margin-bottom:15px}.browse-head h1{font-size:26px}.logo{gap:6px}.mark{padding:5px}header button{min-height:42px}.subrow{font-size:13px}}
+@media(max-width:400px){header #library .label{display:none}header #library,header #add{width:39px}header .logo{font-size:16px}.logo .mark .ico{width:18px;height:18px}.welcome .eyebrow{letter-spacing:1px}.subrow{gap:4px}#back{min-width:35px;padding:5px}footer button{padding-inline:6px;gap:4px}}
+@media(max-height:600px){#homePage{padding:8px 0}#homePage .art{display:none}.welcome{padding:20px}.welcome p{max-width:none}.launch{margin-top:14px}}
+
+#tag{overflow-wrap:anywhere}#choices small{line-height:1.45}#choices .entry{gap:5px}#choices button{min-height:58px}
+@media(max-width:710px){#tag{font-size:10px;letter-spacing:1px}#lib{padding:15px}#lib .row button{font-size:13px;padding:9px}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4v16m4-16v16m4-13v13m3-16 5 15"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h12q5 0 5 5v3"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol><symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/></symbol><symbol id="i-proof" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6v.1M15 6v.1M9 12v.1M15 12v.1M9 18v.1M15 18v.1"/></symbol><g id="pile">
+<defs><linearGradient id="sheet" x2="1" y2="1"><stop stop-color="#224551"/><stop offset="1" stop-color="#214442"/></linearGradient><path id="tile" d="M-89 0 Q-95 -4 -87 -8L-9 -43Q0 -47 9 -43L87 -8Q95 -4 89 0L9 37Q0 41 -9 37Z"/></defs>
+<g stroke="#8da7d6" fill="none" opacity=".6" stroke-dasharray="4 6"><path d="M2 110 245 0M15 65 230 166M152 0 360 97M185 166 370 79M74 166 360 32"/></g>
+<g stroke-width="1.6" transform="translate(194 113)"><use href="#tile" stroke="#b39afa" fill="#393563"/><use href="#tile" y="-26" stroke="#89a9ff" fill="#293e61"/><use href="#tile" y="-52" stroke="#79edce" fill="url(#sheet)"/>
+<g transform="matrix(.92 .42 -.88 .42 0 -56)" fill="none" stroke="#99ffdc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-30 -23h60M-30 23h60M-30 0h40M4 -7l7 7-7 7M-30 0l8 8m-8-8 8-8"/></g></g>
+<g fill="#83e8ce"><circle cx="72" cy="78" r="4"/><circle cx="299" cy="69" r="4"/><path d="M105 17l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/></g><g fill="#bdadff"><circle cx="89" cy="128" r="3"/><path d="M291 108l2 9 9 2-9 2-2 9-2-9-9-2 9-2Z"/></g></g></svg><main id="app" class="menu"><header><button id="back" aria-label="Back" title="Back" hidden><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="logo" id="home" aria-label="Discrete Puzzle home"><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg></span><span>Discrete <b>Puzzle</b></span></button>
+<button id="library" aria-label="Library"><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> <span class="label">Library</span></button><button class="accent" id="add" aria-label="Add proofs"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> <span class="wide">Add proofs</span></button></header>
+<section id="homePage" aria-labelledby="homeTitle">
+<div class="hero"><svg class="art" viewBox="0 0 370 166" aria-hidden="true"><use href="#pile"/></svg>
+<div class="welcome">
+<div class="eyebrow" id="courseSize"></div>
+<h1 id="homeTitle" tabindex="-1">Put the proof<br><span>in order.</span></h1>
+<p>Arrange the steps and leave out the two decoys.</p>
+<div class="launch">
+<button type="button" class="primary" id="random"><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg> Random proof</button>
+<button type="button" id="topics"><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Browse by topic</button>
+</div></div></div>
+<div class="subrow row"><label><input id="homeHard" type="checkbox"> Hard mode</label><button class="quiet" id="demo">Practice demo <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+</section>
+<section id="browsePage" aria-labelledby="browseTitle" hidden>
+<div class="browse-head"><div><div class="eyebrow" id="browseCount"></div><h1 tabindex="-1" id="browseTitle"></h1></div>
+<button id="topicRandom" class="accent" hidden><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg> Random in topic</button></div>
+<div id="results"></div></section>
+<section id="loading" hidden><p id="loadStatus" role="status"></p><button id="retry" hidden>Try again</button></section>
+<div id="game" hidden>
+<section class="hero"><svg class="art" viewBox="0 0 370 166" aria-hidden="true"><use href="#pile"/></svg><div class="copy" id="promptText"><div class="eyebrow" id="tag"></div><h1 id="title" tabindex="-1"></h1><p id="claim"></p><p id="given"></p></div></section>
+<div class="tabs"><button id="bankTab"></button><button id="proofTab"></button></div>
+<div class="board" id="board"><section class="pane left"><div class="head"><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg><h2>Shuffled steps</h2><span class="pill" id="count"></span><button class="quiet end" id="shuffle"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg> Shuffle</button></div><div class="lane" id="bank"></div></section>
+<section class="pane right"><div class="head"><svg class="ico" aria-hidden="true"><use href="#i-proof"/></svg><h2>Your proof</h2><div id="meter"></div><span class="pill" id="progress"></span></div><strong class="proof-label">Proof.</strong><div class="lane" id="proof"></div><span class="proof-end" aria-label="End of proof">□</span></section></div>
+<footer><div id="note" role="status" class="note"></div><button id="undo"><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg> Undo</button><button id="hint"><svg class="ico" aria-hidden="true"><use href="#i-hint"/></svg> Hint</button><button id="next" hidden>Challenge <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="primary" id="check"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Check order</button></footer></div></main>
+<dialog id="lib"><div class="row"><h2>Proof library</h2><button class="end quiet" aria-label="Close" data-dismiss><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<p id="stats"></p><select id="setFilter" aria-label="Choose a problem set"></select><div id="choices"></div><label><input type="checkbox" id="hard"> Hard mode · four extra cards</label>
+<p>Choose a proof to start a fresh round. Checking compares your steps with the supplied order.</p>
+<div class="row"><button id="more"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Add proofs</button><button id="export" title="Load and export every proof">Export all JSON</button><button id="challenge">Challenge <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div><p id="storage" role="status"></p></dialog>
+<dialog id="importer"><div class="row"><h2>Add proofs</h2><button class="end quiet" aria-label="Close" data-dismiss><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<p>Enter a title, then the claim, then one step per line in the correct order. Separate proofs with a line containing <code>---</code>. Two decoys are added automatically. To supply your own, include a <code>decoys</code> array of two strings in the proof JSON.</p>
+<textarea rows="10" id="input" spellcheck="false" aria-label="Proof text or JSON" placeholder="Title&#10;Claim to prove&#10;First step&#10;Next step&#10;Conclusion"></textarea>
+<div class="row"><button id="load">Load JSON file</button><input type="file" id="file" accept=".json,application/json" hidden><button id="start" class="end primary">Add &amp; play <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div><p id="error" role="alert"></p></dialog>
+<dialog id="bonus"><div class="row"><h2>Prove or disprove</h2><button class="end quiet" aria-label="Close" data-dismiss><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div><p id="question" class="math"></p><label for="scratch">Try your reasoning here. This challenge is not graded.</label><textarea id="scratch" rows="6" placeholder="Your argument…"></textarea><button data-dismiss>Back</button></dialog>
+<script type="application/json" id="catalog">[
+  ["demo",[["Practice","Demo"]],"Strong induction",-1,6],
+  ["hw8-1",[["Homework 8","1"]],"A binomial coefficient",4,4],
+  ["hw8-2",[["Homework 8","2"]],"A double sum",0,9],
+  ["hw8-3-14",[["Homework 8","3-14"]],"A weighted power sum",0,6],
+  ["hw8-3-18",[["Homework 8","3-18"]],"A product of fractions",0,6],
+  ["hw8-4",[["Homework 8","4"]],"Squares of consecutive integers",4,5],
+  ["hw8-5-3b",[["Homework 8","5-3b"]],"Stamp totals from a threshold",1,7],
+  ["hw8-5-12",[["Homework 8","5-12"]],"Divisibility of a power difference",0,6],
+  ["hw8-5-21",[["Homework 8","5-21"]],"A sum of reciprocal roots",0,6],
+  ["factorial-recurrence",[["Homework 8","6-27"],["Final Exam Review","Theorem 4"]],"Factorial recurrence",0,6],
+  ["hw8-6-28",[["Homework 8","6-28"]],"A ratio of odd sums",0,6],
+  ["hw8-7-33",[["Homework 8","7-33"]],"Tiling a checkerboard",5,3],
+  ["induction-base-and-step",[["Homework 8","7-45"],["Homework 8","7-46"]],"Two errors in induction",2,6],
+  ["hw8-8",[["Homework 8","8"]],"Ordering tournament teams",0,9],
+  ["hw9-1",[["Homework 9","1"]],"Two exponential terms",1,6],
+  ["hw9-2",[["Homework 9","2"]],"Existence of prime factorizations",1,6],
+  ["hw9-3",[["Homework 9","3"]],"A recurrence with a floor",1,6],
+  ["hw9-4",[["Homework 9","4"]],"Fibonacci formula",1,6],
+  ["induction-gaps",[["Homework 9","5a"],["Homework 9","5b"]],"Powers and skipped indices",2,7],
+  ["least-counterexample",[["Homework 10","1c"],["Homework 10","1d"]],"Before the first counterexample",3,6],
+  ["prime-factors",[["Homework 10","2"],["Homework 10","3"]],"Prime products and divisors",3,8],
+  ["residue-classes",[["Homework 10","4.6a"],["Homework 10","4.6b"],["Homework 10","4.6c"]],"Comparing residue classes",6,7],
+  ["hw10-4-15c",[["Homework 10","4.15c"]],"Venn diagram for three sets",6,3],
+  ["nested-intervals",[["Homework 10","5.25d"],["Homework 10","5.25e"],["Homework 10","5.25g"]],"Nested closed intervals",6,7],
+  ["hw10-5-27b",[["Homework 10","5.27b"]],"Partition of eight letters",6,3],
+  ["hw10-6-33c",[["Homework 10","6.33c"]],"Three power sets",6,3],
+  ["hw10-7",[["Homework 10","7"]],"Union of expanding intervals",6,5],
+  ["difference-inclusions",[["Homework 11","1b"],["Homework 11","4"]],"Intersection of set differences",7,8],
+  ["set-inclusions",[["Homework 11","2"],["Final Exam Review","Conjecture 1"],["Final Exam Review","Conjecture 2"]],"Consequences of A ⊆ B",7,6],
+  ["distributive-laws",[["Homework 11","3"],["Homework 11","7a"]],"The two distributive laws",7,7],
+  ["hw11-5",[["Homework 11","5"]],"Inclusion and complements",7,3],
+  ["complement-of-union",[["Homework 11","6"],["Final Exam Review","Conjecture 3"],["Final Exam Review","Conjecture 4"]],"A union and its complement",7,6],
+  ["hw11-8",[["Homework 11","8"]],"Complement of the universe",7,3],
+  ["disjointness",[["Homework 11","9"],["Final Exam Review","Theorem 10"]],"Disjointness under inclusion",7,5],
+  ["difference-algebra",[["Homework 11","10.33"],["Homework 11","10.38"]],"Difference and intersection",7,7],
+  ["hw11-10-43",[["Homework 11","10.43"]],"Simplifying a set expression",7,6],
+  ["hw11-11-52",[["Homework 11","11.52"]],"Grouping symmetric differences",7,8],
+  ["hw12-1-14",[["Homework 12","1.14"]],"Floor and ceiling functions",8,2],
+  ["hw12-2",[["Homework 12","2"]],"Logarithms and prime factors",4,4],
+  ["string-functions",[["Homework 12","3.27a"],["Homework 12","3.27b"]],"Counting and reversing strings",8,6],
+  ["image-inclusions",[["Homework 12","4.41"],["Final Exam Review","Conjecture 8"],["Final Exam Review","Conjecture 9"],["Final Exam Review","Conjecture 10"]],"Images and inclusion",9,7],
+  ["preimage-inclusions",[["Homework 12","4.45"],["Final Exam Review","Conjecture 11"],["Final Exam Review","Conjecture 12"]],"Preimages and unions",9,5],
+  ["intersection-images",[["Homework 12","5.42"],["Homework 13","3b"],["Final Exam Review","Conjecture 5"],["Final Exam Review","Conjecture 6"],["Final Exam Review","Conjecture 7"]],"Images and intersections",9,8],
+  ["hw12-5-44",[["Homework 12","5.44"]],"Images and differences",9,4],
+  ["string-prefix",[["Homework 13","1a"],["Homework 13","1b"]],"Prefixing a string",8,4],
+  ["plane-map",[["Homework 13","2.29a"],["Homework 13","2.29b"]],"A map of the plane",8,5],
+  ["hw13-2-34",[["Homework 13","2.34"]],"Logarithm of a product",8,4],
+  ["image-preimage",[["Homework 13","3a"],["Homework 13","4"]],"Image and preimage in either order",9,8],
+  ["doubling-composition",[["Homework 13","5.10"],["Homework 13","7"]],"Doubling and floor division",10,7],
+  ["hw13-6",[["Homework 13","6"]],"Composing a rational function",10,5],
+  ["identity-compositions",[["Homework 13","8a"],["Homework 13","8b"],["Final Exam Review","Theorem 12"]],"Two identities and an inverse",10,6],
+  ["hw14-1-8",[["Homework 14","1.8"]],"A pair summing to 15",5,3],
+  ["parity-thresholds",[["Homework 14","2"],["Homework 14","3.16a"]],"Parity with and without zero",5,6],
+  ["hw14-4",[["Homework 14","4"]],"Growing decimal blocks",4,4],
+  ["hw14-5-30",[["Homework 14","5.30"]],"Students of the same age",5,4],
+  ["hw14-7d",[["Homework 14","7d"]],"Transitivity of R₄",11,2],
+  ["relation-properties",[["Homework 14","8.13"],["Homework 14","8.15"]],"Congruence and divisibility",11,7],
+  ["hw14-9",[["Homework 14","9"]],"Transitive closure",11,4],
+  ["power-sums",[["Final Exam Review","Theorem 1"],["Final Exam Review","Theorem 2"],["Final Exam Review","Theorem 3"]],"Three power sums",0,9],
+  ["sequence-product-sum",[["Final Exam Review","Theorem 5"],["Final Exam Review","Theorem 6"]],"Product and reciprocal sum",0,9],
+  ["review-t7",[["Final Exam Review","Theorem 7"]],"Parity in a recurrence",1,6],
+  ["review-t8",[["Final Exam Review","Theorem 8"]],"Two exponential terms",1,7],
+  ["review-t9",[["Final Exam Review","Theorem 9"]],"Powers of five",1,6],
+  ["review-t11",[["Final Exam Review","Theorem 11"]],"Intersection of differences",7,3],
+  ["real-functions",[["Final Exam Review","Conjecture 13"],["Final Exam Review","Conjecture 14"]],"Affine and square functions",8,7]
+]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), el=(tag,cls='',text='')=>{const n=document.createElement(tag); n.className=cls; n.textContent=text; return n};
+const icon=name=>{const n=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(n.namespaceURI,'use');n.setAttribute('aria-hidden','true');n.setAttribute('class','ico');u.setAttribute('href','#i-'+name);n.append(u);return n};
+function math(node,text){
+  node.replaceChildren();
+  for (const s of text.split(/([_^]\{[^{}]+\})/g)){
+    if (/^[_^]\{/.test(s)) node.append(el(s[0]==='_'?'sub':'sup','',s.slice(2,-1)));
+    else node.append(s);
+  }
+  return node;
+}
+function parse(text){
+  const raw=text.trim(); let list;
+  if (/^[\[{]/.test(raw)){
+    try{list=JSON.parse(raw)}catch{throw Error('Invalid JSON. Check the brackets and quotes.')}
+    if (!Array.isArray(list)) list=[list];
+  }else list=raw.split(/^---[ \t]*\r?$/m).map(block=>{
+    const [title,claim,...steps]=block.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    return {title,claim,steps};
+  });
+  const str=x=>typeof x==='string' && x.trim().length;
+  if(!list.length) throw Error('No proofs found.');
+  return list.map((p,i)=>{
+    if(!p || !str(p.title)||!str(p.claim)||!Array.isArray(p.steps)||p.steps.length<2||!p.steps.every(str))
+      throw Error(`Proof ${i+1} needs a title, a claim and at least two nonempty steps.`);
+    const steps=p.steps.slice();
+    steps[0]=steps[0].replace(/^\s*Proof\.\s*/i,'');
+    steps[steps.length-1]=steps.at(-1).replace(/\s*□\s*$/,'');
+    if(!steps[0])steps.shift();
+    if(!steps.at(-1))steps.pop();
+    if(steps.length<2)throw Error(`Proof ${i+1} needs at least two steps besides the proof markers.`);
+    const decoys=p.decoys??[
+      'Assume the claim holds.\nThus the claim follows from this assumption.',
+      'No counterexample has been found.\nTherefore the claim holds.'
+    ];
+    const distinct=new Set(steps.map(s=>s.trim()));
+    if(!Array.isArray(decoys)||decoys.length!==2||!decoys.every(str)||
+       decoys.some(s=>s.split('\n').length>4||distinct.has(s.trim()))||decoys[0].trim()===decoys[1].trim())
+      throw Error(`Proof ${i+1} needs two distinct decoys, up to four lines each, different from the steps.`);
+    return {group:str(p.group)?p.group:'My proofs',id:str(p.id)?p.id:'',title:p.title,claim:p.claim,steps,decoys,given:str(p.given)?p.given:'',hints:Array.isArray(p.hints)&&p.hints.every(str)?p.hints:[],challenge:str(p.challenge)?p.challenge:''};
+  });
+}
+function shuffle(items){
+  const a=items.slice();
+  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]}
+  if(a.length>1 && a.every((x,i)=>x===items[i]))a.push(a.shift());
+  return a;
+}
+
+// The catalog contains navigation labels, never a proof body.
+const topics=[["Ordinary induction", "n+1"], ["Strong induction", "P(k)"], ["Induction errors", "≠"], ["Well-ordering", "min"], ["Number theory", "ℤ"], ["Counting & tilings", "n!"], ["Sets & intervals", "⊆"], ["Set identities & proofs", "∩"], ["Functions", "f(x)"], ["Images & preimages", "f ⁻¹"], ["Composition & inverses", "∘"], ["Relations", "R"]];
+const library=JSON.parse($('catalog').textContent).map(([file,sources,title,topic,count])=>{
+  const [[group,id]]=sources;
+  return {file,sources,group,id,title,topic,count};
+});
+function sourceGroups(p){return new Set(p.sources?p.sources.map(([group])=>group):[p.group])}
+function sourceLabel(p){
+  if(!p.sources || p.sources.length===1)return p.id?`${p.group} · ${p.id}`:p.group;
+  const labels=new Map();
+  for(const [group,id] of p.sources){
+    if(!labels.has(group))labels.set(group,[]);
+    labels.get(group).push(id.replace('Conjecture ','C').replace('Theorem ','T'));
+  }
+  return [...labels].map(([group,ids])=>`${group} · ${ids.join(', ')}`).join(' / ');
+}
+const built=library.length, course=library.map((p,i)=>i).filter(i=>library[i].topic>=0);
+const topicIds=topics.map((_,t)=>course.filter(i=>library[i].topic===t));
+const key='proof-shuffle-v2:'+location.pathname, volatile=new Map();
+let stats={solved:0,checks:0},storageOK=true;
+function save(){
+  if(volatile.size)return;
+  try{localStorage.setItem(key,JSON.stringify({stats,extra:library.slice(built)}))}catch{storageOK=false}
+}
+function addProof(p){
+  const {title,group,id}=p;
+  const known=library.findIndex(m=>m.title===title && m.group===group && m.id===id && m.count===p.steps.length);
+  if(known>=0 && id && known<built)return known;
+  const json=JSON.stringify(p);
+  for(let n=built;n<library.length;n++){
+    const item=library[n];
+    if(item.title===title && item.count===p.steps.length && storedProof(item)===json)return n;
+  }
+  const slot=key+':extra:'+(library.length-built);
+  try{localStorage.setItem(slot,json)}catch{volatile.set(slot,json);storageOK=false}
+  library.push({group,id,title,count:p.steps.length,slot});
+  return library.length-1;
+}
+function storedProof(meta){return volatile.get(meta.slot)??localStorage.getItem(meta.slot)}
+function restore(){
+  try{
+    const current=localStorage.getItem(key);
+    const saved=JSON.parse(current??localStorage.getItem('proof-shuffle-v1:'+location.pathname));
+    if(!saved)return;
+    if(Number.isInteger(saved.stats?.solved)&&Number.isInteger(saved.stats.checks))stats=saved.stats;
+    if(current){library.push(...saved.extra);return}
+    // Migrate older imports once. Later visits only read their titles and IDs.
+    for(const item of saved.extra||[])addProof(item);
+    if(storageOK)save();
+  }catch{storageOK=false}
+}
+restore();
+
+// Classic scripts work over file:// as well as on a GitHub Pages subpath.
+// Each script assigns its data to its own element, not to a global cache.
+function loadFile(file){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='proofs/'+file+'.js';
+    script.onload=script.onerror=()=>{
+      const data=script.puzzle;
+      script.puzzle=null;script.onload=script.onerror=null;script.remove();
+      if(data)resolve(data);else reject(Error('Missing puzzle file'));
+    };
+    document.head.append(script);
+  });
+}
+async function readProof(i){
+  const meta=library[i];
+  if(i>=built){
+    const proof=parse(storedProof(meta))[0];
+    return {proof,extras:[
+      'The claim holds in one example, so it holds in every case.',
+      'Assume the desired conclusion as a hypothesis.',
+      'The converse holds, so the implication follows.',
+      'The conclusion follows because it has not been disproved.'
+    ]};
+  }
+  const {extras,...body}=await loadFile(meta.file);
+  const {title,group,id,sources}=meta;
+  if(body.steps.length!==meta.count || !Array.isArray(extras))throw Error('Inconsistent puzzle file');
+  return {proof:{title,group,id,sources,...body,given:body.given||'',challenge:body.challenge||''},extras};
+}
+const bank=$('bank'), proof=$('proof');
+let instruction;
+let selected=-1,deck=null,extraCards=[],order=[],stock=[],moves=[],won,tries,drag,marked=-1;
+function note(message=instruction,cls=''){$('note').textContent=message;$('note').className='note '+cls}
+function tab(show){$('board').classList.toggle('showProof',show);$('bankTab').setAttribute('aria-pressed',!show);$('proofTab').setAttribute('aria-pressed',show)}
+function round(){
+  order=[];moves=[];won=false;tries=0;marked=-1;drag=null;
+  const extras=$('hard').checked ? shuffle(extraCards).slice(0,4):[];
+  stock=shuffle(deck.steps.concat(deck.decoys,extras));
+  $('promptText').scrollTop=0;
+  $('tag').textContent=sourceLabel(deck)+(extras.length?' / Hard mode':'');
+  $('title').textContent=deck.title;math($('claim'),deck.claim);math($('given'),deck.given);$('given').hidden=!deck.given;
+  tab(false);render();bank.scrollTop=proof.scrollTop=0;
+  instruction=extras.length?`Leave out two decoys and ${extras.length} extra cards.`:'Click or drag the steps into order. Leave out the two decoys.';
+  note();
+}
+function scrollToStep(i){proof.children[i]?.scrollIntoView({block:'nearest'})}
+function move(from,index,target){
+  if(won||index<0||index>=from.length)return;
+  if(from===stock&&order.length===deck.steps.length){tab(true);note('Remove a step before adding another.','warn');return}
+  moves.push([stock.slice(),order.slice()]);
+  const [step]=from.splice(index,1);
+  if(target===null)stock.unshift(step);else order.splice(target,0,step);
+  marked=-1;render();note();
+  if(target===null)bank.scrollTop=0;
+  else {if(order.length===deck.steps.length)tab(true);scrollToStep(target)}
+}
+function undo(){
+  if(!moves.length||won)return;
+  [stock,order]=moves.pop();marked=-1;render();note('Last move undone.');
+}
+function draggable(node,from,index){
+  node.draggable=!won;
+  node.ondragstart=e=>{drag={from,index};e.dataTransfer.setData('text/plain',from[index]);e.dataTransfer.effectAllowed='move'};
+  node.ondragend=endDrag;
+}
+function clearMarks(){document.querySelectorAll('.before,.after,.over').forEach(n=>n.classList.remove('before','after','over'))}
+function endDrag(){clearMarks();drag=null}
+function dropPoint(e){
+  const row=e.target.closest('.slot');
+  if(!row)return order.length;
+  const rect=row.getBoundingClientRect(), after=e.clientY>rect.top+rect.height/2 && row.classList.contains('placed');
+  row.classList.add(after?'after':'before');return Math.min(order.length,Number(row.dataset.index)+Number(after));
+}
+proof.ondragover=e=>{if(drag){e.preventDefault();clearMarks();dropPoint(e)}};
+proof.ondrop=e=>{
+  if(!drag)return;e.preventDefault();const {from,index}=drag;let pos=dropPoint(e);endDrag();
+  if(from===order&&index<pos)pos--;move(from,index,pos);
+};
+bank.ondragover=e=>{if(drag && drag.from===order){e.preventDefault();clearMarks();bank.classList.add('over')}};
+bank.ondrop=e=>{if(drag?.from===order){e.preventDefault();const i=drag.index;endDrag();move(order,i,null)}};
+function render(){
+  const n=deck.steps.length,k=order.length,ys=[bank.scrollTop,proof.scrollTop];
+  $('count').textContent=stock.length;$('progress').textContent=`${k} / ${n}`;
+  $('bankTab').textContent=`Shuffled (${stock.length})`;$('proofTab').textContent=`Your proof (${k}/${n})`;
+  $('undo').disabled=!moves.length||won;$('shuffle').disabled=stock.length<2||won;$('hint').hidden=won;
+  $('next').hidden=!won;
+  if(won)$('next').replaceChildren(deck.challenge?'Challenge':nextLabel(),icon('arrow'));
+  $('check').replaceChildren(icon(won?'repeat':'check'),won?'Play again':'Check order');
+  bank.replaceChildren();proof.replaceChildren();$('meter').replaceChildren();
+  stock.forEach((step,i)=>{
+    const card=el('button','card');card.disabled=won;card.append(icon('grip'),math(el('span','math'),step),icon('plus'));
+    draggable(card,stock,i);card.onclick=()=>move(stock,i,k);bank.append(card);
+  });
+  if(!stock.length||won)bank.prepend(el('div','empty',won?'Proof complete. These cards were not needed.':'All steps placed. Check your order.'));
+  deck.steps.forEach((answer,i)=>{
+    $('meter').append(el('i',i<k?'on':''));
+    const row=el('div','slot');row.dataset.index=i;row.append(el('span','number',String(i+1).padStart(2,'0')));
+    if(i<k){
+      row.classList.add('placed');draggable(row,order,i);row.append(math(el('span','math'),order[i]));
+      if(won||i<marked)row.classList.add('good');else if(i===marked)row.classList.add('bad');
+      if(won)row.append(icon('check'));
+      else {
+        const a=el('div','actions');
+        for(const [sym,label,pos] of [['up','Move up',i-1],['down','Move down',i+1],['close','Return to bank',null]]){
+          const b=el('button','quiet');b.append(icon(sym));b.title=label;b.setAttribute('aria-label',`${label}: step ${i+1}`);b.disabled=pos!==null&&(pos<0||pos>=k);
+          b.onclick=()=>move(order,i,pos);a.append(b);
+        }
+        row.append(a);
+      }
+    }else if(i===k){row.classList.add('next');row.append(icon('plus'),k?'Add the next step':'Drop the first step here or click a card')}
+    proof.append(row);
+  });
+  [bank.scrollTop,proof.scrollTop]=ys;
+}
+function firstMismatch(){const i=order.findIndex((s,i)=>deck.steps[i]!==s);return i<0?order.length:i}
+function check(){
+  if(won){round();return}
+  if(!order.length){note('Choose a step to start your proof.');return}
+  marked=firstMismatch();tab(true);const n=deck.steps.length;
+  if(order.length===n){tries++;stats.checks++}
+  if(marked===n){
+    won=true;stats.solved++;note(`Proof complete! ${n}/${n} steps in order · ${tries} full check${tries===1?'':'s'}.`,'ok');
+  }else if(marked===order.length)note(`All ${marked} in order so far. Keep going!`,'ok');
+  else note(`Step ${marked+1} is the first mismatch. Try moving it or using a hint.`,'warn');
+  render();scrollToStep(won?0:marked);if(order.length===n)save();
+}
+$('check').onclick=check;$('undo').onclick=undo;$('shuffle').onclick=()=>{stock=shuffle(stock);render();bank.scrollTop=0};
+$('hint').onclick=()=>{
+  const i=firstMismatch();
+  if(i===deck.steps.length){note('Ready to check your order.');return}
+  const hint=deck.hints[i]||'Look for a step starting with “'+deck.steps[i].split(/\s+/).slice(0,3).join(' ')+'…”';
+  note(`Step ${i+1}: ${hint}`);scrollToStep(i);
+};
+$('bankTab').onclick=()=>tab(false);$('proofTab').onclick=()=>tab(true);
+
+// Navigation history holds catalog positions, never puzzle contents.
+let route={page:'home',depth:0}, version=0;
+function releaseRound(){
+  deck=null;selected=-1;drag=null;extraCards=[];stock=[];order=[];moves=[];
+  for(const id of ['bank','proof','meter','tag','title','given','claim','note','question'])$(id).replaceChildren();
+}
+function page(name){
+  for(const id of ['homePage','browsePage','loading','game'])$(id).hidden=id!==name;
+  $('app').classList.toggle('menu',name!=='game');
+  $('back').hidden=name==='homePage';
+  window.scrollTo(0,0);
+}
+function choice(i,action){
+  const m=library[i],button=el('button',selected===i?'accent':''),title=el('span','entry');
+  title.append(el('small','',sourceLabel(m)),el('span','',m.title));
+  button.append(title,el('span','pill',m.count+' steps'));
+  button.onclick=action;return button;
+}
+function browse(topic){
+  const list=$('results'),byTopic=topic!==undefined;
+  list.className=byTopic?'proofList':'';
+  $('browseTitle').textContent=byTopic?topics[topic][0]:'Browse by topic';
+  $('browseCount').textContent=byTopic?`${topicIds[topic].length} proofs`:`${topics.length} topics`;
+  $('topicRandom').hidden=!byTopic;
+  if(byTopic){
+    for(const i of topicIds[topic])list.append(choice(i,()=>openProof(i,'topic',topic)));
+  }else{
+    topics.forEach(([name,symbol],t)=>{
+      const button=el('button'),title=el('span','entry'),glyph=el('span','glyph',symbol);
+      glyph.setAttribute('aria-hidden','true');
+      title.append(el('span','',name),el('small','',topicIds[t].length+' proofs'));
+      button.append(glyph,title,icon('arrow'));
+      button.onclick=()=>go({page:'browse',topic:t});list.append(button);
+    });
+  }
+  page('browsePage');$('browseTitle').focus({preventScroll:true});
+}
+async function display(state){
+  const current=++version;
+  for(const id of ['lib','importer','bonus'])if($(id).open)$(id).close();
+  releaseRound();$('results').replaceChildren();route=state;
+  if(state.page==='home'){
+    page('homePage');$('homeTitle').focus({preventScroll:true});return;
+  }
+  if(state.page==='browse'){browse(state.topic);return}
+  const i=state.index;
+  page('loading');$('retry').hidden=true;
+  $('loadStatus').textContent='Opening '+library[i].title+'…';
+  let loaded;
+  try{loaded=await readProof(i)}catch{
+    if(current!==version)return;
+    $('loadStatus').textContent=i<built?'Could not open this puzzle. Keep the proofs folder next to index.html.':'This saved proof is unavailable in this browser.';
+    $('retry').hidden=false;return;
+  }
+  if(current!==version)return;
+  selected=i;deck=loaded.proof;extraCards=loaded.extras;
+  page('game');round();$('title').focus({preventScroll:true});
+}
+function go(state,replace=false){
+  state.depth=route.depth+(replace?0:1);
+  history[replace?'replaceState':'pushState'](state,'');
+  return display(state);
+}
+function openProof(index,mode='library',topic,group=library[index].group){
+  return go({page:'game',index,mode,topic,group},route.page==='game');
+}
+function pickRandom(pool){
+  const options=pool.length>1?pool.filter(i=>i!==selected):pool;
+  return options[Math.floor(Math.random()*options.length)];
+}
+function following(){
+  if(route.mode==='topic')return topicIds[route.topic].find(i=>i>selected)??-1;
+  return library.findIndex((p,i)=>i>selected && sourceGroups(p).has(route.group));
+}
+function nextLabel(){
+  if(route.mode==='random')return 'Random proof';
+  if(following()!==-1)return 'Next puzzle';
+  return route.mode==='topic'?'Topic':'Library';
+}
+$('next').onclick=()=>{
+  if(deck.challenge){showChallenge(deck.challenge);return}
+  if(route.mode==='random')return openProof(pickRandom(course),'random');
+  const i=following();
+  if(i!==-1)return openProof(i,route.mode,route.topic,route.group);
+  if(route.mode==='topic')history.back();else $('library').click();
+};
+$('back').onclick=()=>history.back();
+$('home').onclick=()=>{if(route.depth)history.go(-route.depth)};
+$('retry').onclick=()=>display(route);
+$('random').onclick=()=>openProof(pickRandom(course),'random');
+$('demo').onclick=()=>openProof(0);
+$('topics').onclick=()=>go({page:'browse'});
+$('topicRandom').onclick=()=>openProof(pickRandom(topicIds[route.topic]),'topic',route.topic);
+$('courseSize').textContent=`${course.length} course puzzles · ${topics.length} topics`;
+$('homeHard').onchange=()=>$('hard').checked=$('homeHard').checked;
+$('hard').onchange=()=>$('homeHard').checked=$('hard').checked;
+window.addEventListener('popstate',e=>display(e.state??{page:'home',depth:0}));
+function showSet(){
+  const group=$('setFilter').value, choices=$('choices');
+  choices.replaceChildren();
+  library.forEach((p,i)=>{
+    if(group && !sourceGroups(p).has(group))return;
+    choices.append(choice(i,()=>openProof(i,'library',undefined,group||p.group)));
+  });
+  choices.scrollTop=0;
+}
+$('setFilter').onchange=showSet;
+$('library').onclick=()=>{
+  const select=$('setFilter'),last=select.value;
+  select.replaceChildren();
+  const groups=new Map();
+  for(const p of library)for(const group of sourceGroups(p))groups.set(group,(groups.get(group)||0)+1);
+  const bySet=[...groups].sort(([a],[b])=>a==='Practice'?-1:b==='Practice'?1:a==='Final Exam Review'?1:b==='Final Exam Review'?-1:a.localeCompare(b,'en',{numeric:true}));
+  for(const [group,count] of [['',library.length],...bySet]){
+    const opt=el('option','',`${group||'All sets'} (${count})`);
+    opt.value=group; select.append(opt);
+  }
+  select.value=groups.has(last)?last:'';
+  $('hard').disabled=library.length<2;
+  $('stats').textContent=`${stats.solved} solved  ·  ${stats.checks} full checks`+(stats.checks?`  ·  ${Math.round(100*stats.solved/stats.checks)}% accuracy`:'');
+  showSet();
+  $('storage').textContent=storageOK?'Added proofs stay in this browser. Export a backup before switching devices or sites.':'Storage unavailable. Export JSON to keep your proofs.';
+  $('lib').showModal();
+};
+$('lib').addEventListener('close',()=>$('choices').replaceChildren());
+function showChallenge(text){
+  math($('question'),text);$('bonus').showModal();
+}
+$('challenge').onclick=async()=>{
+  const current=version;
+  try{
+    const question=deck?.challenge || (await readProof(0)).proof.challenge;
+    if(current!==version||!$('lib').open)return;
+    $('lib').close();showChallenge(question);
+  }catch{$('storage').textContent='Could not open the demo challenge.'}
+};
+$('bonus').addEventListener('close',()=>$('question').replaceChildren());
+$('add').onclick=$('more').onclick=()=>{if($('lib').open)$('lib').close();$('error').textContent='';$('importer').showModal()};
+$('start').onclick=()=>{
+  let list;try{list=parse($('input').value)}catch(e){$('error').textContent=e.message;return}
+  const [first]=list.map(addProof);
+  save();$('input').value='';$('file').value='';
+  return openProof(first).then(()=>{if(!storageOK && selected===first)note('Storage unavailable. Use Library → Export all to keep your proofs.','warn')});
+};
+$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];if(f){try{$('input').value=await f.text()}catch{$('error').textContent='Could not read file.'}$('file').value=''}};
+// Explicit bulk export is sequential; never build an array of parsed puzzles.
+$('export').onclick=async()=>{
+  const button=$('export'),parts=['['];button.disabled=true;
+  try{
+    for(let i=0;i<library.length;i++){
+      if(!$('lib').open)return;
+      $('storage').textContent=`Exporting ${i+1} of ${library.length}…`;
+      const p=i===selected?deck:(await readProof(i)).proof;
+      parts.push(new Blob([i?',':'',JSON.stringify(p)]));
+    }
+    parts.push(']');
+    const a=el('a');a.download='proofs.json';a.href=URL.createObjectURL(new Blob(parts,{type:'application/json'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    $('storage').textContent='Export ready.';
+  }catch{$('storage').textContent='Export failed. Check that all puzzle files are available.'}
+  finally{button.disabled=false}
+};
+document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+history.replaceState(route,'');
+</script></body></html>

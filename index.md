@@ -64,6 +64,10 @@ a:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
     <strong>Discrete mathematics practice</strong>
     <span>Review definitions and practice proofs from chapters 5–9.</span>
   </a>
+  <a class="study-card" href="/discrete-puzzle/">
+    <strong>Discrete Puzzle</strong>
+    <span>Put proof steps in order and spot the decoys in 64 puzzles across 12 topics.</span>
+  </a>
   <a class="study-card" href="/dsa_exam_practice.html">
     <strong>CS 1134 DSA exam practice</strong>
     <span>Review data structures and algorithms with focused practice questions.</span>
